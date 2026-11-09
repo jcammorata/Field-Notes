@@ -2,6 +2,10 @@
 
 A 2D exploration adventure for iOS and Android where kids aged 7–12 (core 7–10) learn to think like scientists by figuring out the creatures of strange worlds, then use what they learn to restore an ancient treehouse that once guided a great migration between worlds.
 
+The full game design document is `docs/GDD.md`, with reference images in `docs/references/`. The GDD is the master copy and the source of truth for design; this file summarizes what matters for code. If the two disagree, ask me.
+
+When I make a design decision in a session, update `docs/GDD.md` to match (and tick off its open question if it answers one), then update this file if the decision affects code. Show me the GDD change before committing it.
+
 ## Working with me
 
 - I'm a game designer and a beginner in Godot. Explain Godot concepts briefly when you use them, and tell me what to do in the editor when a step can't be done in files.
@@ -29,6 +33,8 @@ A 2D exploration adventure for iOS and Android where kids aged 7–12 (core 7–
 | Communication between systems | Signals, e.g. a creature emits `fact_confirmed` and the journal listens |
 
 ### Current layout
+
+The Godot project lives in `field-notes-starter/` (open its `project.godot`); the paths below are relative to that folder.
 
 ```
 art/characters/naturalist/parts/   one PNG per body part (cut from my parts sheet)

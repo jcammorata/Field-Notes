@@ -67,5 +67,7 @@ func _update_animation(direction: float) -> void:
 		next = "jump" if velocity.y < 0.0 else "fall"
 	elif direction != 0.0:
 		next = "walk"
-	if anim.current_animation != next and anim.has_animation(next):
+	# assigned_animation keeps its name after a one-shot (jump, fall) ends;
+	# current_animation goes blank, which would restart it mid-air.
+	if anim.assigned_animation != next and anim.has_animation(next):
 		anim.play(next)
