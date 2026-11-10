@@ -19,7 +19,8 @@ When I make a design decision in a session, update `docs/GDD.md` to match (and t
 - Engine: Godot 4, GDScript, 2D only.
 - Display: landscape, 1280×720 base, `canvas_items` stretch, Mobile renderer.
 - Characters are cutout rigs: separately drawn, rig-ready parts (spec in `docs/naturalist-art-spec.md`) as Polygon2D layers bound to a Skeleton2D of Bone2D bones, so arms and legs bend without seams. Animate the bones with AnimationPlayer, switched with AnimationTree later. Draw order is the order of the layers, independent of the bones.
-- Code handles secondary motion (scarf, lantern swing). Lantern glow is a Light2D, never baked into art. Face expressions are texture swaps (eyes, brows, mouth). Kid customization would recolor with a palette shader, since one layer can mix skin, hair and clothing.
+- Characters are lit by 2D lights. Each rig picture's texture is a CanvasTexture pairing its SVG with a lighting map (`<part>_n.png`, a normal map made from the part's outline by `tools/naturalist_rig/make_lighting_maps.py`). Each world scene sets its own light: a CanvasModulate for ambient and a DirectionalLight2D as the key light from the upper left. Pictures without a map, like the eye and brow, take the key light at full strength.
+- Code handles secondary motion (scarf, lantern swing). Lantern glow is a Light2D (`LanternLight` on the Lantern bone), never baked into art. Face expressions are texture swaps (eyes, brows, mouth). Kid customization would recolor with a palette shader, since one layer can mix skin, hair and clothing.
 
 ### Architecture conventions
 
@@ -37,16 +38,16 @@ When I make a design decision in a session, update `docs/GDD.md` to match (and t
 The Godot project lives in `field-notes-starter/` (open its `project.godot`); the paths below are relative to that folder.
 
 ```
-art/characters/naturalist/rig/     the rig's pictures: SVG parts cut from source/ (the older PNG placeholders there are unused)
+art/characters/naturalist/rig/     the rig's pictures (SVG parts cut from source/) and their lighting maps (*_n.png); the other PNGs there are unused placeholders
 art/characters/naturalist/source/  source art made to the spec (vector sheets, fixes, boots, claude_edits/); Godot skips it (.gdignore)
 art/characters/naturalist/parts/   older parts-sheet art, no longer used
 scenes/player.tscn                 CharacterBody2D, collision, Facing > Rig > Skeleton (bones) + layer pictures, AnimationPlayer, Camera2D
-scenes/test_room.tscn              floor and a ledge
+scenes/test_room.tscn              floor and a ledge, with daytime test lighting (Ambient, KeyLight)
 scripts/player.gd                  movement, forgiving platforming, animation switching
 scripts/input_setup.gd             autoload that registers input actions in code
 ```
 
-`tools/naturalist_rig/` at the repo root rebuilds the rig pictures and `player.tscn` from `source/`. Rebuilding replaces any editor changes to the scene, so check with me first.
+`tools/naturalist_rig/` at the repo root rebuilds the rig pictures, their lighting maps and `player.tscn` from `source/`. Rebuilding replaces any editor changes to the scene, so check with me first.
 
 Input actions: `move_left`, `move_right`, `jump`, `use` (keyboard for desktop testing). `player.gd` plays animations named `idle`, `walk`, `jump`, `fall` and skips any that don't exist. It turns the kid around by flipping `Facing`, so animations may key `Rig`'s scale but never `Facing`.
 

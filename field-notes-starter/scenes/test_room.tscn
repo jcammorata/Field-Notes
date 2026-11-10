@@ -17,6 +17,15 @@ offset_right = 3000.0
 offset_bottom = 1200.0
 color = Color(0.17, 0.18, 0.28, 1)
 
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.64, 0.66, 0.72, 1)
+
+[node name="KeyLight" type="DirectionalLight2D" parent="."]
+rotation = -0.7853982
+color = Color(1, 0.97, 0.92, 1)
+energy = 0.5
+height = 0.45
+
 [node name="Floor" type="StaticBody2D" parent="."]
 position = Vector2(640, 680)
 

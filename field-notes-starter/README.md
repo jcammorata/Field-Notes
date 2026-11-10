@@ -11,12 +11,12 @@ A Godot 4 adventure where kids learn to think like scientists by figuring out th
 ## Folder layout
 
 ```
-art/characters/naturalist/rig/     the naturalist's pictures (SVG), cut from the source art
-                                   (the older PNG placeholders there are no longer used)
+art/characters/naturalist/rig/     the naturalist's pictures (SVG), cut from the source art, and their
+                                   lighting maps (*_n.png); the other PNGs there are no longer used
 art/characters/naturalist/source/  source art made to docs/naturalist-art-spec.md; Godot skips this folder
 art/characters/naturalist/parts/   the older parts-sheet art (no longer used)
 scenes/player.tscn                 the naturalist (movement + rig)
-scenes/test_room.tscn              a floor and a ledge for testing
+scenes/test_room.tscn              a floor and a ledge for testing, with daytime lighting
 scripts/player.gd                  movement and animation switching
 scripts/input_setup.gd             input actions, registered in code
 ```
@@ -35,7 +35,7 @@ Player
         │       │   ├── Head
         │       │   ├── UpperArmBack → ForearmBack → HandBack
         │       │   ├── UpperArmFront → ForearmFront → HandFront
-        │       │   └── Lantern
+        │       │   └── Lantern         holds LanternLight, the lantern's glow
         │       ├── ThighBack → ShinBack → FootBack
         │       └── ThighFront → ShinFront → FootFront
         └── the pictures (Polygon2D), drawn back to front:
@@ -62,6 +62,19 @@ Player
 - **Mipmaps.** The pictures import with mipmaps on, and the Rig's Linear Mipmap filter uses them, so outlines stay smooth when the large art is drawn small.
 - **To edit a mesh,** select a picture such as ArmFront and open the **Polygon** panel at the bottom of the editor. You can move points and repaint bone weights there.
 
+## Lighting
+
+The kid is lit by Godot's 2D lights, so the kid takes on each scene's light.
+
+- **Lighting maps.** Each picture has a lighting map next to it, such as `head_n.png`. It's a normal map: its colors tell the lights which way each spot faces, as if the flat part were softly rounded. The maps are made automatically from each part's outline by `tools/naturalist_rig/` at the repo root, so nobody draws them.
+  - In the Inspector, a picture's **Texture** is a CanvasTexture. It pairs the SVG (**Diffuse**) with its lighting map (**Normal Map**).
+  - The eye and brow have no map. They're small and flat, so they take the light evenly.
+- **The scene's light.** `test_room.tscn` has two lighting nodes. Each world will set its own, for example dimmer and bluer at dusk.
+  - **Ambient** is a CanvasModulate. It tints and darkens everything, like light in the shade.
+  - **KeyLight** is a DirectionalLight2D, the main light, coming from the upper left.
+- **The lantern** is a real light: **LanternLight**, a PointLight2D on the Lantern bone. It lights the pack and anything nearby, and it swings with the lantern. Its **Energy** sets how bright it is.
+- **On its own,** `player.tscn` has no scene light, so the editor shows the kid flat, with just the lantern's glow. Open `test_room.tscn` to see the kid lit.
+
 ## Animations
 
 In the **AnimationPlayer**, create animations named `idle`, `walk`, `jump` and `fall` by keying the **rotation** of the bones, the position of **Hips** for bobbing, and the scale of **Rig** for squash and stretch. Don't key **Facing**; the script owns it. Turn on looping for `idle` and `walk`. The script plays them automatically and skips any that don't exist yet. Use the key pose sheets in `docs/references/` as reference.
@@ -69,4 +82,3 @@ In the **AnimationPlayer**, create animations named `idle`, `walk`, `jump` and `
 Later:
 - Code will handle the scarf and lantern swing. The lantern already has its own bone.
 - Face expressions and hand shapes (fist, open palm) will be texture swaps.
-- The lantern glow will be a light rather than part of the art.

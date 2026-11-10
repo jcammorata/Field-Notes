@@ -18,10 +18,97 @@
 [ext_resource type="Texture2D" uid="uid://c5xtu8p4x50fx" path="res://art/characters/naturalist/rig/pack.svg" id="rig_pack"]
 [ext_resource type="Texture2D" uid="uid://7xrbggcjglvf" path="res://art/characters/naturalist/rig/scarf_tail.svg" id="rig_scarf_tail"]
 [ext_resource type="Texture2D" uid="uid://dawacyll1ktxa" path="res://art/characters/naturalist/rig/scarf_wrap.svg" id="rig_scarf_wrap"]
+[ext_resource type="Texture2D" uid="uid://c0363gmw0waqc" path="res://art/characters/naturalist/rig/arm_n.png" id="rig_arm_n"]
+[ext_resource type="Texture2D" uid="uid://cduxk7skvarqi" path="res://art/characters/naturalist/rig/body_n.png" id="rig_body_n"]
+[ext_resource type="Texture2D" uid="uid://v4tdhblj3wf0" path="res://art/characters/naturalist/rig/boot_back_n.png" id="rig_boot_back_n"]
+[ext_resource type="Texture2D" uid="uid://bnt3twl5aijbd" path="res://art/characters/naturalist/rig/boot_front_n.png" id="rig_boot_front_n"]
+[ext_resource type="Texture2D" uid="uid://c3rsq0rslsf7h" path="res://art/characters/naturalist/rig/cap_n.png" id="rig_cap_n"]
+[ext_resource type="Texture2D" uid="uid://cja04lu86ly2u" path="res://art/characters/naturalist/rig/flap_n.png" id="rig_flap_n"]
+[ext_resource type="Texture2D" uid="uid://b1vq0f34ynkme" path="res://art/characters/naturalist/rig/glove_back_n.png" id="rig_glove_back_n"]
+[ext_resource type="Texture2D" uid="uid://bnbwekrtacwjc" path="res://art/characters/naturalist/rig/glove_front_n.png" id="rig_glove_front_n"]
+[ext_resource type="Texture2D" uid="uid://dwicxnm5aduxl" path="res://art/characters/naturalist/rig/head_n.png" id="rig_head_n"]
+[ext_resource type="Texture2D" uid="uid://cllajg53eyisd" path="res://art/characters/naturalist/rig/hook_n.png" id="rig_hook_n"]
+[ext_resource type="Texture2D" uid="uid://dm58dljl34c0u" path="res://art/characters/naturalist/rig/lantern_n.png" id="rig_lantern_n"]
+[ext_resource type="Texture2D" uid="uid://cm0v770kv1tfk" path="res://art/characters/naturalist/rig/leg_n.png" id="rig_leg_n"]
+[ext_resource type="Texture2D" uid="uid://c6xnyjvrockm1" path="res://art/characters/naturalist/rig/pack_n.png" id="rig_pack_n"]
+[ext_resource type="Texture2D" uid="uid://duma7fr4ntb8" path="res://art/characters/naturalist/rig/scarf_tail_n.png" id="rig_scarf_tail_n"]
+[ext_resource type="Texture2D" uid="uid://5p6r805yj7iy" path="res://art/characters/naturalist/rig/scarf_wrap_n.png" id="rig_scarf_wrap_n"]
 
 [sub_resource type="CapsuleShape2D" id="1_shape"]
 radius = 30.0
 height = 160.0
+
+[sub_resource type="CanvasTexture" id="lit_arm"]
+diffuse_texture = ExtResource("rig_arm")
+normal_texture = ExtResource("rig_arm_n")
+
+[sub_resource type="CanvasTexture" id="lit_body"]
+diffuse_texture = ExtResource("rig_body")
+normal_texture = ExtResource("rig_body_n")
+
+[sub_resource type="CanvasTexture" id="lit_boot_back"]
+diffuse_texture = ExtResource("rig_boot_back")
+normal_texture = ExtResource("rig_boot_back_n")
+
+[sub_resource type="CanvasTexture" id="lit_boot_front"]
+diffuse_texture = ExtResource("rig_boot_front")
+normal_texture = ExtResource("rig_boot_front_n")
+
+[sub_resource type="CanvasTexture" id="lit_cap"]
+diffuse_texture = ExtResource("rig_cap")
+normal_texture = ExtResource("rig_cap_n")
+
+[sub_resource type="CanvasTexture" id="lit_flap"]
+diffuse_texture = ExtResource("rig_flap")
+normal_texture = ExtResource("rig_flap_n")
+
+[sub_resource type="CanvasTexture" id="lit_glove_back"]
+diffuse_texture = ExtResource("rig_glove_back")
+normal_texture = ExtResource("rig_glove_back_n")
+
+[sub_resource type="CanvasTexture" id="lit_glove_front"]
+diffuse_texture = ExtResource("rig_glove_front")
+normal_texture = ExtResource("rig_glove_front_n")
+
+[sub_resource type="CanvasTexture" id="lit_head"]
+diffuse_texture = ExtResource("rig_head")
+normal_texture = ExtResource("rig_head_n")
+
+[sub_resource type="CanvasTexture" id="lit_hook"]
+diffuse_texture = ExtResource("rig_hook")
+normal_texture = ExtResource("rig_hook_n")
+
+[sub_resource type="CanvasTexture" id="lit_lantern"]
+diffuse_texture = ExtResource("rig_lantern")
+normal_texture = ExtResource("rig_lantern_n")
+
+[sub_resource type="CanvasTexture" id="lit_leg"]
+diffuse_texture = ExtResource("rig_leg")
+normal_texture = ExtResource("rig_leg_n")
+
+[sub_resource type="CanvasTexture" id="lit_pack"]
+diffuse_texture = ExtResource("rig_pack")
+normal_texture = ExtResource("rig_pack_n")
+
+[sub_resource type="CanvasTexture" id="lit_scarf_tail"]
+diffuse_texture = ExtResource("rig_scarf_tail")
+normal_texture = ExtResource("rig_scarf_tail_n")
+
+[sub_resource type="CanvasTexture" id="lit_scarf_wrap"]
+diffuse_texture = ExtResource("rig_scarf_wrap")
+normal_texture = ExtResource("rig_scarf_wrap_n")
+
+[sub_resource type="Gradient" id="lantern_falloff"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="lantern_glow"]
+gradient = SubResource("lantern_falloff")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Player" type="CharacterBody2D" unique_id=855665617]
 script = ExtResource("1_script")
@@ -76,7 +163,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="UpperArmFront" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/Torso" unique_id=1035653730]
 position = Vector2(-13.333334, -305.66672)
-rest = Transform2D(1, 0, 0, 1, -5, -299)
+rest = Transform2D(1, 0, 0, 1, -13.333334, -305.66672)
 editor_settings/show_bone_gizmo = false
 
 [node name="ForearmFront" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/Torso/UpperArmFront" unique_id=1700538603]
@@ -93,12 +180,20 @@ bone_angle = 95.0
 editor_settings/show_bone_gizmo = false
 
 [node name="Lantern" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/Torso" unique_id=821186237]
-position = Vector2(-399, -456)
-rest = Transform2D(1, 0, 0, 1, -399, -456)
+position = Vector2(-424, -431)
+rest = Transform2D(1, 0, 0, 1, -424, -431)
 auto_calculate_length_and_angle = false
 length = 60.0
 bone_angle = 90.0
 editor_settings/show_bone_gizmo = false
+
+[node name="LanternLight" type="PointLight2D" parent="Facing/Rig/Skeleton/Hips/Torso/Lantern"]
+position = Vector2(0, 140)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.4
+texture = SubResource("lantern_glow")
+texture_scale = 4.0
+height = 12.0
 
 [node name="ThighBack" type="Bone2D" parent="Facing/Rig/Skeleton/Hips" unique_id=1399362937]
 position = Vector2(-52, 0)
@@ -138,7 +233,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="GloveBack" type="Polygon2D" parent="Facing/Rig" unique_id=632634550]
 position = Vector2(8.3333435, -16.666672)
-texture = ExtResource("rig_glove_back")
+texture = SubResource("lit_glove_back")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(148.49, -543.04, 278.49, -543.04, 278.49, -394.38, 148.49, -394.38)
 uv = PackedVector2Array(0, 0, 195, 0, 195, 223, 0, 223)
@@ -146,7 +241,7 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso/UpperArmBack/ForearmBack/HandBack", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="ArmBack" type="Polygon2D" parent="Facing/Rig" unique_id=76330691]
-texture = ExtResource("rig_arm")
+texture = SubResource("lit_arm")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-50, -657.57, -45.55, -652.21, -41.09, -646.84, -36.63, -641.47, -32.18, -636.1, -27.72, -630.73, -23.26, -625.36, -18.8, -619.99, -14.35, -614.62, -9.89, -609.26, -5.43, -603.89, -0.98, -598.52, 3.48, -593.15, 7.94, -587.78, 12.4, -582.41, 16.85, -577.04, 21.31, -571.68, 25.77, -566.31, 30.22, -560.94, 34.68, -555.57, 39.14, -550.2, 43.6, -544.83, 48.05, -539.46, 52.51, -534.09, 56.97, -528.73, 61.42, -523.36, 65.88, -517.99, 70.34, -512.62, 74.8, -507.25, 79.25, -501.88, 83.71, -496.51, 88.17, -491.14, 92.63, -485.78, 97.08, -480.41, 101.54, -475.04, 106, -469.67, 110.45, -464.3, 114.91, -458.93, 119.37, -453.56, 123.83, -448.2, 128.28, -442.83, 132.74, -437.46, 137.2, -432.09, 141.65, -426.72, 146.11, -421.35, 150.57, -415.98, 277.78, -521.59, 273.32, -526.96, 268.86, -532.33, 264.4, -537.7, 259.95, -543.07, 255.49, -548.44, 251.03, -553.8, 246.58, -559.17, 242.12, -564.54, 237.66, -569.91, 233.2, -575.28, 228.75, -580.65, 224.29, -586.02, 219.83, -591.39, 215.38, -596.75, 210.92, -602.12, 206.46, -607.49, 202, -612.86, 197.55, -618.23, 193.09, -623.6, 188.63, -628.97, 184.18, -634.34, 179.72, -639.7, 175.26, -645.07, 170.8, -650.44, 166.35, -655.81, 161.89, -661.18, 157.43, -666.55, 152.97, -671.92, 148.52, -677.28, 144.06, -682.65, 139.6, -688.02, 135.15, -693.39, 130.69, -698.76, 126.23, -704.13, 121.77, -709.5, 117.32, -714.87, 112.86, -720.23, 108.4, -725.6, 103.95, -730.97, 99.49, -736.34, 95.03, -741.71, 90.57, -747.08, 86.12, -752.45, 81.66, -757.82, 77.2, -763.18)
 uv = PackedVector2Array(0, 0, 0, 10.47, 0, 20.93, 0, 31.4, 0, 41.87, 0, 52.33, 0, 62.8, 0, 73.27, 0, 83.73, 0, 94.2, 0, 104.67, 0, 115.13, 0, 125.6, 0, 136.07, 0, 146.53, 0, 157, 0, 167.47, 0, 177.93, 0, 188.4, 0, 198.87, 0, 209.33, 0, 219.8, 0, 230.27, 0, 240.73, 0, 251.2, 0, 261.67, 0, 272.13, 0, 282.6, 0, 293.07, 0, 303.53, 0, 314, 0, 324.47, 0, 334.93, 0, 345.4, 0, 355.87, 0, 366.33, 0, 376.8, 0, 387.27, 0, 397.73, 0, 408.2, 0, 418.67, 0, 429.13, 0, 439.6, 0, 450.07, 0, 460.53, 0, 471, 248, 471, 248, 460.53, 248, 450.07, 248, 439.6, 248, 429.13, 248, 418.67, 248, 408.2, 248, 397.73, 248, 387.27, 248, 376.8, 248, 366.33, 248, 355.87, 248, 345.4, 248, 334.93, 248, 324.47, 248, 314, 248, 303.53, 248, 293.07, 248, 282.6, 248, 272.13, 248, 261.67, 248, 251.2, 248, 240.73, 248, 230.27, 248, 219.8, 248, 209.33, 248, 198.87, 248, 188.4, 248, 177.93, 248, 167.47, 248, 157, 248, 146.53, 248, 136.07, 248, 125.6, 248, 115.13, 248, 104.67, 248, 94.2, 248, 83.73, 248, 73.27, 248, 62.8, 248, 52.33, 248, 41.87, 248, 31.4, 248, 20.93, 248, 10.47, 248, 0)
@@ -154,7 +249,7 @@ polygons = [PackedInt32Array(0, 1, 90, 91), PackedInt32Array(1, 2, 89, 90), Pack
 bones = ["Hips/Torso/UpperArmBack", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.89, 0.76, 0.6, 0.42, 0.26, 0.12, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.03, 0.12, 0.26, 0.42, 0.6, 0.76, 0.89, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/UpperArmBack/ForearmBack", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.11, 0.24, 0.4, 0.58, 0.74, 0.88, 0.97, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.97, 0.88, 0.74, 0.58, 0.4, 0.24, 0.11, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="LegBack" type="Polygon2D" parent="Facing/Rig" unique_id=788529540]
-texture = ExtResource("rig_leg")
+texture = SubResource("lit_leg")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-112.64, -548.25, -114.26, -541.42, -115.87, -534.6, -117.48, -527.78, -119.09, -520.95, -120.71, -514.13, -122.32, -507.31, -123.93, -500.49, -125.55, -493.66, -127.16, -486.84, -128.77, -480.02, -130.38, -473.2, -132, -466.37, -133.61, -459.55, -135.22, -452.73, -136.84, -445.9, -138.45, -439.08, -140.06, -432.26, -141.67, -425.44, -143.29, -418.61, -144.9, -411.79, -146.51, -404.97, -148.13, -398.15, -149.74, -391.32, -151.35, -384.5, -152.96, -377.68, -154.58, -370.85, -156.19, -364.03, -157.8, -357.21, -159.41, -350.39, -161.03, -343.56, -162.64, -336.74, -164.25, -329.92, -165.87, -323.1, -167.48, -316.27, -169.09, -309.45, -170.7, -302.63, -172.32, -295.81, -173.93, -288.98, -175.54, -282.16, -177.16, -275.34, -178.77, -268.51, -180.38, -261.69, -181.99, -254.87, -183.61, -248.05, -185.22, -241.22, -186.83, -234.4, -188.45, -227.58, -190.06, -220.76, -191.67, -213.93, -193.28, -207.11, -194.9, -200.29, -196.51, -193.46, -198.12, -186.64, -199.74, -179.82, -201.35, -173, -202.96, -166.17, -204.57, -159.35, -206.19, -152.53, -207.8, -145.71, -209.41, -138.88, -211.03, -132.06, -212.64, -125.24, -28.38, -81.68, -26.77, -88.5, -25.16, -95.33, -23.54, -102.15, -21.93, -108.97, -20.32, -115.79, -18.71, -122.62, -17.09, -129.44, -15.48, -136.26, -13.87, -143.09, -12.25, -149.91, -10.64, -156.73, -9.03, -163.55, -7.42, -170.38, -5.8, -177.2, -4.19, -184.02, -2.58, -190.84, -0.96, -197.67, 0.65, -204.49, 2.26, -211.31, 3.87, -218.14, 5.49, -224.96, 7.1, -231.78, 8.71, -238.6, 10.32, -245.43, 11.94, -252.25, 13.55, -259.07, 15.16, -265.89, 16.78, -272.72, 18.39, -279.54, 20, -286.36, 21.61, -293.19, 23.23, -300.01, 24.84, -306.83, 26.45, -313.65, 28.07, -320.48, 29.68, -327.3, 31.29, -334.12, 32.9, -340.94, 34.52, -347.77, 36.13, -354.59, 37.74, -361.41, 39.36, -368.24, 40.97, -375.06, 42.58, -381.88, 44.19, -388.7, 45.81, -395.53, 47.42, -402.35, 49.03, -409.17, 50.65, -415.99, 52.26, -422.82, 53.87, -429.64, 55.48, -436.46, 57.1, -443.29, 58.71, -450.11, 60.32, -456.93, 61.94, -463.75, 63.55, -470.58, 65.16, -477.4, 66.77, -484.22, 68.39, -491.04, 70, -497.87, 71.61, -504.69)
 uv = PackedVector2Array(0, 0, 0, 10.52, 0, 21.03, 0, 31.55, 0, 42.06, 0, 52.58, 0, 63.1, 0, 73.61, 0, 84.13, 0, 94.65, 0, 105.16, 0, 115.68, 0, 126.19, 0, 136.71, 0, 147.23, 0, 157.74, 0, 168.26, 0, 178.77, 0, 189.29, 0, 199.81, 0, 210.32, 0, 220.84, 0, 231.35, 0, 241.87, 0, 252.39, 0, 262.9, 0, 273.42, 0, 283.94, 0, 294.45, 0, 304.97, 0, 315.48, 0, 326, 0, 336.52, 0, 347.03, 0, 357.55, 0, 368.06, 0, 378.58, 0, 389.1, 0, 399.61, 0, 410.13, 0, 420.65, 0, 431.16, 0, 441.68, 0, 452.19, 0, 462.71, 0, 473.23, 0, 483.74, 0, 494.26, 0, 504.77, 0, 515.29, 0, 525.81, 0, 536.32, 0, 546.84, 0, 557.35, 0, 567.87, 0, 578.39, 0, 588.9, 0, 599.42, 0, 609.94, 0, 620.45, 0, 630.97, 0, 641.48, 0, 652, 284, 652, 284, 641.48, 284, 630.97, 284, 620.45, 284, 609.94, 284, 599.42, 284, 588.9, 284, 578.39, 284, 567.87, 284, 557.35, 284, 546.84, 284, 536.32, 284, 525.81, 284, 515.29, 284, 504.77, 284, 494.26, 284, 483.74, 284, 473.23, 284, 462.71, 284, 452.19, 284, 441.68, 284, 431.16, 284, 420.65, 284, 410.13, 284, 399.61, 284, 389.1, 284, 378.58, 284, 368.06, 284, 357.55, 284, 347.03, 284, 336.52, 284, 326, 284, 315.48, 284, 304.97, 284, 294.45, 284, 283.94, 284, 273.42, 284, 262.9, 284, 252.39, 284, 241.87, 284, 231.35, 284, 220.84, 284, 210.32, 284, 199.81, 284, 189.29, 284, 178.77, 284, 168.26, 284, 157.74, 284, 147.23, 284, 136.71, 284, 126.19, 284, 115.68, 284, 105.16, 284, 94.65, 284, 84.13, 284, 73.61, 284, 63.1, 284, 52.58, 284, 42.06, 284, 31.55, 284, 21.03, 284, 10.52, 284, 0)
@@ -162,7 +257,7 @@ polygons = [PackedInt32Array(0, 1, 124, 125), PackedInt32Array(1, 2, 123, 124), 
 bones = ["Hips/ThighBack", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.95, 0.87, 0.76, 0.63, 0.49, 0.35, 0.23, 0.12, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.04, 0.12, 0.23, 0.35, 0.49, 0.63, 0.76, 0.87, 0.95, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/ThighBack/ShinBack", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.05, 0.13, 0.24, 0.37, 0.51, 0.65, 0.77, 0.88, 0.96, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.96, 0.88, 0.77, 0.65, 0.51, 0.37, 0.24, 0.13, 0.05, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="BootBack" type="Polygon2D" parent="Facing/Rig" unique_id=771883641]
-texture = ExtResource("rig_boot_back")
+texture = SubResource("lit_boot_back")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-207.1, -178.2, 1.57, -178.2, 1.57, 4.47, -207.1, 4.47)
 uv = PackedVector2Array(0, 0, 313, 0, 313, 274, 0, 274)
@@ -170,7 +265,7 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/ThighBack/ShinBack/FootBack", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="LegFront" type="Polygon2D" parent="Facing/Rig" unique_id=740084780]
-texture = ExtResource("rig_leg")
+texture = SubResource("lit_leg")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-45.53, -531.14, -45.09, -524.14, -44.65, -517.14, -44.21, -510.15, -43.77, -503.15, -43.33, -496.15, -42.89, -489.15, -42.45, -482.16, -42.01, -475.16, -41.57, -468.16, -41.13, -461.17, -40.69, -454.17, -40.25, -447.17, -39.81, -440.18, -39.37, -433.18, -38.93, -426.18, -38.49, -419.19, -38.05, -412.19, -37.61, -405.19, -37.17, -398.19, -36.72, -391.2, -36.28, -384.2, -35.84, -377.2, -35.4, -370.21, -34.96, -363.21, -34.52, -356.21, -34.08, -349.22, -33.64, -342.22, -33.2, -335.22, -32.76, -328.23, -32.32, -321.23, -31.88, -314.23, -31.44, -307.23, -31, -300.24, -30.56, -293.24, -30.12, -286.24, -29.68, -279.25, -29.24, -272.25, -28.8, -265.25, -28.36, -258.26, -27.92, -251.26, -27.48, -244.26, -27.04, -237.27, -26.6, -230.27, -26.16, -223.27, -25.72, -216.27, -25.28, -209.28, -24.84, -202.28, -24.4, -195.28, -23.96, -188.29, -23.52, -181.29, -23.08, -174.29, -22.64, -167.3, -22.2, -160.3, -21.76, -153.3, -21.32, -146.31, -20.88, -139.31, -20.44, -132.31, -20, -125.31, -19.56, -118.32, -19.12, -111.32, -18.68, -104.32, -18.24, -97.33, 170.72, -109.22, 170.28, -116.21, 169.84, -123.21, 169.4, -130.21, 168.96, -137.2, 168.52, -144.2, 168.08, -151.2, 167.64, -158.19, 167.2, -165.19, 166.76, -172.19, 166.32, -179.18, 165.88, -186.18, 165.44, -193.18, 165, -200.18, 164.56, -207.17, 164.12, -214.17, 163.68, -221.17, 163.24, -228.16, 162.8, -235.16, 162.36, -242.16, 161.92, -249.15, 161.48, -256.15, 161.04, -263.15, 160.6, -270.14, 160.16, -277.14, 159.72, -284.14, 159.28, -291.14, 158.84, -298.13, 158.4, -305.13, 157.96, -312.13, 157.52, -319.12, 157.08, -326.12, 156.64, -333.12, 156.2, -340.11, 155.76, -347.11, 155.32, -354.11, 154.88, -361.1, 154.44, -368.1, 154, -375.1, 153.56, -382.09, 153.12, -389.09, 152.68, -396.09, 152.23, -403.09, 151.79, -410.08, 151.35, -417.08, 150.91, -424.08, 150.47, -431.07, 150.03, -438.07, 149.59, -445.07, 149.15, -452.06, 148.71, -459.06, 148.27, -466.06, 147.83, -473.05, 147.39, -480.05, 146.95, -487.05, 146.51, -494.05, 146.07, -501.04, 145.63, -508.04, 145.19, -515.04, 144.75, -522.03, 144.31, -529.03, 143.87, -536.03, 143.43, -543.02)
 uv = PackedVector2Array(0, 0, 0, 10.52, 0, 21.03, 0, 31.55, 0, 42.06, 0, 52.58, 0, 63.1, 0, 73.61, 0, 84.13, 0, 94.65, 0, 105.16, 0, 115.68, 0, 126.19, 0, 136.71, 0, 147.23, 0, 157.74, 0, 168.26, 0, 178.77, 0, 189.29, 0, 199.81, 0, 210.32, 0, 220.84, 0, 231.35, 0, 241.87, 0, 252.39, 0, 262.9, 0, 273.42, 0, 283.94, 0, 294.45, 0, 304.97, 0, 315.48, 0, 326, 0, 336.52, 0, 347.03, 0, 357.55, 0, 368.06, 0, 378.58, 0, 389.1, 0, 399.61, 0, 410.13, 0, 420.65, 0, 431.16, 0, 441.68, 0, 452.19, 0, 462.71, 0, 473.23, 0, 483.74, 0, 494.26, 0, 504.77, 0, 515.29, 0, 525.81, 0, 536.32, 0, 546.84, 0, 557.35, 0, 567.87, 0, 578.39, 0, 588.9, 0, 599.42, 0, 609.94, 0, 620.45, 0, 630.97, 0, 641.48, 0, 652, 284, 652, 284, 641.48, 284, 630.97, 284, 620.45, 284, 609.94, 284, 599.42, 284, 588.9, 284, 578.39, 284, 567.87, 284, 557.35, 284, 546.84, 284, 536.32, 284, 525.81, 284, 515.29, 284, 504.77, 284, 494.26, 284, 483.74, 284, 473.23, 284, 462.71, 284, 452.19, 284, 441.68, 284, 431.16, 284, 420.65, 284, 410.13, 284, 399.61, 284, 389.1, 284, 378.58, 284, 368.06, 284, 357.55, 284, 347.03, 284, 336.52, 284, 326, 284, 315.48, 284, 304.97, 284, 294.45, 284, 283.94, 284, 273.42, 284, 262.9, 284, 252.39, 284, 241.87, 284, 231.35, 284, 220.84, 284, 210.32, 284, 199.81, 284, 189.29, 284, 178.77, 284, 168.26, 284, 157.74, 284, 147.23, 284, 136.71, 284, 126.19, 284, 115.68, 284, 105.16, 284, 94.65, 284, 84.13, 284, 73.61, 284, 63.1, 284, 52.58, 284, 42.06, 284, 31.55, 284, 21.03, 284, 10.52, 284, 0)
@@ -178,7 +273,7 @@ polygons = [PackedInt32Array(0, 1, 124, 125), PackedInt32Array(1, 2, 123, 124), 
 bones = ["Hips/ThighFront", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.91, 0.82, 0.7, 0.56, 0.42, 0.29, 0.17, 0.08, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.08, 0.17, 0.29, 0.42, 0.56, 0.7, 0.82, 0.91, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/ThighFront/ShinFront", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.09, 0.18, 0.3, 0.44, 0.58, 0.71, 0.83, 0.92, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.92, 0.83, 0.71, 0.58, 0.44, 0.3, 0.18, 0.09, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="BootFront" type="Polygon2D" parent="Facing/Rig" unique_id=554780056]
-texture = ExtResource("rig_boot_front")
+texture = SubResource("lit_boot_front")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(4.23, -182.04, 232.23, -182.04, 232.23, 6.63, 4.23, 6.63)
 uv = PackedVector2Array(0, 0, 342, 0, 342, 283, 0, 283)
@@ -186,7 +281,7 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/ThighFront/ShinFront/FootFront", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="Body" type="Polygon2D" parent="Facing/Rig" unique_id=1602904335]
-texture = ExtResource("rig_body")
+texture = SubResource("lit_body")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-153.36, -857.79, 230.64, -857.79, 230.64, -337.79, -153.36, -337.79)
 uv = PackedVector2Array(0, 0, 576, 0, 576, 780, 0, 780)
@@ -195,7 +290,7 @@ bones = ["Hips/Torso", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="Hook" type="Polygon2D" parent="Facing/Rig" unique_id=365034701]
 position = Vector2(-25, 33.333313)
-texture = ExtResource("rig_hook")
+texture = SubResource("lit_hook")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-417.64, -952.84, -190.98, -952.84, -190.98, -772.17, -417.64, -772.17)
 uv = PackedVector2Array(0, 0, 340, 0, 340, 271, 0, 271)
@@ -204,7 +299,7 @@ bones = ["Hips/Torso", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="Pack" type="Polygon2D" parent="Facing/Rig" unique_id=247487645]
 position = Vector2(4.5776367e-05, 0)
-texture = ExtResource("rig_pack")
+texture = SubResource("lit_pack")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-398.12, -830.16, -40.12, -830.16, -40.12, -338.16, -398.12, -338.16)
 uv = PackedVector2Array(0, 0, 537, 0, 537, 738, 0, 738)
@@ -213,7 +308,7 @@ bones = ["Hips/Torso", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="Flap" type="Polygon2D" parent="Facing/Rig" unique_id=2007982417]
 position = Vector2(25, -16.666668)
-texture = ExtResource("rig_flap")
+texture = SubResource("lit_flap")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-371.37, -825.45, -71.37, -825.45, -71.37, -604.12, -371.37, -604.12)
 uv = PackedVector2Array(0, 0, 450, 0, 450, 332, 0, 332)
@@ -222,7 +317,7 @@ bones = ["Hips/Torso", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="LanternArt" type="Polygon2D" parent="Facing/Rig" unique_id=2030942488]
 position = Vector2(-25, 25)
-texture = ExtResource("rig_lantern")
+texture = SubResource("lit_lantern")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-476.67, -894.36, -310.67, -894.36, -310.67, -639.02, -476.67, -639.02)
 uv = PackedVector2Array(0, 0, 249, 0, 249, 383, 0, 383)
@@ -232,7 +327,7 @@ bones = ["Hips/Torso/Lantern", PackedFloat32Array(1, 1, 1, 1)]
 [node name="ScarfTail" type="Polygon2D" parent="Facing/Rig" unique_id=957426022]
 position = Vector2(-33.333344, 0)
 rotation = 0.08096381
-texture = ExtResource("rig_scarf_tail")
+texture = SubResource("lit_scarf_tail")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-238.6, -784.8, -37.27, -784.8, -37.27, -231.47, -238.6, -231.47)
 uv = PackedVector2Array(0, 0, 302, 0, 302, 830, 0, 830)
@@ -240,7 +335,8 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="GloveFront" type="Polygon2D" parent="Facing/Rig" unique_id=2102981384]
-texture = ExtResource("rig_glove_front")
+position = Vector2(-8.333334, -6.66672)
+texture = SubResource("lit_glove_front")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-101.83, -533.92, 28.39, -505.29, -7.68, -341.2, -137.91, -369.84)
 uv = PackedVector2Array(0, 0, 200, 0, 200, 252, 0, 252)
@@ -248,7 +344,8 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso/UpperArmFront/ForearmFront/HandFront", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="ArmFront" type="Polygon2D" parent="Facing/Rig" unique_id=1397184717]
-texture = ExtResource("rig_arm")
+position = Vector2(-8.333334, -6.66672)
+texture = SubResource("lit_arm")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-67.21, -790.75, -68.7, -783.94, -70.2, -777.12, -71.7, -770.31, -73.2, -763.49, -74.7, -756.68, -76.2, -749.86, -77.69, -743.05, -79.19, -736.23, -80.69, -729.42, -82.19, -722.6, -83.69, -715.79, -85.19, -708.97, -86.68, -702.16, -88.18, -695.34, -89.68, -688.53, -91.18, -681.71, -92.68, -674.9, -94.18, -668.08, -95.67, -661.27, -97.17, -654.45, -98.67, -647.64, -100.17, -640.82, -101.67, -634.01, -103.17, -627.19, -104.67, -620.38, -106.16, -613.56, -107.66, -606.75, -109.16, -599.93, -110.66, -593.12, -112.16, -586.3, -113.66, -579.49, -115.15, -572.67, -116.65, -565.86, -118.15, -559.04, -119.65, -552.23, -121.15, -545.41, -122.65, -538.6, -124.14, -531.78, -125.64, -524.97, -127.14, -518.15, -128.64, -511.34, -130.14, -504.52, -131.64, -497.71, -133.13, -490.89, -134.63, -484.08, 26.84, -448.58, 28.34, -455.39, 29.84, -462.21, 31.34, -469.02, 32.84, -475.84, 34.34, -482.65, 35.83, -489.47, 37.33, -496.28, 38.83, -503.1, 40.33, -509.91, 41.83, -516.73, 43.33, -523.54, 44.82, -530.36, 46.32, -537.17, 47.82, -543.99, 49.32, -550.8, 50.82, -557.62, 52.32, -564.43, 53.81, -571.25, 55.31, -578.06, 56.81, -584.88, 58.31, -591.69, 59.81, -598.51, 61.31, -605.32, 62.8, -612.14, 64.3, -618.95, 65.8, -625.77, 67.3, -632.58, 68.8, -639.4, 70.3, -646.21, 71.8, -653.03, 73.29, -659.84, 74.79, -666.66, 76.29, -673.47, 77.79, -680.29, 79.29, -687.1, 80.79, -693.92, 82.28, -700.73, 83.78, -707.55, 85.28, -714.36, 86.78, -721.18, 88.28, -727.99, 89.78, -734.81, 91.27, -741.62, 92.77, -748.44, 94.27, -755.25)
 uv = PackedVector2Array(0, 0, 0, 10.47, 0, 20.93, 0, 31.4, 0, 41.87, 0, 52.33, 0, 62.8, 0, 73.27, 0, 83.73, 0, 94.2, 0, 104.67, 0, 115.13, 0, 125.6, 0, 136.07, 0, 146.53, 0, 157, 0, 167.47, 0, 177.93, 0, 188.4, 0, 198.87, 0, 209.33, 0, 219.8, 0, 230.27, 0, 240.73, 0, 251.2, 0, 261.67, 0, 272.13, 0, 282.6, 0, 293.07, 0, 303.53, 0, 314, 0, 324.47, 0, 334.93, 0, 345.4, 0, 355.87, 0, 366.33, 0, 376.8, 0, 387.27, 0, 397.73, 0, 408.2, 0, 418.67, 0, 429.13, 0, 439.6, 0, 450.07, 0, 460.53, 0, 471, 248, 471, 248, 460.53, 248, 450.07, 248, 439.6, 248, 429.13, 248, 418.67, 248, 408.2, 248, 397.73, 248, 387.27, 248, 376.8, 248, 366.33, 248, 355.87, 248, 345.4, 248, 334.93, 248, 324.47, 248, 314, 248, 303.53, 248, 293.07, 248, 282.6, 248, 272.13, 248, 261.67, 248, 251.2, 248, 240.73, 248, 230.27, 248, 219.8, 248, 209.33, 248, 198.87, 248, 188.4, 248, 177.93, 248, 167.47, 248, 157, 248, 146.53, 248, 136.07, 248, 125.6, 248, 115.13, 248, 104.67, 248, 94.2, 248, 83.73, 248, 73.27, 248, 62.8, 248, 52.33, 248, 41.87, 248, 31.4, 248, 20.93, 248, 10.47, 248, 0)
@@ -256,7 +353,7 @@ polygons = [PackedInt32Array(0, 1, 90, 91), PackedInt32Array(1, 2, 89, 90), Pack
 bones = ["Hips/Torso/UpperArmFront", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.92, 0.8, 0.65, 0.47, 0.3, 0.16, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.05, 0.16, 0.3, 0.47, 0.65, 0.8, 0.92, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/UpperArmFront/ForearmFront", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.08, 0.2, 0.35, 0.53, 0.7, 0.84, 0.95, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.95, 0.84, 0.7, 0.53, 0.35, 0.2, 0.08, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
 
 [node name="HeadArt" type="Polygon2D" parent="Facing/Rig" unique_id=301787240]
-texture = ExtResource("rig_head")
+texture = SubResource("lit_head")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-220.04, -1290.69, 257.3, -1290.69, 257.3, -779.36, -220.04, -779.36)
 uv = PackedVector2Array(0, 0, 716, 0, 716, 767, 0, 767)
@@ -281,7 +378,7 @@ bones = ["Hips/Torso/Head", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="ScarfWrap" type="Polygon2D" parent="Facing/Rig" unique_id=165944322]
 position = Vector2(0, -16.666672)
-texture = ExtResource("rig_scarf_wrap")
+texture = SubResource("lit_scarf_wrap")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-130.7, -878.1, 157.3, -878.1, 157.3, -714.1, -130.7, -714.1)
 uv = PackedVector2Array(0, 0, 432, 0, 432, 246, 0, 246)
@@ -289,7 +386,7 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="Cap" type="Polygon2D" parent="Facing/Rig" unique_id=1460708912]
-texture = ExtResource("rig_cap")
+texture = SubResource("lit_cap")
 skeleton = NodePath("../Skeleton")
 polygon = PackedVector2Array(-290.07, -1342.23, 346, -1442.97, 409.52, -1041.97, -226.56, -941.22)
 uv = PackedVector2Array(0, 0, 966, 0, 966, 609, 0, 609)

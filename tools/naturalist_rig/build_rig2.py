@@ -1,7 +1,8 @@
 """Writes scenes/player.tscn for the naturalist rig built from the vector parts.
 
 Every layer is a Polygon2D whose texture is one part SVG (cut by
-make_rig_parts.py). Rigid parts are quads following one bone; sleeves and
+make_rig_parts.py), paired with its lighting map in a CanvasTexture once
+make_lighting_maps.py has made one. Rigid parts are quads following one bone; sleeves and
 trouser legs are two-column strips weighted to two bones so elbows and knees
 bend. Coordinates: concept px minus ORIGIN (the ground point between the
 boots); Facing scales the rig down to game size.
@@ -81,9 +82,18 @@ def place(part, rot, target):
 def fmt(v):
     return ("%.2f" % v).rstrip("0").rstrip(".")
 
-def uid(name):
-    s = open(os.path.join(RIG_DIR, name + ".svg.import")).read()
+def uid(file):
+    s = open(os.path.join(RIG_DIR, file + ".import")).read()
     return re.search(r'uid="([^"]+)"', s).group(1)
+
+# The lantern's light: on the Lantern bone at the glass, lighting the kid and the world nearby.
+LANTERN_LIGHT = ('[node name="LanternLight" type="PointLight2D" parent="Facing/Rig/Skeleton/Hips/Torso/Lantern"]\n'
+                 'position = Vector2(0, 140)\ncolor = Color(1, 0.66, 0.3, 1)\nenergy = 0.4\n'
+                 'texture = SubResource("lantern_glow")\ntexture_scale = 4.0\nheight = 12.0\n')
+LANTERN_GLOW = ('[sub_resource type="Gradient" id="lantern_falloff"]\noffsets = PackedFloat32Array(0, 0.3, 1)\n'
+                'colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)\n\n'
+                '[sub_resource type="GradientTexture2D" id="lantern_glow"]\ngradient = SubResource("lantern_falloff")\n'
+                'width = 256\nheight = 256\nfill = 1\nfill_from = Vector2(0.5, 0.5)\nfill_to = Vector2(1, 0.5)\n')
 
 def mesh(node, part, rot, target, kind):
     W, H = P[part]["size"]
@@ -107,11 +117,18 @@ def mesh(node, part, rot, target, kind):
     return [f(*q) for q in uvs], uvs, polys, [(upper, [1.0 - w for w in wl]), (lower, wl)]
 
 tex = sorted({t for _, t, _, _, _ in LAYERS})
+# Parts with a lighting map (from make_lighting_maps.py) get a CanvasTexture: picture + map.
+lit = [t for t in tex if os.path.exists(os.path.join(RIG_DIR, t + "_n.png.import"))]
 o = ['[gd_scene format=3 uid="uid://kln8tudhgilg"]\n',
      '[ext_resource type="Script" uid="uid://b6snx2cum8jjk" path="res://scripts/player.gd" id="1_script"]']
 for t in tex:
-    o.append('[ext_resource type="Texture2D" uid="%s" path="res://art/characters/naturalist/rig/%s.svg" id="rig_%s"]' % (uid(t), t, t))
+    o.append('[ext_resource type="Texture2D" uid="%s" path="res://art/characters/naturalist/rig/%s.svg" id="rig_%s"]' % (uid(t + ".svg"), t, t))
+for t in lit:
+    o.append('[ext_resource type="Texture2D" uid="%s" path="res://art/characters/naturalist/rig/%s_n.png" id="rig_%s_n"]' % (uid(t + "_n.png"), t, t))
 o.append('\n[sub_resource type="CapsuleShape2D" id="1_shape"]\nradius = 30.0\nheight = 160.0\n')
+for t in lit:
+    o.append('[sub_resource type="CanvasTexture" id="lit_%s"]\ndiffuse_texture = ExtResource("rig_%s")\nnormal_texture = ExtResource("rig_%s_n")\n' % (t, t, t))
+o.append(LANTERN_GLOW)
 o.append('[node name="Player" type="CharacterBody2D" unique_id=855665617]\nscript = ExtResource("1_script")\n')
 o.append('[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=470771992]\nposition = Vector2(0, -80)\nshape = SubResource("1_shape")\n')
 o.append('[node name="Facing" type="Node2D" parent="." unique_id=1372282291]\nscale = Vector2(0.12, 0.12)\n')
@@ -131,10 +148,12 @@ for n, parent, key in BONES:
     if full not in children:
         o += ["auto_calculate_length_and_angle = false", "length = 60.0", "bone_angle = %s.0" % LEAF_ANGLE.get(n, 90)]
     o.append("")
+    if full == "Hips/Torso/Lantern":
+        o.append(LANTERN_LIGHT)
 for node, part, rot, target, kind in LAYERS:
     verts, uvs, polys, bones = mesh(node, part, rot, target, kind)
     o.append('[node name="%s" type="Polygon2D" parent="Facing/Rig"]' % node)
-    o.append('texture = ExtResource("rig_%s")' % part)
+    o.append(('texture = SubResource("lit_%s")' if part in lit else 'texture = ExtResource("rig_%s")') % part)
     o.append('skeleton = NodePath("../Skeleton")')
     o.append("polygon = PackedVector2Array(" + ", ".join("%s, %s" % (fmt(x), fmt(y)) for x, y in verts) + ")")
     o.append("uv = PackedVector2Array(" + ", ".join("%s, %s" % (fmt(x), fmt(y)) for x, y in uvs) + ")")
