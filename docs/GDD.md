@@ -243,6 +243,7 @@ Candidate biomes for later worlds: rainforest canopy, coral reef and tide pools,
 Wondrous with a touch of mystery: indie atmosphere in the spirit of Hollow Knight, Limbo and Maskborne, softened for kids.
 
 - **Worlds.** Dark, soft and tactile, lit by glowing points of interest. Light guides the eye, so anything interactive catches light or glows. Layered depth with foreground silhouettes.
+- **Characters.** Sharp, clean line art with flat cel shading that stays crisp at any zoom; it's a selling point. Each character is drawn as separate parts made for the rig, not cut out of a concept painting. See the [naturalist art spec](naturalist-art-spec.md).
 - **Creatures.** Strong, readable silhouettes that work on small screens, with clear animated "tells" kids can learn to read.
 - **The journal.** Ink and watercolor on cream paper, like an old naturalist's field guide. Kids' own drawings are part of the look.
 - **The ancients.** Woven rope, carved wood, shell mosaics and glowing moss. The kid's patched-together repairs blend with it over time.
@@ -338,7 +339,7 @@ Built in Godot with scenes for everything visible and scripts for behavior, the 
 | Communication between systems | Signals, such as a creature emitting "fact confirmed" for the journal to hear |
 | Touch controls | On-screen stick and buttons as UI nodes |
 
-The game is 2D. Characters are cutout rigs: layered parts parented in a node tree and animated with AnimationPlayer, while code handles secondary motion such as the scarf and lantern swinging.
+The game is 2D. Characters are cutout rigs: separately drawn parts bound to a skeleton of bones, so arms and legs bend smoothly without seams. They're animated with AnimationPlayer, while code handles secondary motion such as the scarf and lantern swinging.
 
 ## Production plan
 

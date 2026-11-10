@@ -1,7 +1,8 @@
 extends CharacterBody2D
 ## The naturalist: forgiving platforming plus animation state.
-## Build the cutout rig under the "Rig" node; this script flips it
-## to face the direction of travel and plays animations by name:
+## The cutout rig lives under Facing/Rig. This script flips "Facing" to face
+## the direction of travel, so animations stay free to key the Rig's own
+## scale (squash and stretch). It plays animations by name:
 ## "idle", "walk", "jump" and "fall" (any that don't exist yet are skipped).
 
 @export var walk_speed := 220.0
@@ -14,7 +15,7 @@ extends CharacterBody2D
 ## Falling below this height returns the kid to the last safe spot.
 @export var fall_limit_y := 1500.0
 
-@onready var rig: Node2D = $Rig
+@onready var facing: Node2D = $Facing
 @onready var anim: AnimationPlayer = $AnimationPlayer
 
 var _coyote := 0.0
@@ -48,8 +49,8 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	velocity.x = direction * walk_speed
 	if direction != 0.0:
-		# Keep the rig's size; only flip which way it faces.
-		rig.scale.x = absf(rig.scale.x) * (1.0 if direction > 0.0 else -1.0)
+		# Keep Facing's size; only flip which way it faces.
+		facing.scale.x = absf(facing.scale.x) * (1.0 if direction > 0.0 else -1.0)
 
 	move_and_slide()
 
