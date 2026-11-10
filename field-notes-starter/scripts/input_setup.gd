@@ -8,6 +8,7 @@ const ACTIONS := {
 	"move_right": [KEY_D, KEY_RIGHT],
 	"jump": [KEY_SPACE, KEY_W, KEY_UP],
 	"use": [KEY_E],
+	"journal": [KEY_J],
 }
 
 

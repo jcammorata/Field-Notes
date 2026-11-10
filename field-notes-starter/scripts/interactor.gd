@@ -1,0 +1,59 @@
+extends Area2D
+## The kid's reach. When Use is pressed, the kid acts on the nearest thing in
+## reach: bends down for an item (held_item.gd runs that), or holds out the
+## item in hand to a creature.
+## With nothing in hand, the creature just looks curious.
+
+@onready var _kid: Player = get_parent()
+
+var _busy := false   # still finishing the last action
+
+
+func _physics_process(_delta: float) -> void:
+	if _busy or not Input.is_action_just_pressed("use"):
+		return
+	var target := _nearest()
+	if target == null:
+		return
+	_busy = true
+	if target is Pickup:
+		await _kid.hands.pick_up(target as Pickup)
+	elif target is Creature:
+		var creature := target as Creature
+		if Backpack.in_hand and _kid.is_on_floor():
+			_kid.start_action(&"offer", creature.global_position)
+			await _make_room(creature)
+			await creature.offer(Backpack.in_hand, _kid)
+			_kid.end_action()
+		else:
+			await creature.greet(_kid)
+	_busy = false
+
+
+## Shuffles the kid back if they're closer than the creature's offer_distance,
+## a little each physics frame, stopping at walls.
+func _make_room(creature: Creature) -> void:
+	var away := signf(_kid.global_position.x - creature.global_position.x)
+	if away == 0.0:
+		away = -1.0
+	var gap := creature.offer_distance - absf(_kid.global_position.x - creature.global_position.x)
+	for i in 9:
+		if gap <= 0.0:
+			return
+		_kid.move_and_collide(Vector2(away * minf(gap, creature.offer_distance / 9.0), 0.0))
+		gap = creature.offer_distance - absf(_kid.global_position.x - creature.global_position.x)
+		await get_tree().physics_frame
+
+
+## The pickup or creature in reach that's closest, or null.
+func _nearest() -> Node2D:
+	var best: Node2D = null
+	var best_distance := INF
+	var things: Array = get_overlapping_areas() + get_overlapping_bodies()
+	for thing: Node2D in things:
+		if thing is Pickup or thing is Creature:
+			var distance := thing.global_position.distance_to(global_position)
+			if distance < best_distance:
+				best = thing
+				best_distance = distance
+	return best

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bgmmqhqnl36cn"]
+
+[ext_resource type="Script" uid="uid://04gbqs5xrs1d" path="res://scripts/sparkle.gd" id="1_cquhs"]
+
+[sub_resource type="Gradient" id="Gradient_cquhs"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_17gvb"]
+gradient = SubResource("Gradient_cquhs")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_uiqsd"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.98, 0.85, 1, 1, 0.85, 0.45, 1, 1, 0.8, 0.4, 0)
+
+[node name="Sparkle" type="CPUParticles2D" unique_id=359899080]
+z_index = 6
+emitting = false
+amount = 14
+texture = SubResource("GradientTexture2D_17gvb")
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 90)
+initial_velocity_min = 40.0
+initial_velocity_max = 110.0
+scale_amount_min = 0.4
+scale_amount_max = 0.9
+color_ramp = SubResource("Gradient_uiqsd")
+script = ExtResource("1_cquhs")

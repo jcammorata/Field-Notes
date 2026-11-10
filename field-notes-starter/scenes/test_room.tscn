@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://kln8tudhgilg" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://c0s7gmf45h26f" path="res://scenes/touch_controls.tscn" id="2_touch"]
+[ext_resource type="PackedScene" uid="uid://cxashwvck00xy" path="res://scenes/pickup.tscn" id="3_pickup"]
+[ext_resource type="Resource" uid="uid://4s1pnyxxemnw" path="res://items/leaf.tres" id="4_leaf"]
+[ext_resource type="Resource" uid="uid://cn645noell7oq" path="res://items/glowmoth.tres" id="5_glowmoth"]
+[ext_resource type="Resource" uid="uid://xly6kdy4o3mv" path="res://items/rope.tres" id="6_rope"]
+[ext_resource type="PackedScene" uid="uid://bd2wdd4yy0uwu" path="res://scenes/creatures/bubble_toad.tscn" id="7_toad"]
+[ext_resource type="PackedScene" uid="uid://cx6b2us1j41yn" path="res://scenes/hud.tscn" id="8_hud"]
 
 [sub_resource type="RectangleShape2D" id="1_floor"]
 size = Vector2(4000, 80)
@@ -9,13 +15,16 @@ size = Vector2(4000, 80)
 [sub_resource type="RectangleShape2D" id="2_ledge"]
 size = Vector2(300, 40)
 
+[sub_resource type="RectangleShape2D" id="3_high_ledge"]
+size = Vector2(300, 30)
+
 [node name="TestRoom" type="Node2D" unique_id=1879192447]
 
 [node name="Background" type="ColorRect" parent="." unique_id=154237039]
 offset_left = -2000.0
-offset_top = -1200.0
+offset_top = -1199.0
 offset_right = 3000.0
-offset_bottom = 1200.0
+offset_bottom = 1201.0
 color = Color(0.17, 0.18, 0.28, 1)
 
 [node name="Ambient" type="CanvasModulate" parent="." unique_id=1371990625]
@@ -42,7 +51,7 @@ offset_bottom = 40.0
 color = Color(0.09, 0.1, 0.17, 1)
 
 [node name="Ledge" type="StaticBody2D" parent="." unique_id=914551697]
-position = Vector2(1000, 560)
+position = Vector2(883, 560)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge" unique_id=834575690]
 shape = SubResource("2_ledge")
@@ -54,7 +63,39 @@ offset_right = 150.0
 offset_bottom = 20.0
 color = Color(0.09, 0.1, 0.17, 1)
 
+[node name="HighLedge" type="StaticBody2D" parent="." unique_id=85280632]
+position = Vector2(1620, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HighLedge" unique_id=2103286354]
+shape = SubResource("3_high_ledge")
+
+[node name="Visual" type="ColorRect" parent="HighLedge" unique_id=1134300224]
+offset_left = -150.0
+offset_top = -15.0
+offset_right = 150.0
+offset_bottom = 15.0
+color = Color(0.09, 0.1, 0.17, 1)
+
+[node name="Leaf" parent="." unique_id=1427756999 instance=ExtResource("3_pickup")]
+position = Vector2(554, 593)
+item = ExtResource("4_leaf")
+
+[node name="Glowmoth" parent="." unique_id=827181653 instance=ExtResource("3_pickup")]
+position = Vector2(250, 596)
+item = ExtResource("5_glowmoth")
+
+[node name="Rope" parent="." unique_id=1869626038 instance=ExtResource("3_pickup")]
+position = Vector2(1670, 362)
+item = ExtResource("6_rope")
+size = 48.0
+
+[node name="BubbleToad" parent="." unique_id=98089256 instance=ExtResource("7_toad")]
+position = Vector2(1330, 640)
+
 [node name="Player" parent="." unique_id=1287568524 instance=ExtResource("1_player")]
-position = Vector2(400, 640)
+position = Vector2(-42, 640)
 
 [node name="TouchControls" parent="." unique_id=1468107093 instance=ExtResource("2_touch")]
+visible = false
+
+[node name="HUD" parent="." unique_id=970083083 instance=ExtResource("8_hud")]

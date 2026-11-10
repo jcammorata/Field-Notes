@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="176" viewBox="0 0 240 176">
+  <!-- Stand-in for the Bubble Toad until its real art exists. Faces right;
+       drawn at twice its on-screen size. -->
+  <ellipse cx="54" cy="152" rx="40" ry="19" fill="#4f7a49" stroke="#211a15" stroke-width="6"/>
+  <path d="M 18 158 C 10 98 52 52 120 52 C 186 52 228 98 222 158 Z" fill="#6d9a5c" stroke="#211a15" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 128 158 C 130 122 164 104 204 114 C 218 126 222 142 222 158 Z" fill="#c9d99a" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="70" cy="94" r="9" fill="#4f7a49"/>
+  <circle cx="98" cy="76" r="7" fill="#4f7a49"/>
+  <circle cx="56" cy="124" r="6" fill="#4f7a49"/>
+  <circle cx="148" cy="54" r="24" fill="#6d9a5c" stroke="#211a15" stroke-width="6"/>
+  <circle cx="190" cy="62" r="22" fill="#6d9a5c" stroke="#211a15" stroke-width="6"/>
+  <circle cx="151" cy="52" r="13" fill="#f3e7cf"/>
+  <circle cx="192" cy="60" r="12" fill="#f3e7cf"/>
+  <circle cx="155" cy="52" r="6" fill="#211a15"/>
+  <circle cx="196" cy="60" r="6" fill="#211a15"/>
+  <path d="M 225 106 C 210 120 180 122 150 112" fill="none" stroke="#211a15" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="190" cy="162" rx="26" ry="11" fill="#4f7a49" stroke="#211a15" stroke-width="5"/>
+</svg>

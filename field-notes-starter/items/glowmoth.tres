@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cn645noell7oq"]
+
+[ext_resource type="Texture2D" uid="uid://s3wxnf0g83dg" path="res://art/items/glowmoth.svg" id="1_xd6u8"]
+[ext_resource type="Script" uid="uid://bym4ewgon06j8" path="res://scripts/item_data.gd" id="2_0ce4d"]
+
+[resource]
+script = ExtResource("2_0ce4d")
+display_name = "Glowmoth"
+icon = ExtResource("1_xd6u8")

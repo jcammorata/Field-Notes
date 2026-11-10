@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Placeholder item picture: a glowmoth. -->
+  <circle cx="64" cy="64" r="60" fill="#f7f3b0" fill-opacity="0.25"/>
+  <path d="M 60 58 C 44 22 10 22 12 50 C 14 70 40 72 60 66 Z" fill="#eef2a6" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 68 58 C 84 22 118 22 116 50 C 114 70 88 72 68 66 Z" fill="#eef2a6" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 60 70 C 42 76 26 96 38 104 C 50 110 60 92 62 76 Z" fill="#d6e28a" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 68 70 C 86 76 102 96 90 104 C 78 110 68 92 66 76 Z" fill="#d6e28a" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="34" cy="48" r="7" fill="#fffde6"/>
+  <circle cx="94" cy="48" r="7" fill="#fffde6"/>
+  <rect x="57" y="40" width="14" height="52" rx="7" fill="#5a4636" stroke="#211a15" stroke-width="4"/>
+  <path d="M 61 42 C 56 28 48 22 42 20 M 67 42 C 72 28 80 22 86 20" fill="none" stroke="#211a15" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,5 +1,6 @@
 """Writes the naturalist's first-pass animations into player.tscn: RESET, idle,
-walk, jump and fall, posed from the key pose sheet (naturalist_poses.py).
+walk, jump, fall, offer (and its answers), pick_up and stow, posed from the key
+pose sheets (naturalist_poses.py).
 
 Every animation keys the same tracks (bone rotations, the Hips position, the
 Rig's scale, which swap pictures show, and whether the near arm draws above
@@ -7,13 +8,16 @@ the head), so switching animations never leaves anything behind. The
 AnimationPlayer gets a 0.1 s blend between animations, and Force Continuous
 for on/off tracks so swaps follow the playing animation during a blend.
 
-It refuses a scene that already has animations, so edits made in the editor
-are never overwritten. Run from the repo root:
-  python3 -I tools/naturalist_rig/make_animations.py field-notes-starter/scenes/player.tscn field-notes-starter/scenes/player.tscn
+Into a scene with no animations it writes them all. With --add, it writes only
+the ones the scene's library doesn't have yet. Either way, animations already in
+the scene, including any edited in the editor, are never overwritten. Run from
+the repo root:
+  python3 -I tools/naturalist_rig/make_animations.py [--add] field-notes-starter/scenes/player.tscn field-notes-starter/scenes/player.tscn
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from naturalist_poses import JUMP, PATH, STANDING, SWAPS, hips_position, walk_length, walk_poses
+from naturalist_poses import (JUMP, OFFER, OFFER_ACCEPTED, OFFER_REJECTED, PATH, PICK_BEND, STANDING, STOW, SWAPS,
+                              hips_position, walk_length, walk_poses)
 
 ROT = ["Torso", "Head", "UpperArmFront", "ForearmFront", "HandFront", "UpperArmBack", "ForearmBack", "HandBack",
        "ThighFront", "ShinFront", "FootFront", "ThighBack", "ShinBack", "FootBack"]
@@ -87,8 +91,9 @@ def animation(name, length, loop, keyed, interp=2, transition=1.0, extra=None):
     return "\n".join(lines) + "\n"
 
 
-def build():
-    anims = [animation("RESET", 0.001, False, [(0.0, {})])]
+def animations():
+    """Animation name -> its sub_resource text, in the order they're written."""
+    anims = {"RESET": animation("RESET", 0.001, False, [(0.0, {})])}
     # idle: breathing (the Rig grows 1.2% taller from the feet), a look up, one blink
     idle_extra = {
         "Facing/Rig:scale": [(0.0, (1.0, 1.0)), (1.0, (1.0, 1.012)), (2.0, (1.0, 1.0)), (3.0, (1.0, 1.012))],
@@ -100,25 +105,55 @@ def build():
         "Facing/Rig/Eye:visible": [(0.0, True), (0.9, False), (1.02, True)],
         "Facing/Rig/EyeClosed:visible": [(0.0, False), (0.9, True), (1.02, False)],
     }
-    anims.append(animation("idle", 4.0, True, [(0.0, STANDING)], interp=1, transition=-1.8, extra=idle_extra))
+    anims["idle"] = animation("idle", 4.0, True, [(0.0, STANDING)], interp=1, transition=-1.8, extra=idle_extra)
     length = walk_length()
-    anims.append(animation("walk", length, True, [(i * length / 8, p) for i, p in enumerate(walk_poses())]))
-    anims.append(animation("jump", 0.36, False, [(0.0, JUMP["launch"]), (0.3, JUMP["apex"])], interp=1, transition=-1.6))
-    anims.append(animation("fall", 0.32, False, [(0.0, JUMP["apex"]), (0.28, JUMP["fall"])], interp=1, transition=-1.6))
-    lib = ['[sub_resource type="AnimationLibrary" id="anim_library"]', "_data = {",
-           ",\n".join('&"%s": SubResource("anim_%s")' % (a, a) for a in ("RESET", "fall", "idle", "jump", "walk")), "}\n"]
-    return "\n".join(anims) + "\n" + "\n".join(lib)
+    anims["walk"] = animation("walk", length, True, [(i * length / 8, p) for i, p in enumerate(walk_poses())])
+    anims["jump"] = animation("jump", 0.36, False, [(0.0, JUMP["launch"]), (0.3, JUMP["apex"])], interp=1, transition=-1.6)
+    anims["fall"] = animation("fall", 0.32, False, [(0.0, JUMP["apex"]), (0.28, JUMP["fall"])], interp=1, transition=-1.6)
+    # offer: reach out, then hold the last frame until player.gd ends the action
+    anims["offer"] = animation("offer", 0.25, False, [(0.0, STANDING), (0.25, OFFER)], interp=1, transition=-1.6)
+    # the kid's answer to the creature's reaction; each holds its last frame
+    anims["offer_accepted"] = animation("offer_accepted", 0.2, False, [(0.0, OFFER), (0.2, OFFER_ACCEPTED)],
+                                        interp=1, transition=-1.6)
+    anims["offer_rejected"] = animation("offer_rejected", 0.25, False, [(0.0, OFFER), (0.25, OFFER_REJECTED)],
+                                        interp=1, transition=-1.6)
+    # bend down, grab at 0.25 s (player.gd's PICK_UP_GRAB), stand back up
+    anims["pick_up"] = animation("pick_up", 0.6, False, [(0.0, STANDING), (0.22, PICK_BEND), (0.32, PICK_BEND),
+                                                         (0.6, STANDING)], interp=1, transition=-1.6)
+    # reach back to the pack and return; the swap happens at 0.2 s
+    anims["stow"] = animation("stow", 0.6, False, [(0.0, STANDING), (0.2, STOW), (0.4, STOW), (0.6, STANDING)],
+                              interp=1, transition=-1.6)
+    return anims
+
+
+def library(names):
+    """The AnimationLibrary sub_resource that lists the animations, sorted as Godot sorts them."""
+    entries = ",\n".join('&"%s": SubResource("anim_%s")' % (n, n) for n in sorted(names))
+    return '[sub_resource type="AnimationLibrary" id="anim_library"]\n_data = {\n' + entries + "\n}\n"
 
 
 if __name__ == "__main__":
-    src, dst = sys.argv[1], sys.argv[2]
+    add = "--add" in sys.argv[1:]
+    src, dst = [a for a in sys.argv[1:] if a != "--add"]
     s = open(src).read()
-    if 'type="Animation"' in s or "libraries = {" in s:
-        raise SystemExit("The scene already has animations; not overwriting them.")
-    i = s.index("\n[node ")                   # resources go before the first node
-    s = s[:i] + "\n\n" + build() + s[i:]
-    m = re.search(r'\[node name="AnimationPlayer" type="AnimationPlayer" parent="\."[^\n]*\]\n', s)
-    s = (s[:m.end()] + 'libraries = {\n&"": SubResource("anim_library")\n}\n'
-         "callback_mode_discrete = 2\nplayback_default_blend_time = 0.1\n" + s[m.end():])
+    anims = animations()
+    if add:
+        m = re.search(r'\[sub_resource type="AnimationLibrary" id="anim_library"\]\n_data = \{\n(.*?)\n\}\n', s, re.S)
+        if not m:
+            raise SystemExit("No animation library written by this tool; nothing added.")
+        have = re.findall(r'&"([^"]+)": SubResource', m.group(1))
+        new = [n for n in anims if n not in have]
+        if not new:
+            raise SystemExit("The scene already has every animation; nothing added.")
+        s = s[:m.start()] + "\n".join(anims[n] for n in new) + "\n" + library(have + new) + s[m.end():]
+        print("added", ", ".join(new), "to", dst)
+    else:
+        if 'type="Animation"' in s or "libraries = {" in s:
+            raise SystemExit("The scene already has animations; not overwriting them. Use --add for missing ones.")
+        i = s.index("\n[node ")                   # resources go before the first node
+        s = s[:i] + "\n\n" + "\n".join(anims.values()) + "\n" + library(anims) + s[i:]
+        m = re.search(r'\[node name="AnimationPlayer" type="AnimationPlayer" parent="\."[^\n]*\]\n', s)
+        s = (s[:m.end()] + 'libraries = {\n&"": SubResource("anim_library")\n}\n'
+             "callback_mode_discrete = 2\nplayback_default_blend_time = 0.1\n" + s[m.end():])
+        print("wrote", dst, "(walk cycle %.3f s)" % walk_length())
     open(dst, "w").write(s)
-    print("wrote", dst, "(walk cycle %.3f s)" % walk_length())

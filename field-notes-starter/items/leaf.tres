@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://4s1pnyxxemnw"]
+
+[ext_resource type="Texture2D" uid="uid://xjdi6xr4qlc4" path="res://art/items/leaf.svg" id="1_5ts2s"]
+[ext_resource type="Script" uid="uid://bym4ewgon06j8" path="res://scripts/item_data.gd" id="2_yh43y"]
+
+[resource]
+script = ExtResource("2_yh43y")
+display_name = "Leaf"
+icon = ExtResource("1_5ts2s")

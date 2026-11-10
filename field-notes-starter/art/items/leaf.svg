@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Placeholder item picture: a leaf. -->
+  <g transform="rotate(-40 64 64)">
+    <path d="M 64 8 C 102 34 104 90 64 116 C 24 90 26 34 64 8 Z" fill="#7cb85a" stroke="#211a15" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 70 28 C 86 46 88 76 72 100" fill="none" stroke="#a9d77f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 64 18 L 64 124" stroke="#3f6b2c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 64 50 L 82 38 M 64 72 L 84 60 M 64 50 L 46 38 M 64 72 L 44 60" stroke="#3f6b2c" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

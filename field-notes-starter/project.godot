@@ -17,6 +17,8 @@ config/features=PackedStringArray("4.7")
 [autoload]
 
 InputSetup="*res://scripts/input_setup.gd"
+Backpack="*res://scripts/backpack.gd"
+Journal="*res://scripts/journal.gd"
 
 [display]
 

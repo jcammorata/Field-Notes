@@ -6,7 +6,9 @@ A Godot 4 adventure where kids learn to think like scientists by figuring out th
 
 1. Open Godot 4, choose **Import**, and select `project.godot` in this folder.
 2. Press **Play**. You'll get a test room with a floor and a ledge, and the naturalist standing in it.
-3. Controls: **A/D** or arrow keys to move, **Space** to jump, **E** to use. The touch controls work with the mouse too: drag in the lower left for the stick, and click Jump or Use. See **Touch controls** below, and **Testing on iPhone** to put the game on your phone.
+3. Controls: **A/D** or arrow keys to move, **Space** to jump, **E** to use (pick up, or offer what's in hand), **J** for the journal. The touch controls are hidden in the test room for now; see **Touch controls** below.
+   - If clicks do nothing in the running game, check the toolbar of Godot's **Game** tab: its first button, **Allow game input**, must be on. The two beside it (for selecting 2D or 3D nodes) send your clicks to the editor instead of the game.
+4. Try the guess-and-test loop with the Bubble Toad: see **The guess-and-test loop** below.
 
 ## Folder layout
 
@@ -15,16 +17,78 @@ art/characters/naturalist/rig/     the naturalist's pictures (SVG), cut from the
                                    lighting maps (*_n.png); the other PNGs there are no longer used
 art/characters/naturalist/source/  source art made to docs/naturalist-art-spec.md; Godot skips this folder
 art/characters/naturalist/parts/   the older parts-sheet art (no longer used)
-art/ui/                            the touch controls' pictures and the app icon (placeholders)
+art/ui/                            pictures for the touch controls and the journal button, and the app icon (placeholders)
+art/items/                         item pictures (placeholders)
+art/creatures/bubble_toad/         the Bubble Toad's stand-in pictures
+items/                             the items: leaf, glowmoth, rope (ItemData resources)
 scenes/player.tscn                 the naturalist (movement + rig)
-scenes/test_room.tscn              a floor and a ledge for testing, with daytime lighting and the touch controls
+scenes/test_room.tscn              the test room: ledges, the leaf, glowmoth, rope and Bubble Toad, the HUD,
+                                   daytime lighting, and the touch controls (hidden for now)
+scenes/creature.tscn               the base every creature inherits
+scenes/creatures/bubble_toad.tscn  the Bubble Toad (stand-in art)
+scenes/pickup.tscn                 an item lying in the world
+scenes/hud.tscn                    the backpack bar, journal button, stamp and journal page
 scenes/touch_controls.tscn         the on-screen stick and the Jump and Use buttons
-scripts/player.gd                  movement and animation switching
+scripts/player.gd                  movement, animation switching and actions such as offering
 scripts/joint_helper.gd            keeps knees and elbows round when they bend (on the helper bones)
 scripts/input_setup.gd             input actions, registered in code
 scripts/touch_stick.gd             the floating stick
 scripts/touch_button.gd            a round on-screen button that holds an input action
+scripts/backpack.gd, journal.gd    what the kid carries; what the kid has tested (autoloads)
+scripts/interactor.gd              Use: picks up or offers
+scripts/creature.gd, rules/        a creature's reactions, and its rule nodes (Eats, Bouncy)
+scripts/pickup.gd, item_data.gd    an item in the world; what an item is
+scripts/hud/                       the HUD's scripts
 ```
+
+## The guess-and-test loop
+
+The test room holds the phase 1 loop: find things, offer them to a creature, and see what the journal stamps.
+
+**Try it:** press **Play**.
+
+1. Walk to the glowmoth and the leaf and press **E** (Use) beside each. The kid bends down and the item flies into their hand.
+   - Picking up a second item puts the first one away: it arcs into the pack with a sparkle, and the flap bounces.
+   - The backpack bar at the top left shows everything carried, with a ring around the item in hand.
+   - Click another item in the bar and the kid reaches back to the pack to swap.
+2. Cross the ledge to the Bubble Toad and click its **?** (or press **J**). The journal opens on its page, which asks "What does it eat?".
+3. Press **E** to hold out what's in hand.
+   - **A leaf:** the toad sniffs, sneezes and turns away, and the kid takes the leaf back to look at it. A blue **Ruled out** stamp lands, then flies into the journal button, which bounces and shows a dot.
+   - **A glowmoth:** the toad eats it and the kid beams. An orange **Confirmed** stamp lands, and the "?" over the toad goes away.
+   - The very first stamp opens the journal by itself, unless you've already opened it, so kids learn where results go.
+4. Wrong guesses bring hints, and never the answer.
+   - After 2 wrong offers, the toad flicks its tongue at its food whenever it's near, lying in the world or in the kid's hand.
+   - After 4, the journal adds a hint and its button glows until you open it.
+5. Fed, the toad is content: jump on its back and it launches you to the high ledge, where there's a rope.
+
+The journal button at the top right, or **J**, opens the journal at any time; **J** or **Esc** closes it. The page lists each creature's question, its hint once it appears, and every idea with its stamp, with ruled-out ideas crossed out. The game pauses while it's open.
+
+To play again, stop and press **Play**.
+
+**How it's built:**
+
+- **Items** are resources in `items/`: each is an ItemData with a name and a picture. To add one, right-click `items/` in the FileSystem dock, choose **New Resource › ItemData**, and set **Display Name** and **Icon**.
+- **Pickups:** `scenes/pickup.tscn` is an item lying in the world. Drag it into a scene and choose its **Item** in the Inspector; the picture shows in the editor too. **Size** sets how big it's drawn. It glows and bobs so kids notice it.
+- **The backpack and the journal** (`scripts/backpack.gd`, `scripts/journal.gd`) are autoloads: scripts the whole game shares, listed in **Project Settings › Globals › Autoload**.
+- **Use** goes through the kid's **Interactor**, an Area2D on the Player that marks the kid's reach. It picks up the nearest pickup, or holds out the item in hand to the nearest creature. With nothing in hand, the creature just looks curious.
+- **The kid's hand:** **HeldItem**, a picture on the hand bone (`scripts/held_item.gd`), shows the item in hand and runs its trips in and out of the pack.
+  - Things fly to **PackOpening**, a marker on the Torso bone, and land with a sparkle (`scenes/sparkle.tscn`) and a bounce of the **Flap**.
+  - The poses are the kid's `pick_up` and `stow` animations.
+- **Creatures** all start from `scenes/creature.tscn`. Each species is an inherited scene in `scenes/creatures/`: it keeps the base's parts and adds its own pictures (under **Facing › Visual**), animations and rule nodes. To start a new species, choose **Scene › New Inherited Scene** and pick `creature.tscn`.
+  - **Rule nodes** (`scripts/rules/`) say how a creature behaves. **Eats** lists its foods; the toad's is the glowmoth, and you can change it in the Inspector. **Bouncy** launches a kid who lands on the creature once it's content.
+  - **Reactions** are animations with set names: `idle`, `refuse`, `eat`, `curious`, `tell`, `squish` and `bounce`. Any a creature lacks are skipped.
+  - **Hints:** each creature's Inspector has a **Hints** group.
+    - **Misses** counts its wrong offers.
+    - While hungry, it turns to look at its food within **Tell Range**, every **Tell Every** seconds.
+    - From 2 misses it also plays `tell` (the toad's tongue flick) and notices food twice as far away.
+    - From 4 misses the journal shows its **Journal Hint**.
+  - In the Inspector, **Mood** starts as hungry, and eating makes it content. **Offer Distance** is how far back the kid stands to offer, so the item lands at the creature's mouth.
+  - The Bubble Toad's pictures are stand-ins until its real art exists.
+- **The journal** (`scripts/journal.gd`) gives a creature a page when the kid taps its "?" or tests an idea on it. The page asks the creature's questions, which come from its rule nodes (Eats asks "What does it eat?").
+- **Stamps:** when a creature finishes reacting, it reports the result. The journal writes it down, once per idea, and the HUD shows the stamp, which then flies into the journal button. `scenes/hud.tscn` holds the backpack bar, the journal button, the stamp and the journal page. It's a CanvasLayer on layer 20 that keeps running while the game is paused.
+- **Physics layers:** layer 1 is for solid things (the floor, the kid, creatures) and layer 2 for pickups.
+
+Not built yet: the toad's real art, sounds, saving the journal between plays, and the journal's sketching and naming.
 
 ## The rig
 
@@ -95,6 +159,11 @@ The **AnimationPlayer** holds the kid's animations, posed from the key pose shee
 | `walk` | moving on the ground | Contact, down, passing and up on each leg, with fists and the streaming scarf. A 0.44-second loop. |
 | `jump` | rising | From a stretched launch, reaching forward, to the apex with the knees tucked. Open hands. |
 | `fall` | dropping | From the apex to legs reaching down for the landing. |
+| `offer` | holding something out to a creature | The near arm reaches out with an open hand, the item resting on the palm. It holds until the creature has reacted. |
+| `offer_accepted` | the creature ate it | Eyes closed happily, the empty hand still out. |
+| `offer_rejected` | the creature refused it | The item pulled back to the chest, looked at. |
+| `pick_up` | picking something up | A crouch, the near hand reaching down, then back up. The item reaches the hand at 0.25 s. |
+| `stow` | swapping items from the bar | The near arm reaches back to the pack, then returns. |
 | `RESET` | in the editor | The rest pose. Godot puts it back before saving, so previewing an animation never saves a posed kid. |
 
 - **To watch one,** open `player.tscn`, select **AnimationPlayer**, pick the animation in the **Animation** panel at the bottom, and press its Play button.
@@ -119,6 +188,8 @@ Later:
 ## Touch controls
 
 `scenes/touch_controls.tscn` puts the controls on screen. It's a **CanvasLayer**: a layer drawn on top of the world that doesn't move with the camera, so the controls stay put while the kid walks. The test room has one. Each world scene needs one too: drag `touch_controls.tscn` from the FileSystem dock onto the scene's root node.
+
+**Hidden for now:** in the test room, **TouchControls** has its eye icon turned off in the Scene dock. Click the eye to bring the controls back.
 
 ```
 TouchControls     CanvasLayer, layer 10, above the world

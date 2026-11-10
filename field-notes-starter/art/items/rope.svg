@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Placeholder item picture: a coil of rope. -->
+  <path d="M 104 62 C 122 42 114 20 94 18" fill="none" stroke="#211a15" stroke-width="15" stroke-linecap="round"/>
+  <path d="M 104 62 C 122 42 114 20 94 18" fill="none" stroke="#c49a5e" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="62" cy="74" rx="52" ry="38" fill="#c49a5e" stroke="#211a15" stroke-width="5"/>
+  <ellipse cx="62" cy="74" rx="38" ry="27" fill="none" stroke="#8d6a3c" stroke-width="7"/>
+  <ellipse cx="62" cy="74" rx="24" ry="17" fill="none" stroke="#8d6a3c" stroke-width="7"/>
+  <ellipse cx="62" cy="74" rx="10" ry="7" fill="#5e4428"/>
+</svg>

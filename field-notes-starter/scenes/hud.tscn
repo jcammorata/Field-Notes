@@ -1,0 +1,502 @@
+[gd_scene format=3 uid="uid://cx6b2us1j41yn"]
+
+[ext_resource type="Script" uid="uid://dcmht4sadjlwg" path="res://scripts/hud/backpack_bar.gd" id="1_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://bo2qtmuuu3qeo" path="res://art/ui/journal.svg" id="2_047uy"]
+[ext_resource type="Script" uid="uid://cy6y368jgxq2p" path="res://scripts/hud/journal_button.gd" id="3_5pdws"]
+[ext_resource type="Script" uid="uid://cf63m27v5f5kg" path="res://scripts/hud/stamp.gd" id="4_hd3ao"]
+[ext_resource type="Script" uid="uid://csuoaoc3wqtd0" path="res://scripts/hud/journal_page.gd" id="5_0i1j5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mphia"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12941177, 0.101960786, 0.08235294, 0.55)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529412, 0.90588236, 0.8117647, 0.6)
+corner_radius_top_left = 38
+corner_radius_top_right = 38
+corner_radius_bottom_right = 38
+corner_radius_bottom_left = 38
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0m4u7"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12941177, 0.101960786, 0.08235294, 0.72)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529412, 0.90588236, 0.8117647, 0.9)
+corner_radius_top_left = 38
+corner_radius_top_right = 38
+corner_radius_bottom_right = 38
+corner_radius_bottom_left = 38
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apjy4"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12941177, 0.101960786, 0.08235294, 0.3)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529412, 0.90588236, 0.8117647, 0.25)
+corner_radius_top_left = 38
+corner_radius_top_right = 38
+corner_radius_bottom_right = 38
+corner_radius_bottom_left = 38
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5n1hp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eld54"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9490196, 0.7058824, 0.3529412, 1)
+corner_radius_top_left = 38
+corner_radius_top_right = 38
+corner_radius_bottom_right = 38
+corner_radius_bottom_left = 38
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3swnk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9098039, 0.5686275, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkknv"]
+content_margin_left = 22.0
+content_margin_top = 6.0
+content_margin_right = 22.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12, 0.1, 0.08, 0.65)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxdf7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9529412, 0.90588236, 0.8117647, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5357l"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.101960786, 0.08235294, 0.06)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iypfu"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.101960786, 0.08235294, 0.2)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qpprf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.101960786, 0.08235294, 0.14)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[node name="HUD" type="CanvasLayer" unique_id=1151869104]
+process_mode = 3
+layer = 20
+
+[node name="Backpack" type="HBoxContainer" parent="." unique_id=1918399681]
+texture_filter = 4
+offset_left = 110.0
+offset_top = 16.0
+offset_right = 110.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+script = ExtResource("1_uo2fv")
+
+[node name="Slot1" type="Button" parent="Backpack" unique_id=1090112360]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Ring" type="Panel" parent="Backpack/Slot1" unique_id=114639090]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eld54")
+
+[node name="Slot2" type="Button" parent="Backpack" unique_id=2139138652]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Ring" type="Panel" parent="Backpack/Slot2" unique_id=934464596]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eld54")
+
+[node name="Slot3" type="Button" parent="Backpack" unique_id=1150718668]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Ring" type="Panel" parent="Backpack/Slot3" unique_id=136026218]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eld54")
+
+[node name="Slot4" type="Button" parent="Backpack" unique_id=949290762]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Ring" type="Panel" parent="Backpack/Slot4" unique_id=1269093140]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eld54")
+
+[node name="Slot5" type="Button" parent="Backpack" unique_id=38428281]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Ring" type="Panel" parent="Backpack/Slot5" unique_id=963358232]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eld54")
+
+[node name="Slot6" type="Button" parent="Backpack" unique_id=1991732767]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Ring" type="Panel" parent="Backpack/Slot6" unique_id=1326109512]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eld54")
+
+[node name="JournalButton" type="Button" parent="." unique_id=1305632162 node_paths=PackedStringArray("page")]
+tooltip_text = "Journal (J)"
+texture_filter = 4
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -194.0
+offset_top = 16.0
+offset_right = -110.0
+offset_bottom = 100.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+icon = ExtResource("2_047uy")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_5pdws")
+page = NodePath("../JournalPage")
+
+[node name="Dot" type="Panel" parent="JournalButton" unique_id=1150948096]
+layout_mode = 0
+offset_left = 60.0
+offset_top = -2.0
+offset_right = 84.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3swnk")
+
+[node name="Stamp" type="Control" parent="." unique_id=1934458192 node_paths=PackedStringArray("journal_button")]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 96.0
+offset_right = 300.0
+offset_bottom = 206.0
+grow_horizontal = 2
+rotation = -0.08726646
+pivot_offset = Vector2(300, 55)
+mouse_filter = 2
+script = ExtResource("4_hd3ao")
+journal_button = NodePath("../JournalButton")
+
+[node name="Row" type="HBoxContainer" parent="Stamp" unique_id=1694376729]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Stamp/Row" unique_id=868955105]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ink" type="PanelContainer" parent="Stamp/Row" unique_id=305378793]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qkknv")
+
+[node name="Label" type="Label" parent="Stamp/Row/Ink" unique_id=1213842952]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Confirmed"
+uppercase = true
+
+[node name="JournalPage" type="Control" parent="." unique_id=1500273656 node_paths=PackedStringArray("button")]
+visible = false
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("5_0i1j5")
+button = NodePath("../JournalButton")
+
+[node name="Dim" type="ColorRect" parent="JournalPage" unique_id=1770510704]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.06, 0.6)
+
+[node name="Paper" type="PanelContainer" parent="JournalPage" unique_id=1184348929]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -270.0
+offset_right = 430.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uxdf7")
+
+[node name="Margin" type="MarginContainer" parent="JournalPage/Paper" unique_id=1770869528]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Column" type="VBoxContainer" parent="JournalPage/Paper/Margin" unique_id=1202157982]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Top" type="HBoxContainer" parent="JournalPage/Paper/Margin/Column" unique_id=1237538722]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="JournalPage/Paper/Margin/Column/Top" unique_id=2122951794]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+text = "Field Journal"
+
+[node name="Close" type="Button" parent="JournalPage/Paper/Margin/Column/Top" unique_id=13348837]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5357l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iypfu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qpprf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5n1hp")
+theme_override_colors/font_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+theme_override_colors/font_pressed_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+theme_override_colors/font_hover_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+theme_override_font_sizes/font_size = 44
+text = "×"
+
+[node name="Rows" type="VBoxContainer" parent="JournalPage/Paper/Margin/Column" unique_id=1712842360]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Empty" type="Label" parent="JournalPage/Paper/Margin/Column/Rows" unique_id=499381955]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.12941177, 0.101960786, 0.08235294, 0.6)
+text = "No stamps yet."
+
+[node name="HeadingTemplate" type="Label" parent="JournalPage/Paper/Margin/Column/Rows" unique_id=1533268136]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.3529412, 0.23529412, 0.14901961, 1)
+
+[node name="QuestionTemplate" type="Label" parent="JournalPage/Paper/Margin/Column/Rows" unique_id=1246025319]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.12941177, 0.101960786, 0.08235294, 0.75)
+
+[node name="HintTemplate" type="Label" parent="JournalPage/Paper/Margin/Column/Rows" unique_id=1253219552]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6039216, 0.3647059, 0.07058824, 1)
+autowrap_mode = 3
+
+[node name="RowTemplate" type="HBoxContainer" parent="JournalPage/Paper/Margin/Column/Rows" unique_id=450040484]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Icon" type="TextureRect" parent="JournalPage/Paper/Margin/Column/Rows/RowTemplate" unique_id=1607452387]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Idea" type="RichTextLabel" parent="JournalPage/Paper/Margin/Column/Rows/RowTemplate" unique_id=821875998]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 30
+theme_override_colors/default_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Stamp" type="Label" parent="JournalPage/Paper/Margin/Column/Rows/RowTemplate" unique_id=1792152322]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+uppercase = true

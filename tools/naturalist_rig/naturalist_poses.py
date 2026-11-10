@@ -138,3 +138,33 @@ JUMP = {
                  ThighBack=0.25, ShinBack=0.65, FootBack=0.6),
 }
 STANDING = dict(hips=REST_HIPS)   # idle stands in the rest pose
+
+# Holding an item out to a creature (the offer sheet's "hold" pose): the near arm
+# reaches forward and a little down, hand open.
+OFFER = dict(hips=REST_HIPS, swaps=["open"], Torso=0.05, Head=0.06, UpperArmFront=-1.25, ForearmFront=-0.2,
+             HandFront=0.25, UpperArmBack=0.12, ForearmBack=-0.1)
+# The kid's answer once the creature has reacted (offer sheet poses 3 and 4):
+# eaten, eyes closed happily with the empty hand still out; refused, the item
+# pulled back to the chest and looked at.
+OFFER_ACCEPTED = dict(OFFER, swaps=["open", "blink"], Head=-0.06, UpperArmFront=-1.05, ForearmFront=-0.3)
+OFFER_REJECTED = dict(hips=REST_HIPS, swaps=["open"], Torso=0.03, Head=0.2, UpperArmFront=-0.45, ForearmFront=-1.7,
+                      HandFront=0.4, UpperArmBack=0.1, ForearmBack=-0.2)
+
+
+def crouch(hips_y, front_x, back_x):
+    """Both boots flat on the ground at heel x (from each hip), with the hips at hips_y."""
+    hips = (0.0, hips_y)
+    p = dict(hips=hips)
+    p.update(leg_ik("Front", hips, "heel", front_x, 0.0))
+    p.update(leg_ik("Back", hips, "heel", back_x, 0.0))
+    return p
+
+
+# Picking something up (pick-up sheet pose 5): a crouch, leaning in, the near
+# hand open and reaching down in front.
+PICK_BEND = dict(crouch(-285.0, -10.0, -175.0), swaps=["open"], Torso=0.75, Head=-0.25, UpperArmFront=-1.25,
+                 ForearmFront=-0.15, HandFront=0.2, UpperArmBack=-0.3, ForearmBack=-0.4)
+# Putting the item in hand away (pick-up sheet pose 6, without swinging the
+# pack round): the near arm reaches back over the shoulder strap to the pack.
+STOW = dict(hips=REST_HIPS, swaps=["open"], Torso=-0.08, Head=-0.05, UpperArmFront=1.75, ForearmFront=-0.6,
+            HandFront=0.1)

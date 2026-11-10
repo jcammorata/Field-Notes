@@ -34,7 +34,7 @@ What kids should come away with:
 
 - **The scientific method:** observe, guess, test, and treat a wrong guess as useful information.
 - **Ecosystems:** food chains, habitats, predator and prey, how changing one thing affects others, and what happens when migrating creatures disappear.
-- **Creature behavior and adaptation:** why creatures act as they do, each linked to a "real-world cousin" in its journal entry.
+- **Creature behavior and adaptation:** why creatures act as they do. 
 - **Simple machines:** levers, pulleys and ramps, through treehouse building.
 - **Creative confidence:** their own drawings, names and ideas are part of the game.
 
@@ -42,8 +42,8 @@ What kids should come away with:
 
 Five rules keep the learning honest; the decisions behind them are listed below with proposals to confirm or change.
 
-1. Every creature behavior is based on a real one.
-2. Every journal entry has a real-world cousin card.
+1. Every creature has a distinct and repeatable behavior. 
+2. Journal entries have logs of previous mistakes so kids can trace back to previous entries.
 3. Fantasy is limited to travel and story.
 4. A science educator reviews the content.
 5. Playtests include a simple before-and-after check.
@@ -143,7 +143,7 @@ The game's systems all exist to turn understanding into abilities, items into bu
 
 ### Controls
 
-An on-screen analog stick on the left moves the kid; Jump and Use buttons sit on the right. Tapping objects in the world interacts with them directly. Platforming is forgiving: wide ledges, no fall damage, and a fall returns the kid to the last safe spot.
+An on-screen analog stick on the left moves the kid; Jump and Use buttons sit on the right. Tapping objects in the world interacts with them directly. Use acts on what's in front of the kid: it picks up an item, or holds out the item in hand to a creature. The item in hand is the last one picked up; tapping an item in the backpack puts that one in hand instead. Platforming is forgiving: wide ledges, no fall damage, and a fall returns the kid to the last safe spot.
 
 ### Discovery and creatures
 
@@ -152,6 +152,8 @@ Each creature has 2–4 facts. Kids spot it, sketch and name it, guess a fact, t
 A confirmed fact can unlock traversal, a job the creature does, a follower, a call to play back, a way of blending in, a partnership between creatures, a life cycle, readable ancient symbols, a habitat at home, or a weakness against the blight.
 
 Creatures run on simple shared rules rather than scripts: what attracts them, what scares them, their moods, and their schedule. Rules stay consistent across all worlds, so kids can predict and experiment, and rule collisions create unscripted chain reactions. Most puzzles have more than one solution, and finding an unintended one earns a "Found a new way!" stamp.
+
+Food chains are part of the science: a kid can offer a glowmoth to a Bubble Toad, which eats it. The kid never hurts a creature directly.
 
 ### The field journal
 
@@ -238,13 +240,21 @@ Every world is defined by the same fields. The first world, a mossy pond valley,
 
 Candidate biomes for later worlds: rainforest canopy, coral reef and tide pools, desert, frozen tundra, and deep caves. Each should carry a distinct science theme so the worlds teach different things.
 
+### The Bubble Toad
+
+The first world's first creature, and the only one in the phase 1 prototype: a grumpy, heavy-lidded orange toad with floppy skin flaps, one buck tooth and a spotted haunch, with a thin, see-through membrane on its back. The concepts are in `references/bubble-toad/`, and the [Bubble Toad art spec](creatures/bubble-toad.md) covers its art.
+
+- **Hungry,** its membrane hangs deflated over its back. A kid who lands on it only gets a squish.
+- **Fed a glowmoth,** it snatches the moth from the kid's hand with its tongue. Then its membrane inflates into a big, shimmering bubble and it floats a little off the ground. Landing on the bubble bounces the kid high.
+- **Size:** small enough for the kid to hop onto from the ground, even inflated and floating.
+
 ## Art and audio direction
 
 Wondrous with a touch of mystery: indie atmosphere in the spirit of Hollow Knight, Limbo and Maskborne, softened for kids.
 
 - **Worlds.** Dark, soft and tactile, lit by glowing points of interest. Light guides the eye, so anything interactive catches light or glows. Layered depth with foreground silhouettes.
 - **Characters.** Sharp, clean line art that stays crisp at any zoom; it's a selling point. Parts are drawn flat with cel shading, and the game's lights add soft, rounded shading, so characters take on each scene's light, including the lantern's glow. Each character is drawn as separate parts made for the rig, not cut out of a concept painting. See the [naturalist art spec](naturalist-art-spec.md).
-- **Creatures.** Strong, readable silhouettes that work on small screens, with clear animated "tells" kids can learn to read.
+- **Creatures.** Strong, readable silhouettes that work on small screens, with clear animated "tells" kids can learn to read. They follow the same art rules as the naturalist and are made through the [creature art pipeline](creature-art-pipeline.md). Anything see-through or glowing, such as the Bubble Toad's bubble, is drawn by the game.
 - **The journal.** Ink and watercolor on cream paper, like an old naturalist's field guide. Kids' own drawings are part of the look.
 - **The ancients.** Woven rope, carved wood, shell mosaics and glowing moss. The kid's patched-together repairs blend with it over time.
 - **Time of day.** Dawn, day, dusk and night repaint the same scenes, tie into creature schedules, and stretch each background further.
