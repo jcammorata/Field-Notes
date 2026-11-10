@@ -20,7 +20,9 @@ When I make a design decision in a session, update `docs/GDD.md` to match (and t
 - Display: landscape, 1280×720 base, `canvas_items` stretch, Mobile renderer.
 - Characters are cutout rigs: separately drawn, rig-ready parts (spec in `docs/naturalist-art-spec.md`) as Polygon2D layers bound to a Skeleton2D of Bone2D bones, so arms and legs bend without seams. Animate the bones with AnimationPlayer, switched with AnimationTree later. Draw order is the order of the layers, independent of the bones.
 - Characters are lit by 2D lights. Each rig picture's texture is a CanvasTexture pairing its SVG with a lighting map (`<part>_n.png`, a normal map made from the part's outline by `tools/naturalist_rig/make_lighting_maps.py`). Each world scene sets its own light: a CanvasModulate for ambient and a DirectionalLight2D as the key light from the upper left. Pictures without a map, like the eye and brow, take the key light at full strength.
-- Code handles secondary motion (scarf, lantern swing). Lantern glow is a Light2D (`LanternLight` on the Lantern bone), never baked into art. Face expressions are texture swaps (eyes, brows, mouth). Kid customization would recolor with a palette shader, since one layer can mix skin, hair and clothing.
+- Knees and elbows have helper bones (KneeFront, ElbowBack and so on) driven by `scripts/joint_helper.gd`; they follow half the joint's bend so deep bends stay round. Animate the main bones only.
+- Animations (`idle`, `walk`, `jump`, `fall`, plus `RESET`) all key the same tracks, so switching never leaves anything behind: bone rotations, Hips position, Rig scale, swap-picture visibility and the near arm's z_index. The AnimationPlayer blends 0.1 s and uses Force Continuous for discrete tracks. The walk is timed to walk_speed 220 (planted feet); `tools/naturalist_rig/make_animations.py` writes the first pass.
+- Code handles secondary motion (scarf, lantern swing). Lantern glow is a Light2D (`LanternLight` on the Lantern bone), never baked into art. Face expressions and hand shapes are swap pictures: extra layers hidden at rest that animations show in place of the default (EyeClosed for Eye, GloveFrontFist for GloveFront). Kid customization would recolor with a palette shader, since one layer can mix skin, hair and clothing.
 
 ### Architecture conventions
 
@@ -44,10 +46,11 @@ art/characters/naturalist/parts/   older parts-sheet art, no longer used
 scenes/player.tscn                 CharacterBody2D, collision, Facing > Rig > Skeleton (bones) + layer pictures, AnimationPlayer, Camera2D
 scenes/test_room.tscn              floor and a ledge, with daytime test lighting (Ambient, KeyLight)
 scripts/player.gd                  movement, forgiving platforming, animation switching
+scripts/joint_helper.gd            on the knee and elbow helper bones: follows half the joint's bend
 scripts/input_setup.gd             autoload that registers input actions in code
 ```
 
-`tools/naturalist_rig/` at the repo root rebuilds the rig pictures, their lighting maps and `player.tscn` from `source/`. Rebuilding replaces any editor changes to the scene, so check with me first.
+`tools/naturalist_rig/` at the repo root rebuilds the rig pictures, their lighting maps, `player.tscn` and its first-pass animations from `source/`. Rebuilding replaces any editor changes to the scene, so check with me first.
 
 Input actions: `move_left`, `move_right`, `jump`, `use` (keyboard for desktop testing). `player.gd` plays animations named `idle`, `walk`, `jump`, `fall` and skips any that don't exist. It turns the kid around by flipping `Facing`, so animations may key `Rig`'s scale but never `Facing`.
 

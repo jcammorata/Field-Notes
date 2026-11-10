@@ -34,6 +34,18 @@
 [ext_resource type="Texture2D" uid="uid://duma7fr4ntb8" path="res://art/characters/naturalist/rig/scarf_tail_n.png" id="rig_scarf_tail_n"]
 [ext_resource type="Texture2D" uid="uid://5p6r805yj7iy" path="res://art/characters/naturalist/rig/scarf_wrap_n.png" id="rig_scarf_wrap_n"]
 
+[ext_resource type="Script" uid="uid://drluxdhh6qfe2" path="res://scripts/joint_helper.gd" id="2_joint"]
+[ext_resource type="Texture2D" uid="uid://c05qpdlqu22dc" path="res://art/characters/naturalist/rig/eye_closed.svg" id="rig_eye_closed"]
+[ext_resource type="Texture2D" uid="uid://b3xedrjq5sgb4" path="res://art/characters/naturalist/rig/glove_back_fist.svg" id="rig_glove_back_fist"]
+[ext_resource type="Texture2D" uid="uid://bt4doshk221q6" path="res://art/characters/naturalist/rig/glove_back_open.svg" id="rig_glove_back_open"]
+[ext_resource type="Texture2D" uid="uid://b2bm0rjfqoqpy" path="res://art/characters/naturalist/rig/glove_front_fist.svg" id="rig_glove_front_fist"]
+[ext_resource type="Texture2D" uid="uid://ig6445o6s76h" path="res://art/characters/naturalist/rig/glove_front_open.svg" id="rig_glove_front_open"]
+[ext_resource type="Texture2D" uid="uid://cappvbobbrv3h" path="res://art/characters/naturalist/rig/scarf_tail_stream.svg" id="rig_scarf_tail_stream"]
+[ext_resource type="Texture2D" uid="uid://dunjid4x156ac" path="res://art/characters/naturalist/rig/glove_back_fist_n.png" id="rig_glove_back_fist_n"]
+[ext_resource type="Texture2D" uid="uid://bqtw7gundwnjr" path="res://art/characters/naturalist/rig/glove_back_open_n.png" id="rig_glove_back_open_n"]
+[ext_resource type="Texture2D" uid="uid://gtmiq5xr1lit" path="res://art/characters/naturalist/rig/glove_front_fist_n.png" id="rig_glove_front_fist_n"]
+[ext_resource type="Texture2D" uid="uid://clsboxukh1s2o" path="res://art/characters/naturalist/rig/glove_front_open_n.png" id="rig_glove_front_open_n"]
+[ext_resource type="Texture2D" uid="uid://xmvykndecspv" path="res://art/characters/naturalist/rig/scarf_tail_stream_n.png" id="rig_scarf_tail_stream_n"]
 [sub_resource type="CapsuleShape2D" id="1_shape"]
 radius = 30.0
 height = 160.0
@@ -110,6 +122,1863 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="CanvasTexture" id="lit_glove_back_fist"]
+diffuse_texture = ExtResource("rig_glove_back_fist")
+normal_texture = ExtResource("rig_glove_back_fist_n")
+
+[sub_resource type="CanvasTexture" id="lit_glove_back_open"]
+diffuse_texture = ExtResource("rig_glove_back_open")
+normal_texture = ExtResource("rig_glove_back_open_n")
+
+[sub_resource type="CanvasTexture" id="lit_glove_front_fist"]
+diffuse_texture = ExtResource("rig_glove_front_fist")
+normal_texture = ExtResource("rig_glove_front_fist_n")
+
+[sub_resource type="CanvasTexture" id="lit_glove_front_open"]
+diffuse_texture = ExtResource("rig_glove_front_open")
+normal_texture = ExtResource("rig_glove_front_open_n")
+
+[sub_resource type="CanvasTexture" id="lit_scarf_tail_stream"]
+diffuse_texture = ExtResource("rig_scarf_tail_stream")
+normal_texture = ExtResource("rig_scarf_tail_stream_n")
+
+
+[sub_resource type="Animation" id="anim_RESET"]
+resource_name = "RESET"
+length = 0.001
+step = 0.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Rig/Skeleton/Hips/Torso:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/Head:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront/HandFront:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack/HandBack:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront:rotation")
+tracks/9/interp = 2
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront/FootFront:rotation")
+tracks/10/interp = 2
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack:rotation")
+tracks/11/interp = 2
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack:rotation")
+tracks/12/interp = 2
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack/FootBack:rotation")
+tracks/13/interp = 2
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Facing/Rig/Skeleton/Hips:position")
+tracks/14/interp = 2
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(0.0, -396.0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Facing/Rig:scale")
+tracks/15/interp = 2
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(1.0, 1.0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Facing/Rig/GloveFront:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Facing/Rig/GloveFrontFist:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Facing/Rig/GloveFrontOpen:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Facing/Rig/GloveBack:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = false
+tracks/19/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Facing/Rig/GloveBackFist:visible")
+tracks/20/interp = 1
+tracks/20/loop_wrap = false
+tracks/20/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Facing/Rig/GloveBackOpen:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Facing/Rig/Eye:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Facing/Rig/EyeClosed:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = false
+tracks/23/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Facing/Rig/ScarfTail:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = false
+tracks/24/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Facing/Rig/ScarfTailStream:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = false
+tracks/25/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Facing/Rig/GloveFront:z_index")
+tracks/26/interp = 1
+tracks/26/loop_wrap = false
+tracks/26/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Facing/Rig/GloveFrontFist:z_index")
+tracks/27/interp = 1
+tracks/27/loop_wrap = false
+tracks/27/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Facing/Rig/GloveFrontOpen:z_index")
+tracks/28/interp = 1
+tracks/28/loop_wrap = false
+tracks/28/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Facing/Rig/ArmFront:z_index")
+tracks/29/interp = 1
+tracks/29/loop_wrap = false
+tracks/29/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="anim_idle"]
+resource_name = "idle"
+length = 4.0
+loop_mode = 1
+step = 0.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Rig/Skeleton/Hips/Torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 1.0, 2.0, 3.0),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8, -1.8),
+"update": 0,
+"values": [0.0, -0.012, 0.0, -0.012]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/Head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 1.7, 2.2, 3.0, 3.5),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8, -1.8, -1.8),
+"update": 0,
+"values": [0.0, 0.0, -0.13, -0.13, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 1.0, 2.0, 3.0),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8, -1.8),
+"update": 0,
+"values": [0.0, 0.025, 0.0, 0.025]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 1.0, 2.0, 3.0),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8, -1.8),
+"update": 0,
+"values": [0.0, -0.035, 0.0, -0.035]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront/HandFront:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 1.0, 2.0, 3.0),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8, -1.8),
+"update": 0,
+"values": [0.0, -0.02, 0.0, -0.02]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack/HandBack:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront/FootFront:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack/FootBack:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Facing/Rig/Skeleton/Hips:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 0,
+"values": [Vector2(0.0, -396.0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Facing/Rig:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.0, 1.0, 2.0, 3.0),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8, -1.8),
+"update": 0,
+"values": [Vector2(1.0, 1.0), Vector2(1.0, 1.012), Vector2(1.0, 1.0), Vector2(1.0, 1.012)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Facing/Rig/GloveFront:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Facing/Rig/GloveFrontFist:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Facing/Rig/GloveFrontOpen:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Facing/Rig/GloveBack:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [true]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Facing/Rig/GloveBackFist:visible")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Facing/Rig/GloveBackOpen:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Facing/Rig/Eye:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0.0, 0.9, 1.02),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Facing/Rig/EyeClosed:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0.0, 0.9, 1.02),
+"transitions": PackedFloat32Array(-1.8, -1.8, -1.8),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Facing/Rig/ScarfTail:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [true]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Facing/Rig/ScarfTailStream:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Facing/Rig/GloveFront:z_index")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Facing/Rig/GloveFrontFist:z_index")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Facing/Rig/GloveFrontOpen:z_index")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Facing/Rig/ArmFront:z_index")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.8),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="anim_walk"]
+resource_name = "walk"
+length = 0.441
+loop_mode = 1
+step = 0.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Rig/Skeleton/Hips/Torso:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.12, 0.14, 0.1, 0.1, 0.12, 0.14, 0.1, 0.1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/Head:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-0.08, -0.09, -0.06, -0.06, -0.08, -0.09, -0.06, -0.06]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.45, 0.45, -0.2, -0.7, -0.7, -0.7, 0.1, 0.45]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-0.25, -0.25, -0.8, -1.1, -1.1, -1.1, -0.6, -0.25]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront/HandFront:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-0.3, -0.3, 0.35, 0.9, 0.9, 0.9, 0.3, -0.3]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-0.8, -0.8, -0.5, -0.3, -0.3, -0.3, -0.6, -0.8]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack/HandBack:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-0.8455, -0.832, -0.1243, -0.2936, -0.4172, 0.32, -0.55, -0.92]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront:rotation")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.7478, 1.1822, 0.6628, 1.2276, 1.6792, 0.62, 1.25, 1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront/FootFront:rotation")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-0.2223, -0.3502, -0.5385, -0.384, -0.212, 0.6, 0.3, -0.1]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack:rotation")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [-0.7251, 0.32, -0.55, -0.92, -1.2052, -1.1925, -0.6019, -0.6754]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack:rotation")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [1.386, 0.62, 1.25, 1.0, 0.6377, 1.0574, 0.7885, 1.0522]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack/FootBack:rotation")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [0.389, 0.6, 0.3, -0.1, 0.2475, 0.1351, -0.1866, 0.1733]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Facing/Rig/Skeleton/Hips:position")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0, 0.0551, 0.1103, 0.1654, 0.2205, 0.2756, 0.3307, 0.3859),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+"update": 0,
+"values": [Vector2(0.0, -352.0), Vector2(0.0, -340.0), Vector2(0.0, -380.0), Vector2(0.0, -392.0), Vector2(0.0, -352.0), Vector2(0.0, -340.0), Vector2(0.0, -380.0), Vector2(0.0, -392.0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Facing/Rig:scale")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Vector2(1.0, 1.0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Facing/Rig/GloveFront:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Facing/Rig/GloveFrontFist:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Facing/Rig/GloveFrontOpen:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Facing/Rig/GloveBack:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Facing/Rig/GloveBackFist:visible")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Facing/Rig/GloveBackOpen:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Facing/Rig/Eye:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Facing/Rig/EyeClosed:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Facing/Rig/ScarfTail:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Facing/Rig/ScarfTailStream:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [true]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Facing/Rig/GloveFront:z_index")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Facing/Rig/GloveFrontFist:z_index")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Facing/Rig/GloveFrontOpen:z_index")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Facing/Rig/ArmFront:z_index")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1.0),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="anim_jump"]
+resource_name = "jump"
+length = 0.36
+step = 0.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Rig/Skeleton/Hips/Torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.42, 0.3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/Head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-0.3, -0.2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-2.1, -1.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.05, -0.3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront/HandFront:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-0.3, -0.1]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.8, 0.9]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-0.2, -0.5]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack/HandBack:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.15, -1.2]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.25, 1.8]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront/FootFront:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.9, 0.4]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.35, -0.9]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.3, 1.7]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack/FootBack:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.9, 0.5]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Facing/Rig/Skeleton/Hips:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [Vector2(0.0, -421.0), Vector2(0.0, -436.0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Facing/Rig:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [Vector2(0.95, 1.06), Vector2(1.0, 1.0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Facing/Rig/GloveFront:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Facing/Rig/GloveFrontFist:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Facing/Rig/GloveFrontOpen:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Facing/Rig/GloveBack:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = false
+tracks/19/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Facing/Rig/GloveBackFist:visible")
+tracks/20/interp = 1
+tracks/20/loop_wrap = false
+tracks/20/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Facing/Rig/GloveBackOpen:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Facing/Rig/Eye:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Facing/Rig/EyeClosed:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = false
+tracks/23/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Facing/Rig/ScarfTail:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = false
+tracks/24/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Facing/Rig/ScarfTailStream:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = false
+tracks/25/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Facing/Rig/GloveFront:z_index")
+tracks/26/interp = 1
+tracks/26/loop_wrap = false
+tracks/26/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Facing/Rig/GloveFrontFist:z_index")
+tracks/27/interp = 1
+tracks/27/loop_wrap = false
+tracks/27/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Facing/Rig/GloveFrontOpen:z_index")
+tracks/28/interp = 1
+tracks/28/loop_wrap = false
+tracks/28/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Facing/Rig/ArmFront:z_index")
+tracks/29/interp = 1
+tracks/29/loop_wrap = false
+tracks/29/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="anim_fall"]
+resource_name = "fall"
+length = 0.32
+step = 0.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Rig/Skeleton/Hips/Torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.3, 0.1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/Head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-0.2, -0.1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-1.5, -1.1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 0,
+"values": [-0.3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmFront/ForearmFront/HandFront:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-0.1, -0.2]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 0,
+"values": [0.9]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-0.5, -0.3]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Facing/Rig/Skeleton/Hips/Torso/UpperArmBack/ForearmBack/HandBack:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-1.2, -0.35]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [1.8, 0.25]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Facing/Rig/Skeleton/Hips/ThighFront/ShinFront/FootFront:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.4, 0.5]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [-0.9, 0.25]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [1.7, 0.65]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Facing/Rig/Skeleton/Hips/ThighBack/ShinBack/FootBack:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [0.5, 0.6]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Facing/Rig/Skeleton/Hips:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0, 0.28),
+"transitions": PackedFloat32Array(-1.6, -1.6),
+"update": 0,
+"values": [Vector2(0.0, -436.0), Vector2(0.0, -416.0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Facing/Rig:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 0,
+"values": [Vector2(1.0, 1.0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Facing/Rig/GloveFront:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Facing/Rig/GloveFrontFist:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Facing/Rig/GloveFrontOpen:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Facing/Rig/GloveBack:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = false
+tracks/19/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Facing/Rig/GloveBackFist:visible")
+tracks/20/interp = 1
+tracks/20/loop_wrap = false
+tracks/20/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Facing/Rig/GloveBackOpen:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Facing/Rig/Eye:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Facing/Rig/EyeClosed:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = false
+tracks/23/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Facing/Rig/ScarfTail:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = false
+tracks/24/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Facing/Rig/ScarfTailStream:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = false
+tracks/25/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [true]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Facing/Rig/GloveFront:z_index")
+tracks/26/interp = 1
+tracks/26/loop_wrap = false
+tracks/26/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Facing/Rig/GloveFrontFist:z_index")
+tracks/27/interp = 1
+tracks/27/loop_wrap = false
+tracks/27/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Facing/Rig/GloveFrontOpen:z_index")
+tracks/28/interp = 1
+tracks/28/loop_wrap = false
+tracks/28/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Facing/Rig/ArmFront:z_index")
+tracks/29/interp = 1
+tracks/29/loop_wrap = false
+tracks/29/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(-1.6),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="anim_library"]
+_data = {
+&"RESET": SubResource("anim_RESET"),
+&"fall": SubResource("anim_fall"),
+&"idle": SubResource("anim_idle"),
+&"jump": SubResource("anim_jump"),
+&"walk": SubResource("anim_walk")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=855665617]
 script = ExtResource("1_script")
 
@@ -148,6 +2017,16 @@ position = Vector2(50, -250)
 rest = Transform2D(1, 0, 0, 1, 50, -250)
 editor_settings/show_bone_gizmo = false
 
+[node name="ElbowBack" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/Torso/UpperArmBack" node_paths=PackedStringArray("follow")]
+position = Vector2(63.9, 76.9)
+rest = Transform2D(1, 0, 0, 1, 63.9, 76.9)
+script = ExtResource("2_joint")
+auto_calculate_length_and_angle = false
+length = 20.0
+bone_angle = 90.0
+editor_settings/show_bone_gizmo = false
+follow = NodePath("../ForearmBack")
+
 [node name="ForearmBack" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/Torso/UpperArmBack" unique_id=844514991]
 position = Vector2(63.9, 76.9)
 rest = Transform2D(1, 0, 0, 1, 63.9, 76.9)
@@ -165,6 +2044,16 @@ editor_settings/show_bone_gizmo = false
 position = Vector2(-13.333334, -305.66672)
 rest = Transform2D(1, 0, 0, 1, -13.333334, -305.66672)
 editor_settings/show_bone_gizmo = false
+
+[node name="ElbowFront" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/Torso/UpperArmFront" node_paths=PackedStringArray("follow")]
+position = Vector2(-20.4, 92.8)
+rest = Transform2D(1, 0, 0, 1, -20.4, 92.8)
+script = ExtResource("2_joint")
+auto_calculate_length_and_angle = false
+length = 20.0
+bone_angle = 90.0
+editor_settings/show_bone_gizmo = false
+follow = NodePath("../ForearmFront")
 
 [node name="ForearmFront" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/Torso/UpperArmFront" unique_id=1700538603]
 position = Vector2(-20.4, 92.8)
@@ -200,6 +2089,16 @@ position = Vector2(-52, 0)
 rest = Transform2D(1, 0, 0, 1, -52, 0)
 editor_settings/show_bone_gizmo = false
 
+[node name="KneeBack" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/ThighBack" node_paths=PackedStringArray("follow")]
+position = Vector2(-31.7, 135)
+rest = Transform2D(1, 0, 0, 1, -31.7, 135)
+script = ExtResource("2_joint")
+auto_calculate_length_and_angle = false
+length = 20.0
+bone_angle = 90.0
+editor_settings/show_bone_gizmo = false
+follow = NodePath("../ShinBack")
+
 [node name="ShinBack" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/ThighBack" unique_id=506265138]
 position = Vector2(-31.7, 135)
 rest = Transform2D(1, 0, 0, 1, -31.7, 135)
@@ -217,6 +2116,16 @@ editor_settings/show_bone_gizmo = false
 position = Vector2(57.4, 0)
 rest = Transform2D(1, 0, 0, 1, 57.4, 0)
 editor_settings/show_bone_gizmo = false
+
+[node name="KneeFront" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/ThighFront" node_paths=PackedStringArray("follow")]
+position = Vector2(8.5, 135)
+rest = Transform2D(1, 0, 0, 1, 8.5, 135)
+script = ExtResource("2_joint")
+auto_calculate_length_and_angle = false
+length = 20.0
+bone_angle = 90.0
+editor_settings/show_bone_gizmo = false
+follow = NodePath("../ShinFront")
 
 [node name="ShinFront" type="Bone2D" parent="Facing/Rig/Skeleton/Hips/ThighFront" unique_id=2076432271]
 position = Vector2(8.5, 135)
@@ -240,21 +2149,43 @@ uv = PackedVector2Array(0, 0, 195, 0, 195, 223, 0, 223)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso/UpperArmBack/ForearmBack/HandBack", PackedFloat32Array(1, 1, 1, 1)]
 
+[node name="GloveBackFist" type="Polygon2D" parent="Facing/Rig"]
+position = Vector2(8.3333435, -16.666672)
+texture = SubResource("lit_glove_back_fist")
+visible = false
+skeleton = NodePath("../Skeleton")
+polygon = PackedVector2Array(215.14, -563.96, 299.88, -461.89, 210.63, -387.79, 125.89, -489.87)
+uv = PackedVector2Array(0, 0, 199, 0, 199, 174, 0, 174)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+bones = [NodePath("Hips/Torso/UpperArmBack/ForearmBack/HandBack"), PackedFloat32Array(1, 1, 1, 1)]
+
+[node name="GloveBackOpen" type="Polygon2D" parent="Facing/Rig"]
+position = Vector2(8.3333435, -16.666672)
+texture = SubResource("lit_glove_back_open")
+visible = false
+skeleton = NodePath("../Skeleton")
+polygon = PackedVector2Array(226.47, -572.71, 332.5, -444.99, 219.14, -350.87, 113.11, -478.59)
+uv = PackedVector2Array(0, 0, 249, 0, 249, 221, 0, 221)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+bones = [NodePath("Hips/Torso/UpperArmBack/ForearmBack/HandBack"), PackedFloat32Array(1, 1, 1, 1)]
+
 [node name="ArmBack" type="Polygon2D" parent="Facing/Rig" unique_id=76330691]
 texture = SubResource("lit_arm")
 skeleton = NodePath("../Skeleton")
-polygon = PackedVector2Array(-50, -657.57, -45.55, -652.21, -41.09, -646.84, -36.63, -641.47, -32.18, -636.1, -27.72, -630.73, -23.26, -625.36, -18.8, -619.99, -14.35, -614.62, -9.89, -609.26, -5.43, -603.89, -0.98, -598.52, 3.48, -593.15, 7.94, -587.78, 12.4, -582.41, 16.85, -577.04, 21.31, -571.68, 25.77, -566.31, 30.22, -560.94, 34.68, -555.57, 39.14, -550.2, 43.6, -544.83, 48.05, -539.46, 52.51, -534.09, 56.97, -528.73, 61.42, -523.36, 65.88, -517.99, 70.34, -512.62, 74.8, -507.25, 79.25, -501.88, 83.71, -496.51, 88.17, -491.14, 92.63, -485.78, 97.08, -480.41, 101.54, -475.04, 106, -469.67, 110.45, -464.3, 114.91, -458.93, 119.37, -453.56, 123.83, -448.2, 128.28, -442.83, 132.74, -437.46, 137.2, -432.09, 141.65, -426.72, 146.11, -421.35, 150.57, -415.98, 277.78, -521.59, 273.32, -526.96, 268.86, -532.33, 264.4, -537.7, 259.95, -543.07, 255.49, -548.44, 251.03, -553.8, 246.58, -559.17, 242.12, -564.54, 237.66, -569.91, 233.2, -575.28, 228.75, -580.65, 224.29, -586.02, 219.83, -591.39, 215.38, -596.75, 210.92, -602.12, 206.46, -607.49, 202, -612.86, 197.55, -618.23, 193.09, -623.6, 188.63, -628.97, 184.18, -634.34, 179.72, -639.7, 175.26, -645.07, 170.8, -650.44, 166.35, -655.81, 161.89, -661.18, 157.43, -666.55, 152.97, -671.92, 148.52, -677.28, 144.06, -682.65, 139.6, -688.02, 135.15, -693.39, 130.69, -698.76, 126.23, -704.13, 121.77, -709.5, 117.32, -714.87, 112.86, -720.23, 108.4, -725.6, 103.95, -730.97, 99.49, -736.34, 95.03, -741.71, 90.57, -747.08, 86.12, -752.45, 81.66, -757.82, 77.2, -763.18)
-uv = PackedVector2Array(0, 0, 0, 10.47, 0, 20.93, 0, 31.4, 0, 41.87, 0, 52.33, 0, 62.8, 0, 73.27, 0, 83.73, 0, 94.2, 0, 104.67, 0, 115.13, 0, 125.6, 0, 136.07, 0, 146.53, 0, 157, 0, 167.47, 0, 177.93, 0, 188.4, 0, 198.87, 0, 209.33, 0, 219.8, 0, 230.27, 0, 240.73, 0, 251.2, 0, 261.67, 0, 272.13, 0, 282.6, 0, 293.07, 0, 303.53, 0, 314, 0, 324.47, 0, 334.93, 0, 345.4, 0, 355.87, 0, 366.33, 0, 376.8, 0, 387.27, 0, 397.73, 0, 408.2, 0, 418.67, 0, 429.13, 0, 439.6, 0, 450.07, 0, 460.53, 0, 471, 248, 471, 248, 460.53, 248, 450.07, 248, 439.6, 248, 429.13, 248, 418.67, 248, 408.2, 248, 397.73, 248, 387.27, 248, 376.8, 248, 366.33, 248, 355.87, 248, 345.4, 248, 334.93, 248, 324.47, 248, 314, 248, 303.53, 248, 293.07, 248, 282.6, 248, 272.13, 248, 261.67, 248, 251.2, 248, 240.73, 248, 230.27, 248, 219.8, 248, 209.33, 248, 198.87, 248, 188.4, 248, 177.93, 248, 167.47, 248, 157, 248, 146.53, 248, 136.07, 248, 125.6, 248, 115.13, 248, 104.67, 248, 94.2, 248, 83.73, 248, 73.27, 248, 62.8, 248, 52.33, 248, 41.87, 248, 31.4, 248, 20.93, 248, 10.47, 248, 0)
-polygons = [PackedInt32Array(0, 1, 90, 91), PackedInt32Array(1, 2, 89, 90), PackedInt32Array(2, 3, 88, 89), PackedInt32Array(3, 4, 87, 88), PackedInt32Array(4, 5, 86, 87), PackedInt32Array(5, 6, 85, 86), PackedInt32Array(6, 7, 84, 85), PackedInt32Array(7, 8, 83, 84), PackedInt32Array(8, 9, 82, 83), PackedInt32Array(9, 10, 81, 82), PackedInt32Array(10, 11, 80, 81), PackedInt32Array(11, 12, 79, 80), PackedInt32Array(12, 13, 78, 79), PackedInt32Array(13, 14, 77, 78), PackedInt32Array(14, 15, 76, 77), PackedInt32Array(15, 16, 75, 76), PackedInt32Array(16, 17, 74, 75), PackedInt32Array(17, 18, 73, 74), PackedInt32Array(18, 19, 72, 73), PackedInt32Array(19, 20, 71, 72), PackedInt32Array(20, 21, 70, 71), PackedInt32Array(21, 22, 69, 70), PackedInt32Array(22, 23, 68, 69), PackedInt32Array(23, 24, 67, 68), PackedInt32Array(24, 25, 66, 67), PackedInt32Array(25, 26, 65, 66), PackedInt32Array(26, 27, 64, 65), PackedInt32Array(27, 28, 63, 64), PackedInt32Array(28, 29, 62, 63), PackedInt32Array(29, 30, 61, 62), PackedInt32Array(30, 31, 60, 61), PackedInt32Array(31, 32, 59, 60), PackedInt32Array(32, 33, 58, 59), PackedInt32Array(33, 34, 57, 58), PackedInt32Array(34, 35, 56, 57), PackedInt32Array(35, 36, 55, 56), PackedInt32Array(36, 37, 54, 55), PackedInt32Array(37, 38, 53, 54), PackedInt32Array(38, 39, 52, 53), PackedInt32Array(39, 40, 51, 52), PackedInt32Array(40, 41, 50, 51), PackedInt32Array(41, 42, 49, 50), PackedInt32Array(42, 43, 48, 49), PackedInt32Array(43, 44, 47, 48), PackedInt32Array(44, 45, 46, 47)]
-bones = ["Hips/Torso/UpperArmBack", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.89, 0.76, 0.6, 0.42, 0.26, 0.12, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.03, 0.12, 0.26, 0.42, 0.6, 0.76, 0.89, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/UpperArmBack/ForearmBack", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.11, 0.24, 0.4, 0.58, 0.74, 0.88, 0.97, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.97, 0.88, 0.74, 0.58, 0.4, 0.24, 0.11, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+polygon = PackedVector2Array(-50, -657.57, -45.53, -652.19, -41.06, -646.8, -36.59, -641.42, -32.12, -636.03, -27.65, -630.65, -23.18, -625.26, -18.71, -619.87, -14.23, -614.49, -9.76, -609.1, -5.29, -603.72, -0.82, -598.33, 3.65, -592.94, 8.12, -587.56, 12.59, -582.17, 17.07, -576.79, 21.54, -571.4, 26.01, -566.02, 27.61, -564.09, 29.2, -562.17, 30.8, -560.25, 32.4, -558.32, 33.99, -556.4, 35.59, -554.47, 37.19, -552.55, 38.78, -550.63, 40.38, -548.7, 41.98, -546.78, 43.57, -544.86, 45.17, -542.93, 46.77, -541.01, 48.37, -539.09, 49.96, -537.16, 51.56, -535.24, 53.16, -533.32, 54.75, -531.39, 56.35, -529.47, 57.95, -527.55, 59.54, -525.62, 61.14, -523.7, 62.74, -521.78, 64.33, -519.85, 65.93, -517.93, 67.53, -516, 69.13, -514.08, 70.72, -512.16, 72.32, -510.23, 73.92, -508.31, 75.51, -506.39, 77.11, -504.46, 78.71, -502.54, 80.3, -500.62, 81.9, -498.69, 83.5, -496.77, 85.09, -494.85, 86.69, -492.92, 88.29, -491, 92.76, -485.61, 97.23, -480.23, 101.7, -474.84, 106.17, -469.46, 110.65, -464.07, 115.12, -458.68, 119.59, -453.3, 124.06, -447.91, 128.53, -442.53, 133, -437.14, 137.47, -431.76, 141.95, -426.37, 146.42, -420.98, 150.57, -415.98, 277.78, -521.59, 273.62, -526.59, 269.15, -531.98, 264.68, -537.37, 260.21, -542.75, 255.74, -548.14, 251.27, -553.52, 246.8, -558.91, 242.32, -564.29, 237.85, -569.68, 233.38, -575.07, 228.91, -580.45, 224.44, -585.84, 219.97, -591.22, 215.5, -596.61, 213.9, -598.53, 212.3, -600.46, 210.71, -602.38, 209.11, -604.3, 207.51, -606.23, 205.91, -608.15, 204.32, -610.07, 202.72, -612, 201.12, -613.92, 199.53, -615.84, 197.93, -617.77, 196.33, -619.69, 194.74, -621.61, 193.14, -623.54, 191.54, -625.46, 189.95, -627.39, 188.35, -629.31, 186.75, -631.23, 185.15, -633.16, 183.56, -635.08, 181.96, -637, 180.36, -638.93, 178.77, -640.85, 177.17, -642.77, 175.57, -644.7, 173.98, -646.62, 172.38, -648.54, 170.78, -650.47, 169.19, -652.39, 167.59, -654.31, 165.99, -656.24, 164.39, -658.16, 162.8, -660.08, 161.2, -662.01, 159.6, -663.93, 158.01, -665.86, 156.41, -667.78, 154.81, -669.7, 153.22, -671.63, 148.74, -677.01, 144.27, -682.4, 139.8, -687.78, 135.33, -693.17, 130.86, -698.55, 126.39, -703.94, 121.92, -709.33, 117.45, -714.71, 112.97, -720.1, 108.5, -725.48, 104.03, -730.87, 99.56, -736.26, 95.09, -741.64, 90.62, -747.03, 86.15, -752.41, 81.67, -757.8, 77.2, -763.18, 13.6, -710.38, 18.07, -704.99, 22.54, -699.61, 27.01, -694.22, 31.48, -688.84, 35.96, -683.45, 40.43, -678.06, 44.9, -672.68, 49.37, -667.29, 53.84, -661.91, 58.31, -656.52, 62.78, -651.14, 67.26, -645.75, 71.73, -640.36, 76.2, -634.98, 80.67, -629.59, 85.14, -624.21, 89.61, -618.82, 91.21, -616.9, 92.81, -614.97, 94.4, -613.05, 96, -611.13, 97.6, -609.2, 99.19, -607.28, 100.79, -605.36, 102.39, -603.43, 103.98, -601.51, 105.58, -599.59, 107.18, -597.66, 108.78, -595.74, 110.37, -593.82, 111.97, -591.89, 113.57, -589.97, 115.16, -588.04, 116.76, -586.12, 118.36, -584.2, 119.95, -582.27, 121.55, -580.35, 123.15, -578.43, 124.74, -576.5, 126.34, -574.58, 127.94, -572.66, 129.54, -570.73, 131.13, -568.81, 132.73, -566.89, 134.33, -564.96, 135.92, -563.04, 137.52, -561.12, 139.12, -559.19, 140.71, -557.27, 142.31, -555.35, 143.91, -553.42, 145.5, -551.5, 147.1, -549.57, 148.7, -547.65, 150.3, -545.73, 151.89, -543.8, 156.36, -538.42, 160.84, -533.03, 165.31, -527.65, 169.78, -522.26, 174.25, -516.88, 178.72, -511.49, 183.19, -506.1, 187.66, -500.72, 192.13, -495.33, 196.61, -489.95, 201.08, -484.56, 205.55, -479.17, 210.02, -473.79, 214.17, -468.79)
+uv = PackedVector2Array(0, 0, 0, 10.5, 0, 21, 0, 31.5, 0, 42, 0, 52.5, 0, 63, 0, 73.5, 0, 84, 0, 94.5, 0, 105, 0, 115.5, 0, 126, 0, 136.5, 0, 147, 0, 157.5, 0, 168, 0, 178.5, 0, 182.25, 0, 186, 0, 189.75, 0, 193.5, 0, 197.25, 0, 201, 0, 204.75, 0, 208.5, 0, 212.25, 0, 216, 0, 219.75, 0, 223.5, 0, 227.25, 0, 231, 0, 234.75, 0, 238.5, 0, 242.25, 0, 246, 0, 249.75, 0, 253.5, 0, 257.25, 0, 261, 0, 264.75, 0, 268.5, 0, 272.25, 0, 276, 0, 279.75, 0, 283.5, 0, 287.25, 0, 291, 0, 294.75, 0, 298.5, 0, 302.25, 0, 306, 0, 309.75, 0, 313.5, 0, 317.25, 0, 321, 0, 324.75, 0, 335.25, 0, 345.75, 0, 356.25, 0, 366.75, 0, 377.25, 0, 387.75, 0, 398.25, 0, 408.75, 0, 419.25, 0, 429.75, 0, 440.25, 0, 450.75, 0, 461.25, 0, 471, 248, 471, 248, 461.25, 248, 450.75, 248, 440.25, 248, 429.75, 248, 419.25, 248, 408.75, 248, 398.25, 248, 387.75, 248, 377.25, 248, 366.75, 248, 356.25, 248, 345.75, 248, 335.25, 248, 324.75, 248, 321, 248, 317.25, 248, 313.5, 248, 309.75, 248, 306, 248, 302.25, 248, 298.5, 248, 294.75, 248, 291, 248, 287.25, 248, 283.5, 248, 279.75, 248, 276, 248, 272.25, 248, 268.5, 248, 264.75, 248, 261, 248, 257.25, 248, 253.5, 248, 249.75, 248, 246, 248, 242.25, 248, 238.5, 248, 234.75, 248, 231, 248, 227.25, 248, 223.5, 248, 219.75, 248, 216, 248, 212.25, 248, 208.5, 248, 204.75, 248, 201, 248, 197.25, 248, 193.5, 248, 189.75, 248, 186, 248, 182.25, 248, 178.5, 248, 168, 248, 157.5, 248, 147, 248, 136.5, 248, 126, 248, 115.5, 248, 105, 248, 94.5, 248, 84, 248, 73.5, 248, 63, 248, 52.5, 248, 42, 248, 31.5, 248, 21, 248, 10.5, 248, 0, 124, 0, 124, 10.5, 124, 21, 124, 31.5, 124, 42, 124, 52.5, 124, 63, 124, 73.5, 124, 84, 124, 94.5, 124, 105, 124, 115.5, 124, 126, 124, 136.5, 124, 147, 124, 157.5, 124, 168, 124, 178.5, 124, 182.25, 124, 186, 124, 189.75, 124, 193.5, 124, 197.25, 124, 201, 124, 204.75, 124, 208.5, 124, 212.25, 124, 216, 124, 219.75, 124, 223.5, 124, 227.25, 124, 231, 124, 234.75, 124, 238.5, 124, 242.25, 124, 246, 124, 249.75, 124, 253.5, 124, 257.25, 124, 261, 124, 264.75, 124, 268.5, 124, 272.25, 124, 276, 124, 279.75, 124, 283.5, 124, 287.25, 124, 291, 124, 294.75, 124, 298.5, 124, 302.25, 124, 306, 124, 309.75, 124, 313.5, 124, 317.25, 124, 321, 124, 324.75, 124, 335.25, 124, 345.75, 124, 356.25, 124, 366.75, 124, 377.25, 124, 387.75, 124, 398.25, 124, 408.75, 124, 419.25, 124, 429.75, 124, 440.25, 124, 450.75, 124, 461.25, 124, 471)
+polygons = [PackedInt32Array(35, 36, 178, 177), PackedInt32Array(177, 178, 105, 106), PackedInt32Array(34, 35, 177, 176), PackedInt32Array(176, 177, 106, 107), PackedInt32Array(33, 34, 176, 175), PackedInt32Array(175, 176, 107, 108), PackedInt32Array(32, 33, 175, 174), PackedInt32Array(174, 175, 108, 109), PackedInt32Array(31, 32, 174, 173), PackedInt32Array(173, 174, 109, 110), PackedInt32Array(30, 31, 173, 172), PackedInt32Array(172, 173, 110, 111), PackedInt32Array(29, 30, 172, 171), PackedInt32Array(171, 172, 111, 112), PackedInt32Array(28, 29, 171, 170), PackedInt32Array(170, 171, 112, 113), PackedInt32Array(27, 28, 170, 169), PackedInt32Array(169, 170, 113, 114), PackedInt32Array(26, 27, 169, 168), PackedInt32Array(168, 169, 114, 115), PackedInt32Array(25, 26, 168, 167), PackedInt32Array(167, 168, 115, 116), PackedInt32Array(24, 25, 167, 166), PackedInt32Array(166, 167, 116, 117), PackedInt32Array(23, 24, 166, 165), PackedInt32Array(165, 166, 117, 118), PackedInt32Array(22, 23, 165, 164), PackedInt32Array(164, 165, 118, 119), PackedInt32Array(21, 22, 164, 163), PackedInt32Array(163, 164, 119, 120), PackedInt32Array(20, 21, 163, 162), PackedInt32Array(162, 163, 120, 121), PackedInt32Array(19, 20, 162, 161), PackedInt32Array(161, 162, 121, 122), PackedInt32Array(18, 19, 161, 160), PackedInt32Array(160, 161, 122, 123), PackedInt32Array(17, 18, 160, 159), PackedInt32Array(159, 160, 123, 124), PackedInt32Array(16, 17, 159, 158), PackedInt32Array(158, 159, 124, 125), PackedInt32Array(15, 16, 158, 157), PackedInt32Array(157, 158, 125, 126), PackedInt32Array(14, 15, 157, 156), PackedInt32Array(156, 157, 126, 127), PackedInt32Array(13, 14, 156, 155), PackedInt32Array(155, 156, 127, 128), PackedInt32Array(12, 13, 155, 154), PackedInt32Array(154, 155, 128, 129), PackedInt32Array(11, 12, 154, 153), PackedInt32Array(153, 154, 129, 130), PackedInt32Array(10, 11, 153, 152), PackedInt32Array(152, 153, 130, 131), PackedInt32Array(9, 10, 152, 151), PackedInt32Array(151, 152, 131, 132), PackedInt32Array(8, 9, 151, 150), PackedInt32Array(150, 151, 132, 133), PackedInt32Array(7, 8, 150, 149), PackedInt32Array(149, 150, 133, 134), PackedInt32Array(6, 7, 149, 148), PackedInt32Array(148, 149, 134, 135), PackedInt32Array(5, 6, 148, 147), PackedInt32Array(147, 148, 135, 136), PackedInt32Array(4, 5, 147, 146), PackedInt32Array(146, 147, 136, 137), PackedInt32Array(3, 4, 146, 145), PackedInt32Array(145, 146, 137, 138), PackedInt32Array(2, 3, 145, 144), PackedInt32Array(144, 145, 138, 139), PackedInt32Array(1, 2, 144, 143), PackedInt32Array(143, 144, 139, 140), PackedInt32Array(0, 1, 143, 142), PackedInt32Array(142, 143, 140, 141), PackedInt32Array(69, 70, 212, 211), PackedInt32Array(211, 212, 71, 72), PackedInt32Array(68, 69, 211, 210), PackedInt32Array(210, 211, 72, 73), PackedInt32Array(67, 68, 210, 209), PackedInt32Array(209, 210, 73, 74), PackedInt32Array(66, 67, 209, 208), PackedInt32Array(208, 209, 74, 75), PackedInt32Array(65, 66, 208, 207), PackedInt32Array(207, 208, 75, 76), PackedInt32Array(64, 65, 207, 206), PackedInt32Array(206, 207, 76, 77), PackedInt32Array(63, 64, 206, 205), PackedInt32Array(205, 206, 77, 78), PackedInt32Array(62, 63, 205, 204), PackedInt32Array(204, 205, 78, 79), PackedInt32Array(61, 62, 204, 203), PackedInt32Array(203, 204, 79, 80), PackedInt32Array(60, 61, 203, 202), PackedInt32Array(202, 203, 80, 81), PackedInt32Array(59, 60, 202, 201), PackedInt32Array(201, 202, 81, 82), PackedInt32Array(58, 59, 201, 200), PackedInt32Array(200, 201, 82, 83), PackedInt32Array(57, 58, 200, 199), PackedInt32Array(199, 200, 83, 84), PackedInt32Array(56, 57, 199, 198), PackedInt32Array(198, 199, 84, 85), PackedInt32Array(55, 56, 198, 197), PackedInt32Array(197, 198, 85, 86), PackedInt32Array(54, 55, 197, 196), PackedInt32Array(196, 197, 86, 87), PackedInt32Array(53, 54, 196, 195), PackedInt32Array(195, 196, 87, 88), PackedInt32Array(52, 53, 195, 194), PackedInt32Array(194, 195, 88, 89), PackedInt32Array(51, 52, 194, 193), PackedInt32Array(193, 194, 89, 90), PackedInt32Array(50, 51, 193, 192), PackedInt32Array(192, 193, 90, 91), PackedInt32Array(49, 50, 192, 191), PackedInt32Array(191, 192, 91, 92), PackedInt32Array(48, 49, 191, 190), PackedInt32Array(190, 191, 92, 93), PackedInt32Array(47, 48, 190, 189), PackedInt32Array(189, 190, 93, 94), PackedInt32Array(46, 47, 189, 188), PackedInt32Array(188, 189, 94, 95), PackedInt32Array(45, 46, 188, 187), PackedInt32Array(187, 188, 95, 96), PackedInt32Array(44, 45, 187, 186), PackedInt32Array(186, 187, 96, 97), PackedInt32Array(43, 44, 186, 185), PackedInt32Array(185, 186, 97, 98), PackedInt32Array(42, 43, 185, 184), PackedInt32Array(184, 185, 98, 99), PackedInt32Array(41, 42, 184, 183), PackedInt32Array(183, 184, 99, 100), PackedInt32Array(40, 41, 183, 182), PackedInt32Array(182, 183, 100, 101), PackedInt32Array(39, 40, 182, 181), PackedInt32Array(181, 182, 101, 102), PackedInt32Array(38, 39, 181, 180), PackedInt32Array(180, 181, 102, 103), PackedInt32Array(37, 38, 180, 179), PackedInt32Array(179, 180, 103, 104), PackedInt32Array(36, 37, 179, 178), PackedInt32Array(178, 179, 104, 105)]
+bones = [NodePath("Hips/Torso/UpperArmBack"), PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.96, 0.92, 0.86, 0.78, 0.7, 0.61, 0.52, 0.42, 0.33, 0.25, 0.17, 0.1, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.05, 0.1, 0.17, 0.25, 0.33, 0.42, 0.52, 0.61, 0.7, 0.78, 0.86, 0.92, 0.96, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.96, 0.92, 0.86, 0.78, 0.7, 0.61, 0.52, 0.42, 0.33, 0.25, 0.17, 0.1, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/Torso/UpperArmBack/ElbowBack"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.08, 0.14, 0.22, 0.3, 0.39, 0.48, 0.58, 0.67, 0.75, 0.83, 0.9, 0.95, 0.98, 1, 0.99, 0.96, 0.92, 0.86, 0.78, 0.7, 0.61, 0.52, 0.42, 0.33, 0.25, 0.17, 0.1, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.05, 0.1, 0.17, 0.25, 0.33, 0.42, 0.52, 0.61, 0.7, 0.78, 0.86, 0.92, 0.96, 0.99, 1, 0.98, 0.95, 0.9, 0.83, 0.75, 0.67, 0.58, 0.48, 0.39, 0.3, 0.22, 0.14, 0.08, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.08, 0.14, 0.22, 0.3, 0.39, 0.48, 0.58, 0.67, 0.75, 0.83, 0.9, 0.95, 0.98, 1, 0.99, 0.96, 0.92, 0.86, 0.78, 0.7, 0.61, 0.52, 0.42, 0.33, 0.25, 0.17, 0.1, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/Torso/UpperArmBack/ForearmBack"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.08, 0.14, 0.22, 0.3, 0.39, 0.48, 0.58, 0.67, 0.75, 0.83, 0.9, 0.95, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.95, 0.9, 0.83, 0.75, 0.67, 0.58, 0.48, 0.39, 0.3, 0.22, 0.14, 0.08, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.08, 0.14, 0.22, 0.3, 0.39, 0.48, 0.58, 0.67, 0.75, 0.83, 0.9, 0.95, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]
+internal_vertex_count = 71
 
 [node name="LegBack" type="Polygon2D" parent="Facing/Rig" unique_id=788529540]
 texture = SubResource("lit_leg")
 skeleton = NodePath("../Skeleton")
-polygon = PackedVector2Array(-112.64, -548.25, -114.26, -541.42, -115.87, -534.6, -117.48, -527.78, -119.09, -520.95, -120.71, -514.13, -122.32, -507.31, -123.93, -500.49, -125.55, -493.66, -127.16, -486.84, -128.77, -480.02, -130.38, -473.2, -132, -466.37, -133.61, -459.55, -135.22, -452.73, -136.84, -445.9, -138.45, -439.08, -140.06, -432.26, -141.67, -425.44, -143.29, -418.61, -144.9, -411.79, -146.51, -404.97, -148.13, -398.15, -149.74, -391.32, -151.35, -384.5, -152.96, -377.68, -154.58, -370.85, -156.19, -364.03, -157.8, -357.21, -159.41, -350.39, -161.03, -343.56, -162.64, -336.74, -164.25, -329.92, -165.87, -323.1, -167.48, -316.27, -169.09, -309.45, -170.7, -302.63, -172.32, -295.81, -173.93, -288.98, -175.54, -282.16, -177.16, -275.34, -178.77, -268.51, -180.38, -261.69, -181.99, -254.87, -183.61, -248.05, -185.22, -241.22, -186.83, -234.4, -188.45, -227.58, -190.06, -220.76, -191.67, -213.93, -193.28, -207.11, -194.9, -200.29, -196.51, -193.46, -198.12, -186.64, -199.74, -179.82, -201.35, -173, -202.96, -166.17, -204.57, -159.35, -206.19, -152.53, -207.8, -145.71, -209.41, -138.88, -211.03, -132.06, -212.64, -125.24, -28.38, -81.68, -26.77, -88.5, -25.16, -95.33, -23.54, -102.15, -21.93, -108.97, -20.32, -115.79, -18.71, -122.62, -17.09, -129.44, -15.48, -136.26, -13.87, -143.09, -12.25, -149.91, -10.64, -156.73, -9.03, -163.55, -7.42, -170.38, -5.8, -177.2, -4.19, -184.02, -2.58, -190.84, -0.96, -197.67, 0.65, -204.49, 2.26, -211.31, 3.87, -218.14, 5.49, -224.96, 7.1, -231.78, 8.71, -238.6, 10.32, -245.43, 11.94, -252.25, 13.55, -259.07, 15.16, -265.89, 16.78, -272.72, 18.39, -279.54, 20, -286.36, 21.61, -293.19, 23.23, -300.01, 24.84, -306.83, 26.45, -313.65, 28.07, -320.48, 29.68, -327.3, 31.29, -334.12, 32.9, -340.94, 34.52, -347.77, 36.13, -354.59, 37.74, -361.41, 39.36, -368.24, 40.97, -375.06, 42.58, -381.88, 44.19, -388.7, 45.81, -395.53, 47.42, -402.35, 49.03, -409.17, 50.65, -415.99, 52.26, -422.82, 53.87, -429.64, 55.48, -436.46, 57.1, -443.29, 58.71, -450.11, 60.32, -456.93, 61.94, -463.75, 63.55, -470.58, 65.16, -477.4, 66.77, -484.22, 68.39, -491.04, 70, -497.87, 71.61, -504.69)
-uv = PackedVector2Array(0, 0, 0, 10.52, 0, 21.03, 0, 31.55, 0, 42.06, 0, 52.58, 0, 63.1, 0, 73.61, 0, 84.13, 0, 94.65, 0, 105.16, 0, 115.68, 0, 126.19, 0, 136.71, 0, 147.23, 0, 157.74, 0, 168.26, 0, 178.77, 0, 189.29, 0, 199.81, 0, 210.32, 0, 220.84, 0, 231.35, 0, 241.87, 0, 252.39, 0, 262.9, 0, 273.42, 0, 283.94, 0, 294.45, 0, 304.97, 0, 315.48, 0, 326, 0, 336.52, 0, 347.03, 0, 357.55, 0, 368.06, 0, 378.58, 0, 389.1, 0, 399.61, 0, 410.13, 0, 420.65, 0, 431.16, 0, 441.68, 0, 452.19, 0, 462.71, 0, 473.23, 0, 483.74, 0, 494.26, 0, 504.77, 0, 515.29, 0, 525.81, 0, 536.32, 0, 546.84, 0, 557.35, 0, 567.87, 0, 578.39, 0, 588.9, 0, 599.42, 0, 609.94, 0, 620.45, 0, 630.97, 0, 641.48, 0, 652, 284, 652, 284, 641.48, 284, 630.97, 284, 620.45, 284, 609.94, 284, 599.42, 284, 588.9, 284, 578.39, 284, 567.87, 284, 557.35, 284, 546.84, 284, 536.32, 284, 525.81, 284, 515.29, 284, 504.77, 284, 494.26, 284, 483.74, 284, 473.23, 284, 462.71, 284, 452.19, 284, 441.68, 284, 431.16, 284, 420.65, 284, 410.13, 284, 399.61, 284, 389.1, 284, 378.58, 284, 368.06, 284, 357.55, 284, 347.03, 284, 336.52, 284, 326, 284, 315.48, 284, 304.97, 284, 294.45, 284, 283.94, 284, 273.42, 284, 262.9, 284, 252.39, 284, 241.87, 284, 231.35, 284, 220.84, 284, 210.32, 284, 199.81, 284, 189.29, 284, 178.77, 284, 168.26, 284, 157.74, 284, 147.23, 284, 136.71, 284, 126.19, 284, 115.68, 284, 105.16, 284, 94.65, 284, 84.13, 284, 73.61, 284, 63.1, 284, 52.58, 284, 42.06, 284, 31.55, 284, 21.03, 284, 10.52, 284, 0)
-polygons = [PackedInt32Array(0, 1, 124, 125), PackedInt32Array(1, 2, 123, 124), PackedInt32Array(2, 3, 122, 123), PackedInt32Array(3, 4, 121, 122), PackedInt32Array(4, 5, 120, 121), PackedInt32Array(5, 6, 119, 120), PackedInt32Array(6, 7, 118, 119), PackedInt32Array(7, 8, 117, 118), PackedInt32Array(8, 9, 116, 117), PackedInt32Array(9, 10, 115, 116), PackedInt32Array(10, 11, 114, 115), PackedInt32Array(11, 12, 113, 114), PackedInt32Array(12, 13, 112, 113), PackedInt32Array(13, 14, 111, 112), PackedInt32Array(14, 15, 110, 111), PackedInt32Array(15, 16, 109, 110), PackedInt32Array(16, 17, 108, 109), PackedInt32Array(17, 18, 107, 108), PackedInt32Array(18, 19, 106, 107), PackedInt32Array(19, 20, 105, 106), PackedInt32Array(20, 21, 104, 105), PackedInt32Array(21, 22, 103, 104), PackedInt32Array(22, 23, 102, 103), PackedInt32Array(23, 24, 101, 102), PackedInt32Array(24, 25, 100, 101), PackedInt32Array(25, 26, 99, 100), PackedInt32Array(26, 27, 98, 99), PackedInt32Array(27, 28, 97, 98), PackedInt32Array(28, 29, 96, 97), PackedInt32Array(29, 30, 95, 96), PackedInt32Array(30, 31, 94, 95), PackedInt32Array(31, 32, 93, 94), PackedInt32Array(32, 33, 92, 93), PackedInt32Array(33, 34, 91, 92), PackedInt32Array(34, 35, 90, 91), PackedInt32Array(35, 36, 89, 90), PackedInt32Array(36, 37, 88, 89), PackedInt32Array(37, 38, 87, 88), PackedInt32Array(38, 39, 86, 87), PackedInt32Array(39, 40, 85, 86), PackedInt32Array(40, 41, 84, 85), PackedInt32Array(41, 42, 83, 84), PackedInt32Array(42, 43, 82, 83), PackedInt32Array(43, 44, 81, 82), PackedInt32Array(44, 45, 80, 81), PackedInt32Array(45, 46, 79, 80), PackedInt32Array(46, 47, 78, 79), PackedInt32Array(47, 48, 77, 78), PackedInt32Array(48, 49, 76, 77), PackedInt32Array(49, 50, 75, 76), PackedInt32Array(50, 51, 74, 75), PackedInt32Array(51, 52, 73, 74), PackedInt32Array(52, 53, 72, 73), PackedInt32Array(53, 54, 71, 72), PackedInt32Array(54, 55, 70, 71), PackedInt32Array(55, 56, 69, 70), PackedInt32Array(56, 57, 68, 69), PackedInt32Array(57, 58, 67, 68), PackedInt32Array(58, 59, 66, 67), PackedInt32Array(59, 60, 65, 66), PackedInt32Array(60, 61, 64, 65), PackedInt32Array(61, 62, 63, 64)]
-bones = ["Hips/ThighBack", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.95, 0.87, 0.76, 0.63, 0.49, 0.35, 0.23, 0.12, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.04, 0.12, 0.23, 0.35, 0.49, 0.63, 0.76, 0.87, 0.95, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/ThighBack/ShinBack", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.05, 0.13, 0.24, 0.37, 0.51, 0.65, 0.77, 0.88, 0.96, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.96, 0.88, 0.77, 0.65, 0.51, 0.37, 0.24, 0.13, 0.05, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+polygon = PackedVector2Array(-112.64, -548.25, -114.25, -541.43, -115.86, -534.62, -117.47, -527.81, -119.08, -521, -120.69, -514.18, -122.31, -507.37, -123.92, -500.56, -125.53, -493.75, -127.14, -486.94, -128.75, -480.12, -130.36, -473.31, -131.97, -466.5, -133.58, -459.69, -135.19, -452.87, -136.8, -446.06, -138.41, -439.25, -140.02, -432.44, -141.63, -425.63, -143.24, -418.81, -144.85, -412, -146.46, -405.19, -148.07, -398.38, -149.68, -391.56, -151.29, -384.75, -152.9, -377.94, -154.51, -371.13, -156.12, -364.31, -157.73, -357.5, -159.34, -350.69, -160.95, -343.88, -162.56, -337.07, -164.17, -330.25, -164.75, -327.82, -165.32, -325.39, -165.9, -322.95, -166.47, -320.52, -167.05, -318.09, -167.62, -315.66, -168.2, -313.22, -168.78, -310.79, -169.35, -308.36, -169.93, -305.92, -170.5, -303.49, -171.08, -301.06, -171.65, -298.63, -172.23, -296.19, -172.8, -293.76, -173.38, -291.33, -173.95, -288.89, -174.53, -286.46, -175.1, -284.03, -175.68, -281.59, -176.25, -279.16, -176.83, -276.73, -177.4, -274.3, -177.98, -271.86, -178.55, -269.43, -179.13, -267, -179.7, -264.56, -180.28, -262.13, -180.85, -259.7, -181.43, -257.27, -182, -254.83, -182.58, -252.4, -183.15, -249.97, -183.73, -247.53, -184.3, -245.1, -184.88, -242.67, -185.45, -240.23, -186.03, -237.8, -186.6, -235.37, -187.18, -232.94, -187.75, -230.5, -189.36, -223.69, -190.97, -216.88, -192.59, -210.07, -194.2, -203.25, -195.81, -196.44, -197.42, -189.63, -199.03, -182.82, -200.64, -176, -202.25, -169.19, -203.86, -162.38, -205.47, -155.57, -207.08, -148.76, -208.69, -141.94, -210.3, -135.13, -211.91, -128.32, -212.64, -125.24, -28.38, -81.68, -27.65, -84.76, -26.04, -91.58, -24.43, -98.39, -22.82, -105.2, -21.21, -112.01, -19.6, -118.82, -17.99, -125.64, -16.38, -132.45, -14.77, -139.26, -13.16, -146.07, -11.55, -152.89, -9.94, -159.7, -8.33, -166.51, -6.72, -173.32, -5.11, -180.13, -3.5, -186.95, -2.92, -189.38, -2.35, -191.81, -1.77, -194.25, -1.2, -196.68, -0.62, -199.11, -0.05, -201.54, 0.53, -203.98, 1.1, -206.41, 1.68, -208.84, 2.25, -211.28, 2.83, -213.71, 3.4, -216.14, 3.98, -218.57, 4.55, -221.01, 5.13, -223.44, 5.7, -225.87, 6.28, -228.31, 6.85, -230.74, 7.43, -233.17, 8, -235.61, 8.58, -238.04, 9.15, -240.47, 9.73, -242.9, 10.3, -245.34, 10.88, -247.77, 11.45, -250.2, 12.03, -252.64, 12.6, -255.07, 13.18, -257.5, 13.75, -259.94, 14.33, -262.37, 14.9, -264.8, 15.48, -267.23, 16.06, -269.67, 16.63, -272.1, 17.21, -274.53, 17.78, -276.97, 18.36, -279.4, 18.93, -281.83, 19.51, -284.26, 20.08, -286.7, 21.69, -293.51, 23.3, -300.32, 24.91, -307.13, 26.52, -313.95, 28.13, -320.76, 29.74, -327.57, 31.35, -334.38, 32.96, -341.2, 34.57, -348.01, 36.18, -354.82, 37.79, -361.63, 39.41, -368.44, 41.02, -375.26, 42.63, -382.07, 44.24, -388.88, 45.85, -395.69, 47.46, -402.51, 49.07, -409.32, 50.68, -416.13, 52.29, -422.94, 53.9, -429.75, 55.51, -436.57, 57.12, -443.38, 58.73, -450.19, 60.34, -457, 61.95, -463.82, 63.56, -470.63, 65.17, -477.44, 66.78, -484.25, 68.39, -491.07, 70, -497.88, 71.61, -504.69, -20.52, -526.47, -22.13, -519.66, -23.74, -512.84, -25.35, -506.03, -26.96, -499.22, -28.57, -492.41, -30.18, -485.59, -31.79, -478.78, -33.4, -471.97, -35.01, -465.16, -36.62, -458.35, -38.23, -451.53, -39.84, -444.72, -41.45, -437.91, -43.06, -431.1, -44.67, -424.28, -46.28, -417.47, -47.89, -410.66, -49.5, -403.85, -51.11, -397.03, -52.72, -390.22, -54.33, -383.41, -55.94, -376.6, -57.55, -369.79, -59.16, -362.97, -60.77, -356.16, -62.38, -349.35, -63.99, -342.54, -65.61, -335.72, -67.22, -328.91, -68.83, -322.1, -70.44, -315.29, -72.05, -308.48, -72.62, -306.04, -73.2, -303.61, -73.77, -301.18, -74.35, -298.74, -74.92, -296.31, -75.5, -293.88, -76.07, -291.44, -76.65, -289.01, -77.22, -286.58, -77.8, -284.15, -78.37, -281.71, -78.95, -279.28, -79.52, -276.85, -80.1, -274.41, -80.67, -271.98, -81.25, -269.55, -81.82, -267.12, -82.4, -264.68, -82.97, -262.25, -83.55, -259.82, -84.12, -257.38, -84.7, -254.95, -85.27, -252.52, -85.85, -250.08, -86.42, -247.65, -87, -245.22, -87.57, -242.79, -88.15, -240.35, -88.73, -237.92, -89.3, -235.49, -89.88, -233.05, -90.45, -230.62, -91.03, -228.19, -91.6, -225.76, -92.18, -223.32, -92.75, -220.89, -93.33, -218.46, -93.9, -216.02, -94.48, -213.59, -95.05, -211.16, -95.63, -208.72, -97.24, -201.91, -98.85, -195.1, -100.46, -188.29, -102.07, -181.48, -103.68, -174.66, -105.29, -167.85, -106.9, -161.04, -108.51, -154.23, -110.12, -147.41, -111.73, -140.6, -113.34, -133.79, -114.95, -126.98, -116.56, -120.17, -118.17, -113.35, -119.78, -106.54, -120.51, -103.46)
+uv = PackedVector2Array(0, 0, 0, 10.5, 0, 21, 0, 31.5, 0, 42, 0, 52.5, 0, 63, 0, 73.5, 0, 84, 0, 94.5, 0, 105, 0, 115.5, 0, 126, 0, 136.5, 0, 147, 0, 157.5, 0, 168, 0, 178.5, 0, 189, 0, 199.5, 0, 210, 0, 220.5, 0, 231, 0, 241.5, 0, 252, 0, 262.5, 0, 273, 0, 283.5, 0, 294, 0, 304.5, 0, 315, 0, 325.5, 0, 336, 0, 339.75, 0, 343.5, 0, 347.25, 0, 351, 0, 354.75, 0, 358.5, 0, 362.25, 0, 366, 0, 369.75, 0, 373.5, 0, 377.25, 0, 381, 0, 384.75, 0, 388.5, 0, 392.25, 0, 396, 0, 399.75, 0, 403.5, 0, 407.25, 0, 411, 0, 414.75, 0, 418.5, 0, 422.25, 0, 426, 0, 429.75, 0, 433.5, 0, 437.25, 0, 441, 0, 444.75, 0, 448.5, 0, 452.25, 0, 456, 0, 459.75, 0, 463.5, 0, 467.25, 0, 471, 0, 474.75, 0, 478.5, 0, 482.25, 0, 486, 0, 489.75, 0, 500.25, 0, 510.75, 0, 521.25, 0, 531.75, 0, 542.25, 0, 552.75, 0, 563.25, 0, 573.75, 0, 584.25, 0, 594.75, 0, 605.25, 0, 615.75, 0, 626.25, 0, 636.75, 0, 647.25, 0, 652, 284, 652, 284, 647.25, 284, 636.75, 284, 626.25, 284, 615.75, 284, 605.25, 284, 594.75, 284, 584.25, 284, 573.75, 284, 563.25, 284, 552.75, 284, 542.25, 284, 531.75, 284, 521.25, 284, 510.75, 284, 500.25, 284, 489.75, 284, 486, 284, 482.25, 284, 478.5, 284, 474.75, 284, 471, 284, 467.25, 284, 463.5, 284, 459.75, 284, 456, 284, 452.25, 284, 448.5, 284, 444.75, 284, 441, 284, 437.25, 284, 433.5, 284, 429.75, 284, 426, 284, 422.25, 284, 418.5, 284, 414.75, 284, 411, 284, 407.25, 284, 403.5, 284, 399.75, 284, 396, 284, 392.25, 284, 388.5, 284, 384.75, 284, 381, 284, 377.25, 284, 373.5, 284, 369.75, 284, 366, 284, 362.25, 284, 358.5, 284, 354.75, 284, 351, 284, 347.25, 284, 343.5, 284, 339.75, 284, 336, 284, 325.5, 284, 315, 284, 304.5, 284, 294, 284, 283.5, 284, 273, 284, 262.5, 284, 252, 284, 241.5, 284, 231, 284, 220.5, 284, 210, 284, 199.5, 284, 189, 284, 178.5, 284, 168, 284, 157.5, 284, 147, 284, 136.5, 284, 126, 284, 115.5, 284, 105, 284, 94.5, 284, 84, 284, 73.5, 284, 63, 284, 52.5, 284, 42, 284, 31.5, 284, 21, 284, 10.5, 284, 0, 142, 0, 142, 10.5, 142, 21, 142, 31.5, 142, 42, 142, 52.5, 142, 63, 142, 73.5, 142, 84, 142, 94.5, 142, 105, 142, 115.5, 142, 126, 142, 136.5, 142, 147, 142, 157.5, 142, 168, 142, 178.5, 142, 189, 142, 199.5, 142, 210, 142, 220.5, 142, 231, 142, 241.5, 142, 252, 142, 262.5, 142, 273, 142, 283.5, 142, 294, 142, 304.5, 142, 315, 142, 325.5, 142, 336, 142, 339.75, 142, 343.5, 142, 347.25, 142, 351, 142, 354.75, 142, 358.5, 142, 362.25, 142, 366, 142, 369.75, 142, 373.5, 142, 377.25, 142, 381, 142, 384.75, 142, 388.5, 142, 392.25, 142, 396, 142, 399.75, 142, 403.5, 142, 407.25, 142, 411, 142, 414.75, 142, 418.5, 142, 422.25, 142, 426, 142, 429.75, 142, 433.5, 142, 437.25, 142, 441, 142, 444.75, 142, 448.5, 142, 452.25, 142, 456, 142, 459.75, 142, 463.5, 142, 467.25, 142, 471, 142, 474.75, 142, 478.5, 142, 482.25, 142, 486, 142, 489.75, 142, 500.25, 142, 510.75, 142, 521.25, 142, 531.75, 142, 542.25, 142, 552.75, 142, 563.25, 142, 573.75, 142, 584.25, 142, 594.75, 142, 605.25, 142, 615.75, 142, 626.25, 142, 636.75, 142, 647.25, 142, 652)
+polygons = [PackedInt32Array(52, 53, 233, 232), PackedInt32Array(232, 233, 126, 127), PackedInt32Array(53, 54, 234, 233), PackedInt32Array(233, 234, 125, 126), PackedInt32Array(54, 55, 235, 234), PackedInt32Array(234, 235, 124, 125), PackedInt32Array(55, 56, 236, 235), PackedInt32Array(235, 236, 123, 124), PackedInt32Array(56, 57, 237, 236), PackedInt32Array(236, 237, 122, 123), PackedInt32Array(57, 58, 238, 237), PackedInt32Array(237, 238, 121, 122), PackedInt32Array(58, 59, 239, 238), PackedInt32Array(238, 239, 120, 121), PackedInt32Array(59, 60, 240, 239), PackedInt32Array(239, 240, 119, 120), PackedInt32Array(60, 61, 241, 240), PackedInt32Array(240, 241, 118, 119), PackedInt32Array(61, 62, 242, 241), PackedInt32Array(241, 242, 117, 118), PackedInt32Array(62, 63, 243, 242), PackedInt32Array(242, 243, 116, 117), PackedInt32Array(63, 64, 244, 243), PackedInt32Array(243, 244, 115, 116), PackedInt32Array(64, 65, 245, 244), PackedInt32Array(244, 245, 114, 115), PackedInt32Array(65, 66, 246, 245), PackedInt32Array(245, 246, 113, 114), PackedInt32Array(66, 67, 247, 246), PackedInt32Array(246, 247, 112, 113), PackedInt32Array(67, 68, 248, 247), PackedInt32Array(247, 248, 111, 112), PackedInt32Array(68, 69, 249, 248), PackedInt32Array(248, 249, 110, 111), PackedInt32Array(69, 70, 250, 249), PackedInt32Array(249, 250, 109, 110), PackedInt32Array(70, 71, 251, 250), PackedInt32Array(250, 251, 108, 109), PackedInt32Array(71, 72, 252, 251), PackedInt32Array(251, 252, 107, 108), PackedInt32Array(72, 73, 253, 252), PackedInt32Array(252, 253, 106, 107), PackedInt32Array(73, 74, 254, 253), PackedInt32Array(253, 254, 105, 106), PackedInt32Array(74, 75, 255, 254), PackedInt32Array(254, 255, 104, 105), PackedInt32Array(75, 76, 256, 255), PackedInt32Array(255, 256, 103, 104), PackedInt32Array(76, 77, 257, 256), PackedInt32Array(256, 257, 102, 103), PackedInt32Array(77, 78, 258, 257), PackedInt32Array(257, 258, 101, 102), PackedInt32Array(78, 79, 259, 258), PackedInt32Array(258, 259, 100, 101), PackedInt32Array(79, 80, 260, 259), PackedInt32Array(259, 260, 99, 100), PackedInt32Array(80, 81, 261, 260), PackedInt32Array(260, 261, 98, 99), PackedInt32Array(81, 82, 262, 261), PackedInt32Array(261, 262, 97, 98), PackedInt32Array(82, 83, 263, 262), PackedInt32Array(262, 263, 96, 97), PackedInt32Array(83, 84, 264, 263), PackedInt32Array(263, 264, 95, 96), PackedInt32Array(84, 85, 265, 264), PackedInt32Array(264, 265, 94, 95), PackedInt32Array(85, 86, 266, 265), PackedInt32Array(265, 266, 93, 94), PackedInt32Array(86, 87, 267, 266), PackedInt32Array(266, 267, 92, 93), PackedInt32Array(87, 88, 268, 267), PackedInt32Array(267, 268, 91, 92), PackedInt32Array(88, 89, 269, 268), PackedInt32Array(268, 269, 90, 91), PackedInt32Array(0, 1, 181, 180), PackedInt32Array(180, 181, 178, 179), PackedInt32Array(1, 2, 182, 181), PackedInt32Array(181, 182, 177, 178), PackedInt32Array(2, 3, 183, 182), PackedInt32Array(182, 183, 176, 177), PackedInt32Array(3, 4, 184, 183), PackedInt32Array(183, 184, 175, 176), PackedInt32Array(4, 5, 185, 184), PackedInt32Array(184, 185, 174, 175), PackedInt32Array(5, 6, 186, 185), PackedInt32Array(185, 186, 173, 174), PackedInt32Array(6, 7, 187, 186), PackedInt32Array(186, 187, 172, 173), PackedInt32Array(7, 8, 188, 187), PackedInt32Array(187, 188, 171, 172), PackedInt32Array(8, 9, 189, 188), PackedInt32Array(188, 189, 170, 171), PackedInt32Array(9, 10, 190, 189), PackedInt32Array(189, 190, 169, 170), PackedInt32Array(10, 11, 191, 190), PackedInt32Array(190, 191, 168, 169), PackedInt32Array(11, 12, 192, 191), PackedInt32Array(191, 192, 167, 168), PackedInt32Array(12, 13, 193, 192), PackedInt32Array(192, 193, 166, 167), PackedInt32Array(13, 14, 194, 193), PackedInt32Array(193, 194, 165, 166), PackedInt32Array(14, 15, 195, 194), PackedInt32Array(194, 195, 164, 165), PackedInt32Array(15, 16, 196, 195), PackedInt32Array(195, 196, 163, 164), PackedInt32Array(16, 17, 197, 196), PackedInt32Array(196, 197, 162, 163), PackedInt32Array(17, 18, 198, 197), PackedInt32Array(197, 198, 161, 162), PackedInt32Array(18, 19, 199, 198), PackedInt32Array(198, 199, 160, 161), PackedInt32Array(19, 20, 200, 199), PackedInt32Array(199, 200, 159, 160), PackedInt32Array(20, 21, 201, 200), PackedInt32Array(200, 201, 158, 159), PackedInt32Array(21, 22, 202, 201), PackedInt32Array(201, 202, 157, 158), PackedInt32Array(22, 23, 203, 202), PackedInt32Array(202, 203, 156, 157), PackedInt32Array(23, 24, 204, 203), PackedInt32Array(203, 204, 155, 156), PackedInt32Array(24, 25, 205, 204), PackedInt32Array(204, 205, 154, 155), PackedInt32Array(25, 26, 206, 205), PackedInt32Array(205, 206, 153, 154), PackedInt32Array(26, 27, 207, 206), PackedInt32Array(206, 207, 152, 153), PackedInt32Array(27, 28, 208, 207), PackedInt32Array(207, 208, 151, 152), PackedInt32Array(28, 29, 209, 208), PackedInt32Array(208, 209, 150, 151), PackedInt32Array(29, 30, 210, 209), PackedInt32Array(209, 210, 149, 150), PackedInt32Array(30, 31, 211, 210), PackedInt32Array(210, 211, 148, 149), PackedInt32Array(31, 32, 212, 211), PackedInt32Array(211, 212, 147, 148), PackedInt32Array(32, 33, 213, 212), PackedInt32Array(212, 213, 146, 147), PackedInt32Array(33, 34, 214, 213), PackedInt32Array(213, 214, 145, 146), PackedInt32Array(34, 35, 215, 214), PackedInt32Array(214, 215, 144, 145), PackedInt32Array(35, 36, 216, 215), PackedInt32Array(215, 216, 143, 144), PackedInt32Array(36, 37, 217, 216), PackedInt32Array(216, 217, 142, 143), PackedInt32Array(37, 38, 218, 217), PackedInt32Array(217, 218, 141, 142), PackedInt32Array(38, 39, 219, 218), PackedInt32Array(218, 219, 140, 141), PackedInt32Array(39, 40, 220, 219), PackedInt32Array(219, 220, 139, 140), PackedInt32Array(40, 41, 221, 220), PackedInt32Array(220, 221, 138, 139), PackedInt32Array(41, 42, 222, 221), PackedInt32Array(221, 222, 137, 138), PackedInt32Array(42, 43, 223, 222), PackedInt32Array(222, 223, 136, 137), PackedInt32Array(43, 44, 224, 223), PackedInt32Array(223, 224, 135, 136), PackedInt32Array(44, 45, 225, 224), PackedInt32Array(224, 225, 134, 135), PackedInt32Array(45, 46, 226, 225), PackedInt32Array(225, 226, 133, 134), PackedInt32Array(46, 47, 227, 226), PackedInt32Array(226, 227, 132, 133), PackedInt32Array(47, 48, 228, 227), PackedInt32Array(227, 228, 131, 132), PackedInt32Array(48, 49, 229, 228), PackedInt32Array(228, 229, 130, 131), PackedInt32Array(49, 50, 230, 229), PackedInt32Array(229, 230, 129, 130), PackedInt32Array(50, 51, 231, 230), PackedInt32Array(230, 231, 128, 129), PackedInt32Array(51, 52, 232, 231), PackedInt32Array(231, 232, 127, 128)]
+bones = [NodePath("Hips/ThighBack"), PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.94, 0.88, 0.81, 0.73, 0.64, 0.55, 0.46, 0.37, 0.28, 0.2, 0.13, 0.07, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.03, 0.07, 0.13, 0.2, 0.28, 0.37, 0.46, 0.55, 0.64, 0.73, 0.81, 0.88, 0.94, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.94, 0.88, 0.81, 0.73, 0.64, 0.55, 0.46, 0.37, 0.28, 0.2, 0.13, 0.07, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/ThighBack/KneeBack"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.06, 0.12, 0.19, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.8, 0.87, 0.93, 0.97, 1, 1, 0.98, 0.94, 0.88, 0.81, 0.73, 0.64, 0.55, 0.46, 0.37, 0.28, 0.2, 0.13, 0.07, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.03, 0.07, 0.13, 0.2, 0.28, 0.37, 0.46, 0.55, 0.64, 0.73, 0.81, 0.88, 0.94, 0.98, 1, 1, 0.97, 0.93, 0.87, 0.8, 0.72, 0.63, 0.54, 0.45, 0.36, 0.27, 0.19, 0.12, 0.06, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.06, 0.12, 0.19, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.8, 0.87, 0.93, 0.97, 1, 1, 0.98, 0.94, 0.88, 0.81, 0.73, 0.64, 0.55, 0.46, 0.37, 0.28, 0.2, 0.13, 0.07, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/ThighBack/ShinBack"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.06, 0.12, 0.19, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.8, 0.87, 0.93, 0.97, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.97, 0.93, 0.87, 0.8, 0.72, 0.63, 0.54, 0.45, 0.36, 0.27, 0.19, 0.12, 0.06, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.06, 0.12, 0.19, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.8, 0.87, 0.93, 0.97, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]
+internal_vertex_count = 90
 
 [node name="BootBack" type="Polygon2D" parent="Facing/Rig" unique_id=771883641]
 texture = SubResource("lit_boot_back")
@@ -267,10 +2198,11 @@ bones = ["Hips/ThighBack/ShinBack/FootBack", PackedFloat32Array(1, 1, 1, 1)]
 [node name="LegFront" type="Polygon2D" parent="Facing/Rig" unique_id=740084780]
 texture = SubResource("lit_leg")
 skeleton = NodePath("../Skeleton")
-polygon = PackedVector2Array(-45.53, -531.14, -45.09, -524.14, -44.65, -517.14, -44.21, -510.15, -43.77, -503.15, -43.33, -496.15, -42.89, -489.15, -42.45, -482.16, -42.01, -475.16, -41.57, -468.16, -41.13, -461.17, -40.69, -454.17, -40.25, -447.17, -39.81, -440.18, -39.37, -433.18, -38.93, -426.18, -38.49, -419.19, -38.05, -412.19, -37.61, -405.19, -37.17, -398.19, -36.72, -391.2, -36.28, -384.2, -35.84, -377.2, -35.4, -370.21, -34.96, -363.21, -34.52, -356.21, -34.08, -349.22, -33.64, -342.22, -33.2, -335.22, -32.76, -328.23, -32.32, -321.23, -31.88, -314.23, -31.44, -307.23, -31, -300.24, -30.56, -293.24, -30.12, -286.24, -29.68, -279.25, -29.24, -272.25, -28.8, -265.25, -28.36, -258.26, -27.92, -251.26, -27.48, -244.26, -27.04, -237.27, -26.6, -230.27, -26.16, -223.27, -25.72, -216.27, -25.28, -209.28, -24.84, -202.28, -24.4, -195.28, -23.96, -188.29, -23.52, -181.29, -23.08, -174.29, -22.64, -167.3, -22.2, -160.3, -21.76, -153.3, -21.32, -146.31, -20.88, -139.31, -20.44, -132.31, -20, -125.31, -19.56, -118.32, -19.12, -111.32, -18.68, -104.32, -18.24, -97.33, 170.72, -109.22, 170.28, -116.21, 169.84, -123.21, 169.4, -130.21, 168.96, -137.2, 168.52, -144.2, 168.08, -151.2, 167.64, -158.19, 167.2, -165.19, 166.76, -172.19, 166.32, -179.18, 165.88, -186.18, 165.44, -193.18, 165, -200.18, 164.56, -207.17, 164.12, -214.17, 163.68, -221.17, 163.24, -228.16, 162.8, -235.16, 162.36, -242.16, 161.92, -249.15, 161.48, -256.15, 161.04, -263.15, 160.6, -270.14, 160.16, -277.14, 159.72, -284.14, 159.28, -291.14, 158.84, -298.13, 158.4, -305.13, 157.96, -312.13, 157.52, -319.12, 157.08, -326.12, 156.64, -333.12, 156.2, -340.11, 155.76, -347.11, 155.32, -354.11, 154.88, -361.1, 154.44, -368.1, 154, -375.1, 153.56, -382.09, 153.12, -389.09, 152.68, -396.09, 152.23, -403.09, 151.79, -410.08, 151.35, -417.08, 150.91, -424.08, 150.47, -431.07, 150.03, -438.07, 149.59, -445.07, 149.15, -452.06, 148.71, -459.06, 148.27, -466.06, 147.83, -473.05, 147.39, -480.05, 146.95, -487.05, 146.51, -494.05, 146.07, -501.04, 145.63, -508.04, 145.19, -515.04, 144.75, -522.03, 144.31, -529.03, 143.87, -536.03, 143.43, -543.02)
-uv = PackedVector2Array(0, 0, 0, 10.52, 0, 21.03, 0, 31.55, 0, 42.06, 0, 52.58, 0, 63.1, 0, 73.61, 0, 84.13, 0, 94.65, 0, 105.16, 0, 115.68, 0, 126.19, 0, 136.71, 0, 147.23, 0, 157.74, 0, 168.26, 0, 178.77, 0, 189.29, 0, 199.81, 0, 210.32, 0, 220.84, 0, 231.35, 0, 241.87, 0, 252.39, 0, 262.9, 0, 273.42, 0, 283.94, 0, 294.45, 0, 304.97, 0, 315.48, 0, 326, 0, 336.52, 0, 347.03, 0, 357.55, 0, 368.06, 0, 378.58, 0, 389.1, 0, 399.61, 0, 410.13, 0, 420.65, 0, 431.16, 0, 441.68, 0, 452.19, 0, 462.71, 0, 473.23, 0, 483.74, 0, 494.26, 0, 504.77, 0, 515.29, 0, 525.81, 0, 536.32, 0, 546.84, 0, 557.35, 0, 567.87, 0, 578.39, 0, 588.9, 0, 599.42, 0, 609.94, 0, 620.45, 0, 630.97, 0, 641.48, 0, 652, 284, 652, 284, 641.48, 284, 630.97, 284, 620.45, 284, 609.94, 284, 599.42, 284, 588.9, 284, 578.39, 284, 567.87, 284, 557.35, 284, 546.84, 284, 536.32, 284, 525.81, 284, 515.29, 284, 504.77, 284, 494.26, 284, 483.74, 284, 473.23, 284, 462.71, 284, 452.19, 284, 441.68, 284, 431.16, 284, 420.65, 284, 410.13, 284, 399.61, 284, 389.1, 284, 378.58, 284, 368.06, 284, 357.55, 284, 347.03, 284, 336.52, 284, 326, 284, 315.48, 284, 304.97, 284, 294.45, 284, 283.94, 284, 273.42, 284, 262.9, 284, 252.39, 284, 241.87, 284, 231.35, 284, 220.84, 284, 210.32, 284, 199.81, 284, 189.29, 284, 178.77, 284, 168.26, 284, 157.74, 284, 147.23, 284, 136.71, 284, 126.19, 284, 115.68, 284, 105.16, 284, 94.65, 284, 84.13, 284, 73.61, 284, 63.1, 284, 52.58, 284, 42.06, 284, 31.55, 284, 21.03, 284, 10.52, 284, 0)
-polygons = [PackedInt32Array(0, 1, 124, 125), PackedInt32Array(1, 2, 123, 124), PackedInt32Array(2, 3, 122, 123), PackedInt32Array(3, 4, 121, 122), PackedInt32Array(4, 5, 120, 121), PackedInt32Array(5, 6, 119, 120), PackedInt32Array(6, 7, 118, 119), PackedInt32Array(7, 8, 117, 118), PackedInt32Array(8, 9, 116, 117), PackedInt32Array(9, 10, 115, 116), PackedInt32Array(10, 11, 114, 115), PackedInt32Array(11, 12, 113, 114), PackedInt32Array(12, 13, 112, 113), PackedInt32Array(13, 14, 111, 112), PackedInt32Array(14, 15, 110, 111), PackedInt32Array(15, 16, 109, 110), PackedInt32Array(16, 17, 108, 109), PackedInt32Array(17, 18, 107, 108), PackedInt32Array(18, 19, 106, 107), PackedInt32Array(19, 20, 105, 106), PackedInt32Array(20, 21, 104, 105), PackedInt32Array(21, 22, 103, 104), PackedInt32Array(22, 23, 102, 103), PackedInt32Array(23, 24, 101, 102), PackedInt32Array(24, 25, 100, 101), PackedInt32Array(25, 26, 99, 100), PackedInt32Array(26, 27, 98, 99), PackedInt32Array(27, 28, 97, 98), PackedInt32Array(28, 29, 96, 97), PackedInt32Array(29, 30, 95, 96), PackedInt32Array(30, 31, 94, 95), PackedInt32Array(31, 32, 93, 94), PackedInt32Array(32, 33, 92, 93), PackedInt32Array(33, 34, 91, 92), PackedInt32Array(34, 35, 90, 91), PackedInt32Array(35, 36, 89, 90), PackedInt32Array(36, 37, 88, 89), PackedInt32Array(37, 38, 87, 88), PackedInt32Array(38, 39, 86, 87), PackedInt32Array(39, 40, 85, 86), PackedInt32Array(40, 41, 84, 85), PackedInt32Array(41, 42, 83, 84), PackedInt32Array(42, 43, 82, 83), PackedInt32Array(43, 44, 81, 82), PackedInt32Array(44, 45, 80, 81), PackedInt32Array(45, 46, 79, 80), PackedInt32Array(46, 47, 78, 79), PackedInt32Array(47, 48, 77, 78), PackedInt32Array(48, 49, 76, 77), PackedInt32Array(49, 50, 75, 76), PackedInt32Array(50, 51, 74, 75), PackedInt32Array(51, 52, 73, 74), PackedInt32Array(52, 53, 72, 73), PackedInt32Array(53, 54, 71, 72), PackedInt32Array(54, 55, 70, 71), PackedInt32Array(55, 56, 69, 70), PackedInt32Array(56, 57, 68, 69), PackedInt32Array(57, 58, 67, 68), PackedInt32Array(58, 59, 66, 67), PackedInt32Array(59, 60, 65, 66), PackedInt32Array(60, 61, 64, 65), PackedInt32Array(61, 62, 63, 64)]
-bones = ["Hips/ThighFront", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.91, 0.82, 0.7, 0.56, 0.42, 0.29, 0.17, 0.08, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.08, 0.17, 0.29, 0.42, 0.56, 0.7, 0.82, 0.91, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/ThighFront/ShinFront", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.09, 0.18, 0.3, 0.44, 0.58, 0.71, 0.83, 0.92, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.92, 0.83, 0.71, 0.58, 0.44, 0.3, 0.18, 0.09, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+polygon = PackedVector2Array(-45.53, -531.14, -45.09, -524.15, -44.65, -517.16, -44.21, -510.18, -43.77, -503.19, -43.33, -496.2, -42.89, -489.22, -42.45, -482.23, -42.01, -475.25, -41.57, -468.26, -41.13, -461.27, -40.69, -454.29, -40.25, -447.3, -39.82, -440.32, -39.38, -433.33, -38.94, -426.34, -38.5, -419.36, -38.06, -412.37, -37.62, -405.38, -37.18, -398.4, -36.74, -391.41, -36.3, -384.43, -35.86, -377.44, -35.42, -370.45, -34.98, -363.47, -34.54, -356.48, -34.1, -349.49, -33.66, -342.51, -33.22, -335.52, -32.78, -328.54, -32.34, -321.55, -31.9, -314.56, -31.46, -307.58, -31.02, -300.59, -30.87, -298.1, -30.71, -295.6, -30.55, -293.11, -30.4, -290.61, -30.24, -288.12, -30.08, -285.62, -29.93, -283.13, -29.77, -280.63, -29.61, -278.14, -29.45, -275.64, -29.3, -273.15, -29.14, -270.65, -28.98, -268.16, -28.83, -265.66, -28.67, -263.17, -28.51, -260.67, -28.36, -258.18, -28.2, -255.68, -28.04, -253.19, -27.88, -250.69, -27.73, -248.2, -27.57, -245.7, -27.41, -243.21, -27.26, -240.71, -27.1, -238.21, -26.94, -235.72, -26.79, -233.22, -26.63, -230.73, -26.47, -228.23, -26.32, -225.74, -26.16, -223.24, -26, -220.75, -25.84, -218.25, -25.69, -215.76, -25.53, -213.26, -25.37, -210.77, -25.22, -208.27, -25.06, -205.78, -24.9, -203.28, -24.75, -200.79, -24.31, -193.8, -23.87, -186.82, -23.43, -179.83, -22.99, -172.84, -22.55, -165.86, -22.11, -158.87, -21.67, -151.89, -21.23, -144.9, -20.79, -137.91, -20.35, -130.93, -19.91, -123.94, -19.47, -116.95, -19.03, -109.97, -18.59, -102.98, -18.24, -97.33, 170.72, -109.22, 170.37, -114.87, 169.93, -121.86, 169.49, -128.84, 169.05, -135.83, 168.61, -142.82, 168.17, -149.8, 167.73, -156.79, 167.29, -163.77, 166.85, -170.76, 166.41, -177.75, 165.97, -184.73, 165.53, -191.72, 165.09, -198.7, 164.65, -205.69, 164.21, -212.68, 164.06, -215.17, 163.9, -217.67, 163.74, -220.16, 163.59, -222.66, 163.43, -225.15, 163.27, -227.65, 163.12, -230.14, 162.96, -232.64, 162.8, -235.13, 162.64, -237.63, 162.49, -240.12, 162.33, -242.62, 162.17, -245.11, 162.02, -247.61, 161.86, -250.1, 161.7, -252.6, 161.55, -255.09, 161.39, -257.59, 161.23, -260.08, 161.07, -262.58, 160.92, -265.07, 160.76, -267.57, 160.6, -270.06, 160.45, -272.56, 160.29, -275.05, 160.13, -277.55, 159.98, -280.04, 159.82, -282.54, 159.66, -285.03, 159.51, -287.53, 159.35, -290.02, 159.19, -292.52, 159.03, -295.01, 158.88, -297.51, 158.72, -300, 158.56, -302.5, 158.41, -304.99, 158.25, -307.49, 158.09, -309.98, 157.94, -312.48, 157.5, -319.47, 157.06, -326.45, 156.62, -333.44, 156.18, -340.42, 155.74, -347.41, 155.3, -354.4, 154.86, -361.38, 154.42, -368.37, 153.98, -375.36, 153.54, -382.34, 153.1, -389.33, 152.66, -396.31, 152.22, -403.3, 151.78, -410.29, 151.34, -417.27, 150.9, -424.26, 150.46, -431.25, 150.02, -438.23, 149.58, -445.22, 149.14, -452.2, 148.71, -459.19, 148.27, -466.18, 147.83, -473.16, 147.39, -480.15, 146.95, -487.13, 146.51, -494.12, 146.07, -501.11, 145.63, -508.09, 145.19, -515.08, 144.75, -522.07, 144.31, -529.05, 143.87, -536.04, 143.43, -543.02, 48.95, -537.08, 49.39, -530.09, 49.83, -523.11, 50.27, -516.12, 50.71, -509.14, 51.15, -502.15, 51.59, -495.16, 52.03, -488.18, 52.47, -481.19, 52.91, -474.2, 53.35, -467.22, 53.79, -460.23, 54.23, -453.25, 54.66, -446.26, 55.1, -439.27, 55.54, -432.29, 55.98, -425.3, 56.42, -418.31, 56.86, -411.33, 57.3, -404.34, 57.74, -397.36, 58.18, -390.37, 58.62, -383.38, 59.06, -376.4, 59.5, -369.41, 59.94, -362.43, 60.38, -355.44, 60.82, -348.45, 61.26, -341.47, 61.7, -334.48, 62.14, -327.49, 62.58, -320.51, 63.02, -313.52, 63.46, -306.54, 63.61, -304.04, 63.77, -301.55, 63.93, -299.05, 64.08, -296.56, 64.24, -294.06, 64.4, -291.57, 64.55, -289.07, 64.71, -286.58, 64.87, -284.08, 65.03, -281.59, 65.18, -279.09, 65.34, -276.59, 65.5, -274.1, 65.65, -271.6, 65.81, -269.11, 65.97, -266.61, 66.12, -264.12, 66.28, -261.62, 66.44, -259.13, 66.59, -256.63, 66.75, -254.14, 66.91, -251.64, 67.07, -249.15, 67.22, -246.65, 67.38, -244.16, 67.54, -241.66, 67.69, -239.17, 67.85, -236.67, 68.01, -234.18, 68.16, -231.68, 68.32, -229.19, 68.48, -226.69, 68.64, -224.2, 68.79, -221.7, 68.95, -219.21, 69.11, -216.71, 69.26, -214.22, 69.42, -211.72, 69.58, -209.23, 69.73, -206.73, 70.17, -199.75, 70.61, -192.76, 71.05, -185.77, 71.49, -178.79, 71.93, -171.8, 72.37, -164.82, 72.81, -157.83, 73.25, -150.84, 73.69, -143.86, 74.13, -136.87, 74.57, -129.89, 75.01, -122.9, 75.45, -115.91, 75.89, -108.93, 76.24, -103.27)
+uv = PackedVector2Array(0, 0, 0, 10.5, 0, 21, 0, 31.5, 0, 42, 0, 52.5, 0, 63, 0, 73.5, 0, 84, 0, 94.5, 0, 105, 0, 115.5, 0, 126, 0, 136.5, 0, 147, 0, 157.5, 0, 168, 0, 178.5, 0, 189, 0, 199.5, 0, 210, 0, 220.5, 0, 231, 0, 241.5, 0, 252, 0, 262.5, 0, 273, 0, 283.5, 0, 294, 0, 304.5, 0, 315, 0, 325.5, 0, 336, 0, 346.5, 0, 350.25, 0, 354, 0, 357.75, 0, 361.5, 0, 365.25, 0, 369, 0, 372.75, 0, 376.5, 0, 380.25, 0, 384, 0, 387.75, 0, 391.5, 0, 395.25, 0, 399, 0, 402.75, 0, 406.5, 0, 410.25, 0, 414, 0, 417.75, 0, 421.5, 0, 425.25, 0, 429, 0, 432.75, 0, 436.5, 0, 440.25, 0, 444, 0, 447.75, 0, 451.5, 0, 455.25, 0, 459, 0, 462.75, 0, 466.5, 0, 470.25, 0, 474, 0, 477.75, 0, 481.5, 0, 485.25, 0, 489, 0, 492.75, 0, 496.5, 0, 507, 0, 517.5, 0, 528, 0, 538.5, 0, 549, 0, 559.5, 0, 570, 0, 580.5, 0, 591, 0, 601.5, 0, 612, 0, 622.5, 0, 633, 0, 643.5, 0, 652, 284, 652, 284, 643.5, 284, 633, 284, 622.5, 284, 612, 284, 601.5, 284, 591, 284, 580.5, 284, 570, 284, 559.5, 284, 549, 284, 538.5, 284, 528, 284, 517.5, 284, 507, 284, 496.5, 284, 492.75, 284, 489, 284, 485.25, 284, 481.5, 284, 477.75, 284, 474, 284, 470.25, 284, 466.5, 284, 462.75, 284, 459, 284, 455.25, 284, 451.5, 284, 447.75, 284, 444, 284, 440.25, 284, 436.5, 284, 432.75, 284, 429, 284, 425.25, 284, 421.5, 284, 417.75, 284, 414, 284, 410.25, 284, 406.5, 284, 402.75, 284, 399, 284, 395.25, 284, 391.5, 284, 387.75, 284, 384, 284, 380.25, 284, 376.5, 284, 372.75, 284, 369, 284, 365.25, 284, 361.5, 284, 357.75, 284, 354, 284, 350.25, 284, 346.5, 284, 336, 284, 325.5, 284, 315, 284, 304.5, 284, 294, 284, 283.5, 284, 273, 284, 262.5, 284, 252, 284, 241.5, 284, 231, 284, 220.5, 284, 210, 284, 199.5, 284, 189, 284, 178.5, 284, 168, 284, 157.5, 284, 147, 284, 136.5, 284, 126, 284, 115.5, 284, 105, 284, 94.5, 284, 84, 284, 73.5, 284, 63, 284, 52.5, 284, 42, 284, 31.5, 284, 21, 284, 10.5, 284, 0, 142, 0, 142, 10.5, 142, 21, 142, 31.5, 142, 42, 142, 52.5, 142, 63, 142, 73.5, 142, 84, 142, 94.5, 142, 105, 142, 115.5, 142, 126, 142, 136.5, 142, 147, 142, 157.5, 142, 168, 142, 178.5, 142, 189, 142, 199.5, 142, 210, 142, 220.5, 142, 231, 142, 241.5, 142, 252, 142, 262.5, 142, 273, 142, 283.5, 142, 294, 142, 304.5, 142, 315, 142, 325.5, 142, 336, 142, 346.5, 142, 350.25, 142, 354, 142, 357.75, 142, 361.5, 142, 365.25, 142, 369, 142, 372.75, 142, 376.5, 142, 380.25, 142, 384, 142, 387.75, 142, 391.5, 142, 395.25, 142, 399, 142, 402.75, 142, 406.5, 142, 410.25, 142, 414, 142, 417.75, 142, 421.5, 142, 425.25, 142, 429, 142, 432.75, 142, 436.5, 142, 440.25, 142, 444, 142, 447.75, 142, 451.5, 142, 455.25, 142, 459, 142, 462.75, 142, 466.5, 142, 470.25, 142, 474, 142, 477.75, 142, 481.5, 142, 485.25, 142, 489, 142, 492.75, 142, 496.5, 142, 507, 142, 517.5, 142, 528, 142, 538.5, 142, 549, 142, 559.5, 142, 570, 142, 580.5, 142, 591, 142, 601.5, 142, 612, 142, 622.5, 142, 633, 142, 643.5, 142, 652)
+polygons = [PackedInt32Array(52, 53, 231, 230), PackedInt32Array(230, 231, 124, 125), PackedInt32Array(53, 54, 232, 231), PackedInt32Array(231, 232, 123, 124), PackedInt32Array(54, 55, 233, 232), PackedInt32Array(232, 233, 122, 123), PackedInt32Array(55, 56, 234, 233), PackedInt32Array(233, 234, 121, 122), PackedInt32Array(56, 57, 235, 234), PackedInt32Array(234, 235, 120, 121), PackedInt32Array(57, 58, 236, 235), PackedInt32Array(235, 236, 119, 120), PackedInt32Array(58, 59, 237, 236), PackedInt32Array(236, 237, 118, 119), PackedInt32Array(59, 60, 238, 237), PackedInt32Array(237, 238, 117, 118), PackedInt32Array(60, 61, 239, 238), PackedInt32Array(238, 239, 116, 117), PackedInt32Array(61, 62, 240, 239), PackedInt32Array(239, 240, 115, 116), PackedInt32Array(62, 63, 241, 240), PackedInt32Array(240, 241, 114, 115), PackedInt32Array(63, 64, 242, 241), PackedInt32Array(241, 242, 113, 114), PackedInt32Array(64, 65, 243, 242), PackedInt32Array(242, 243, 112, 113), PackedInt32Array(65, 66, 244, 243), PackedInt32Array(243, 244, 111, 112), PackedInt32Array(66, 67, 245, 244), PackedInt32Array(244, 245, 110, 111), PackedInt32Array(67, 68, 246, 245), PackedInt32Array(245, 246, 109, 110), PackedInt32Array(68, 69, 247, 246), PackedInt32Array(246, 247, 108, 109), PackedInt32Array(69, 70, 248, 247), PackedInt32Array(247, 248, 107, 108), PackedInt32Array(70, 71, 249, 248), PackedInt32Array(248, 249, 106, 107), PackedInt32Array(71, 72, 250, 249), PackedInt32Array(249, 250, 105, 106), PackedInt32Array(72, 73, 251, 250), PackedInt32Array(250, 251, 104, 105), PackedInt32Array(73, 74, 252, 251), PackedInt32Array(251, 252, 103, 104), PackedInt32Array(74, 75, 253, 252), PackedInt32Array(252, 253, 102, 103), PackedInt32Array(75, 76, 254, 253), PackedInt32Array(253, 254, 101, 102), PackedInt32Array(76, 77, 255, 254), PackedInt32Array(254, 255, 100, 101), PackedInt32Array(77, 78, 256, 255), PackedInt32Array(255, 256, 99, 100), PackedInt32Array(78, 79, 257, 256), PackedInt32Array(256, 257, 98, 99), PackedInt32Array(79, 80, 258, 257), PackedInt32Array(257, 258, 97, 98), PackedInt32Array(80, 81, 259, 258), PackedInt32Array(258, 259, 96, 97), PackedInt32Array(81, 82, 260, 259), PackedInt32Array(259, 260, 95, 96), PackedInt32Array(82, 83, 261, 260), PackedInt32Array(260, 261, 94, 95), PackedInt32Array(83, 84, 262, 261), PackedInt32Array(261, 262, 93, 94), PackedInt32Array(84, 85, 263, 262), PackedInt32Array(262, 263, 92, 93), PackedInt32Array(85, 86, 264, 263), PackedInt32Array(263, 264, 91, 92), PackedInt32Array(86, 87, 265, 264), PackedInt32Array(264, 265, 90, 91), PackedInt32Array(87, 88, 266, 265), PackedInt32Array(265, 266, 89, 90), PackedInt32Array(0, 1, 179, 178), PackedInt32Array(178, 179, 176, 177), PackedInt32Array(1, 2, 180, 179), PackedInt32Array(179, 180, 175, 176), PackedInt32Array(2, 3, 181, 180), PackedInt32Array(180, 181, 174, 175), PackedInt32Array(3, 4, 182, 181), PackedInt32Array(181, 182, 173, 174), PackedInt32Array(4, 5, 183, 182), PackedInt32Array(182, 183, 172, 173), PackedInt32Array(5, 6, 184, 183), PackedInt32Array(183, 184, 171, 172), PackedInt32Array(6, 7, 185, 184), PackedInt32Array(184, 185, 170, 171), PackedInt32Array(7, 8, 186, 185), PackedInt32Array(185, 186, 169, 170), PackedInt32Array(8, 9, 187, 186), PackedInt32Array(186, 187, 168, 169), PackedInt32Array(9, 10, 188, 187), PackedInt32Array(187, 188, 167, 168), PackedInt32Array(10, 11, 189, 188), PackedInt32Array(188, 189, 166, 167), PackedInt32Array(11, 12, 190, 189), PackedInt32Array(189, 190, 165, 166), PackedInt32Array(12, 13, 191, 190), PackedInt32Array(190, 191, 164, 165), PackedInt32Array(13, 14, 192, 191), PackedInt32Array(191, 192, 163, 164), PackedInt32Array(14, 15, 193, 192), PackedInt32Array(192, 193, 162, 163), PackedInt32Array(15, 16, 194, 193), PackedInt32Array(193, 194, 161, 162), PackedInt32Array(16, 17, 195, 194), PackedInt32Array(194, 195, 160, 161), PackedInt32Array(17, 18, 196, 195), PackedInt32Array(195, 196, 159, 160), PackedInt32Array(18, 19, 197, 196), PackedInt32Array(196, 197, 158, 159), PackedInt32Array(19, 20, 198, 197), PackedInt32Array(197, 198, 157, 158), PackedInt32Array(20, 21, 199, 198), PackedInt32Array(198, 199, 156, 157), PackedInt32Array(21, 22, 200, 199), PackedInt32Array(199, 200, 155, 156), PackedInt32Array(22, 23, 201, 200), PackedInt32Array(200, 201, 154, 155), PackedInt32Array(23, 24, 202, 201), PackedInt32Array(201, 202, 153, 154), PackedInt32Array(24, 25, 203, 202), PackedInt32Array(202, 203, 152, 153), PackedInt32Array(25, 26, 204, 203), PackedInt32Array(203, 204, 151, 152), PackedInt32Array(26, 27, 205, 204), PackedInt32Array(204, 205, 150, 151), PackedInt32Array(27, 28, 206, 205), PackedInt32Array(205, 206, 149, 150), PackedInt32Array(28, 29, 207, 206), PackedInt32Array(206, 207, 148, 149), PackedInt32Array(29, 30, 208, 207), PackedInt32Array(207, 208, 147, 148), PackedInt32Array(30, 31, 209, 208), PackedInt32Array(208, 209, 146, 147), PackedInt32Array(31, 32, 210, 209), PackedInt32Array(209, 210, 145, 146), PackedInt32Array(32, 33, 211, 210), PackedInt32Array(210, 211, 144, 145), PackedInt32Array(33, 34, 212, 211), PackedInt32Array(211, 212, 143, 144), PackedInt32Array(34, 35, 213, 212), PackedInt32Array(212, 213, 142, 143), PackedInt32Array(35, 36, 214, 213), PackedInt32Array(213, 214, 141, 142), PackedInt32Array(36, 37, 215, 214), PackedInt32Array(214, 215, 140, 141), PackedInt32Array(37, 38, 216, 215), PackedInt32Array(215, 216, 139, 140), PackedInt32Array(38, 39, 217, 216), PackedInt32Array(216, 217, 138, 139), PackedInt32Array(39, 40, 218, 217), PackedInt32Array(217, 218, 137, 138), PackedInt32Array(40, 41, 219, 218), PackedInt32Array(218, 219, 136, 137), PackedInt32Array(41, 42, 220, 219), PackedInt32Array(219, 220, 135, 136), PackedInt32Array(42, 43, 221, 220), PackedInt32Array(220, 221, 134, 135), PackedInt32Array(43, 44, 222, 221), PackedInt32Array(221, 222, 133, 134), PackedInt32Array(44, 45, 223, 222), PackedInt32Array(222, 223, 132, 133), PackedInt32Array(45, 46, 224, 223), PackedInt32Array(223, 224, 131, 132), PackedInt32Array(46, 47, 225, 224), PackedInt32Array(224, 225, 130, 131), PackedInt32Array(47, 48, 226, 225), PackedInt32Array(225, 226, 129, 130), PackedInt32Array(48, 49, 227, 226), PackedInt32Array(226, 227, 128, 129), PackedInt32Array(49, 50, 228, 227), PackedInt32Array(227, 228, 127, 128), PackedInt32Array(50, 51, 229, 228), PackedInt32Array(228, 229, 126, 127), PackedInt32Array(51, 52, 230, 229), PackedInt32Array(229, 230, 125, 126)]
+bones = [NodePath("Hips/ThighFront"), PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.97, 0.92, 0.86, 0.79, 0.7, 0.61, 0.52, 0.43, 0.34, 0.25, 0.17, 0.11, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.05, 0.11, 0.17, 0.25, 0.34, 0.43, 0.52, 0.61, 0.7, 0.79, 0.86, 0.92, 0.97, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.97, 0.92, 0.86, 0.79, 0.7, 0.61, 0.52, 0.43, 0.34, 0.25, 0.17, 0.11, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/ThighFront/KneeFront"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.03, 0.08, 0.14, 0.21, 0.3, 0.39, 0.48, 0.57, 0.66, 0.75, 0.83, 0.89, 0.95, 0.98, 1, 0.99, 0.97, 0.92, 0.86, 0.79, 0.7, 0.61, 0.52, 0.43, 0.34, 0.25, 0.17, 0.11, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.05, 0.11, 0.17, 0.25, 0.34, 0.43, 0.52, 0.61, 0.7, 0.79, 0.86, 0.92, 0.97, 0.99, 1, 0.98, 0.95, 0.89, 0.83, 0.75, 0.66, 0.57, 0.48, 0.39, 0.3, 0.21, 0.14, 0.08, 0.03, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.03, 0.08, 0.14, 0.21, 0.3, 0.39, 0.48, 0.57, 0.66, 0.75, 0.83, 0.89, 0.95, 0.98, 1, 0.99, 0.97, 0.92, 0.86, 0.79, 0.7, 0.61, 0.52, 0.43, 0.34, 0.25, 0.17, 0.11, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/ThighFront/ShinFront"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.03, 0.08, 0.14, 0.21, 0.3, 0.39, 0.48, 0.57, 0.66, 0.75, 0.83, 0.89, 0.95, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.98, 0.95, 0.89, 0.83, 0.75, 0.66, 0.57, 0.48, 0.39, 0.3, 0.21, 0.14, 0.08, 0.03, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.03, 0.08, 0.14, 0.21, 0.3, 0.39, 0.48, 0.57, 0.66, 0.75, 0.83, 0.89, 0.95, 0.98, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]
+internal_vertex_count = 89
 
 [node name="BootFront" type="Polygon2D" parent="Facing/Rig" unique_id=554780056]
 texture = SubResource("lit_boot_front")
@@ -334,6 +2266,15 @@ uv = PackedVector2Array(0, 0, 302, 0, 302, 830, 0, 830)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso", PackedFloat32Array(1, 1, 1, 1)]
 
+[node name="ScarfTailStream" type="Polygon2D" parent="Facing/Rig"]
+texture = SubResource("lit_scarf_tail_stream")
+visible = false
+skeleton = NodePath("../Skeleton")
+polygon = PackedVector2Array(-506.04, -628.24, -0.32, -864.07, 107.03, -633.86, -398.69, -398.04)
+uv = PackedVector2Array(0, 0, 837, 0, 837, 381, 0, 381)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+bones = [NodePath("Hips/Torso"), PackedFloat32Array(1, 1, 1, 1)]
+
 [node name="GloveFront" type="Polygon2D" parent="Facing/Rig" unique_id=2102981384]
 position = Vector2(-8.333334, -6.66672)
 texture = SubResource("lit_glove_front")
@@ -343,14 +2284,35 @@ uv = PackedVector2Array(0, 0, 200, 0, 200, 252, 0, 252)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso/UpperArmFront/ForearmFront/HandFront", PackedFloat32Array(1, 1, 1, 1)]
 
+[node name="GloveFrontFist" type="Polygon2D" parent="Facing/Rig"]
+position = Vector2(-8.333334, -6.66672)
+texture = SubResource("lit_glove_front_fist")
+visible = false
+skeleton = NodePath("../Skeleton")
+polygon = PackedVector2Array(15.75, -505.4, -14.99, -376.35, -127.83, -403.23, -97.09, -532.28)
+uv = PackedVector2Array(0, 0, 199, 0, 199, 174, 0, 174)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+bones = [NodePath("Hips/Torso/UpperArmFront/ForearmFront/HandFront"), PackedFloat32Array(1, 1, 1, 1)]
+
+[node name="GloveFrontOpen" type="Polygon2D" parent="Facing/Rig"]
+position = Vector2(-8.333334, -6.66672)
+texture = SubResource("lit_glove_front_open")
+visible = false
+skeleton = NodePath("../Skeleton")
+polygon = PackedVector2Array(29.55, -501.59, -8.92, -340.11, -152.25, -374.25, -113.78, -535.73)
+uv = PackedVector2Array(0, 0, 249, 0, 249, 221, 0, 221)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+bones = [NodePath("Hips/Torso/UpperArmFront/ForearmFront/HandFront"), PackedFloat32Array(1, 1, 1, 1)]
+
 [node name="ArmFront" type="Polygon2D" parent="Facing/Rig" unique_id=1397184717]
 position = Vector2(-8.333334, -6.66672)
 texture = SubResource("lit_arm")
 skeleton = NodePath("../Skeleton")
-polygon = PackedVector2Array(-67.21, -790.75, -68.7, -783.94, -70.2, -777.12, -71.7, -770.31, -73.2, -763.49, -74.7, -756.68, -76.2, -749.86, -77.69, -743.05, -79.19, -736.23, -80.69, -729.42, -82.19, -722.6, -83.69, -715.79, -85.19, -708.97, -86.68, -702.16, -88.18, -695.34, -89.68, -688.53, -91.18, -681.71, -92.68, -674.9, -94.18, -668.08, -95.67, -661.27, -97.17, -654.45, -98.67, -647.64, -100.17, -640.82, -101.67, -634.01, -103.17, -627.19, -104.67, -620.38, -106.16, -613.56, -107.66, -606.75, -109.16, -599.93, -110.66, -593.12, -112.16, -586.3, -113.66, -579.49, -115.15, -572.67, -116.65, -565.86, -118.15, -559.04, -119.65, -552.23, -121.15, -545.41, -122.65, -538.6, -124.14, -531.78, -125.64, -524.97, -127.14, -518.15, -128.64, -511.34, -130.14, -504.52, -131.64, -497.71, -133.13, -490.89, -134.63, -484.08, 26.84, -448.58, 28.34, -455.39, 29.84, -462.21, 31.34, -469.02, 32.84, -475.84, 34.34, -482.65, 35.83, -489.47, 37.33, -496.28, 38.83, -503.1, 40.33, -509.91, 41.83, -516.73, 43.33, -523.54, 44.82, -530.36, 46.32, -537.17, 47.82, -543.99, 49.32, -550.8, 50.82, -557.62, 52.32, -564.43, 53.81, -571.25, 55.31, -578.06, 56.81, -584.88, 58.31, -591.69, 59.81, -598.51, 61.31, -605.32, 62.8, -612.14, 64.3, -618.95, 65.8, -625.77, 67.3, -632.58, 68.8, -639.4, 70.3, -646.21, 71.8, -653.03, 73.29, -659.84, 74.79, -666.66, 76.29, -673.47, 77.79, -680.29, 79.29, -687.1, 80.79, -693.92, 82.28, -700.73, 83.78, -707.55, 85.28, -714.36, 86.78, -721.18, 88.28, -727.99, 89.78, -734.81, 91.27, -741.62, 92.77, -748.44, 94.27, -755.25)
-uv = PackedVector2Array(0, 0, 0, 10.47, 0, 20.93, 0, 31.4, 0, 41.87, 0, 52.33, 0, 62.8, 0, 73.27, 0, 83.73, 0, 94.2, 0, 104.67, 0, 115.13, 0, 125.6, 0, 136.07, 0, 146.53, 0, 157, 0, 167.47, 0, 177.93, 0, 188.4, 0, 198.87, 0, 209.33, 0, 219.8, 0, 230.27, 0, 240.73, 0, 251.2, 0, 261.67, 0, 272.13, 0, 282.6, 0, 293.07, 0, 303.53, 0, 314, 0, 324.47, 0, 334.93, 0, 345.4, 0, 355.87, 0, 366.33, 0, 376.8, 0, 387.27, 0, 397.73, 0, 408.2, 0, 418.67, 0, 429.13, 0, 439.6, 0, 450.07, 0, 460.53, 0, 471, 248, 471, 248, 460.53, 248, 450.07, 248, 439.6, 248, 429.13, 248, 418.67, 248, 408.2, 248, 397.73, 248, 387.27, 248, 376.8, 248, 366.33, 248, 355.87, 248, 345.4, 248, 334.93, 248, 324.47, 248, 314, 248, 303.53, 248, 293.07, 248, 282.6, 248, 272.13, 248, 261.67, 248, 251.2, 248, 240.73, 248, 230.27, 248, 219.8, 248, 209.33, 248, 198.87, 248, 188.4, 248, 177.93, 248, 167.47, 248, 157, 248, 146.53, 248, 136.07, 248, 125.6, 248, 115.13, 248, 104.67, 248, 94.2, 248, 83.73, 248, 73.27, 248, 62.8, 248, 52.33, 248, 41.87, 248, 31.4, 248, 20.93, 248, 10.47, 248, 0)
-polygons = [PackedInt32Array(0, 1, 90, 91), PackedInt32Array(1, 2, 89, 90), PackedInt32Array(2, 3, 88, 89), PackedInt32Array(3, 4, 87, 88), PackedInt32Array(4, 5, 86, 87), PackedInt32Array(5, 6, 85, 86), PackedInt32Array(6, 7, 84, 85), PackedInt32Array(7, 8, 83, 84), PackedInt32Array(8, 9, 82, 83), PackedInt32Array(9, 10, 81, 82), PackedInt32Array(10, 11, 80, 81), PackedInt32Array(11, 12, 79, 80), PackedInt32Array(12, 13, 78, 79), PackedInt32Array(13, 14, 77, 78), PackedInt32Array(14, 15, 76, 77), PackedInt32Array(15, 16, 75, 76), PackedInt32Array(16, 17, 74, 75), PackedInt32Array(17, 18, 73, 74), PackedInt32Array(18, 19, 72, 73), PackedInt32Array(19, 20, 71, 72), PackedInt32Array(20, 21, 70, 71), PackedInt32Array(21, 22, 69, 70), PackedInt32Array(22, 23, 68, 69), PackedInt32Array(23, 24, 67, 68), PackedInt32Array(24, 25, 66, 67), PackedInt32Array(25, 26, 65, 66), PackedInt32Array(26, 27, 64, 65), PackedInt32Array(27, 28, 63, 64), PackedInt32Array(28, 29, 62, 63), PackedInt32Array(29, 30, 61, 62), PackedInt32Array(30, 31, 60, 61), PackedInt32Array(31, 32, 59, 60), PackedInt32Array(32, 33, 58, 59), PackedInt32Array(33, 34, 57, 58), PackedInt32Array(34, 35, 56, 57), PackedInt32Array(35, 36, 55, 56), PackedInt32Array(36, 37, 54, 55), PackedInt32Array(37, 38, 53, 54), PackedInt32Array(38, 39, 52, 53), PackedInt32Array(39, 40, 51, 52), PackedInt32Array(40, 41, 50, 51), PackedInt32Array(41, 42, 49, 50), PackedInt32Array(42, 43, 48, 49), PackedInt32Array(43, 44, 47, 48), PackedInt32Array(44, 45, 46, 47)]
-bones = ["Hips/Torso/UpperArmFront", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.92, 0.8, 0.65, 0.47, 0.3, 0.16, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.05, 0.16, 0.3, 0.47, 0.65, 0.8, 0.92, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Hips/Torso/UpperArmFront/ForearmFront", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.08, 0.2, 0.35, 0.53, 0.7, 0.84, 0.95, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.95, 0.84, 0.7, 0.53, 0.35, 0.2, 0.08, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+polygon = PackedVector2Array(-67.21, -790.75, -68.71, -783.92, -70.21, -777.08, -71.72, -770.24, -73.22, -763.41, -74.72, -756.57, -76.22, -749.73, -77.73, -742.9, -79.23, -736.06, -80.73, -729.22, -82.24, -722.39, -83.74, -715.55, -85.24, -708.71, -86.75, -701.88, -88.25, -695.04, -89.75, -688.2, -91.26, -681.37, -91.79, -678.92, -92.33, -676.48, -92.87, -674.04, -93.4, -671.6, -93.94, -669.16, -94.48, -666.72, -95.01, -664.27, -95.55, -661.83, -96.09, -659.39, -96.62, -656.95, -97.16, -654.51, -97.7, -652.07, -98.24, -649.62, -98.77, -647.18, -99.31, -644.74, -99.85, -642.3, -100.38, -639.86, -100.92, -637.42, -101.46, -634.97, -101.99, -632.53, -102.53, -630.09, -103.07, -627.65, -103.6, -625.21, -104.14, -622.77, -104.68, -620.32, -105.21, -617.88, -105.75, -615.44, -106.29, -613, -106.82, -610.56, -107.36, -608.12, -107.9, -605.67, -108.44, -603.23, -108.97, -600.79, -109.51, -598.35, -110.05, -595.91, -110.58, -593.47, -111.12, -591.02, -111.66, -588.58, -112.19, -586.14, -112.73, -583.7, -114.23, -576.86, -115.74, -570.03, -117.24, -563.19, -118.74, -556.35, -120.25, -549.52, -121.75, -542.68, -123.25, -535.84, -124.75, -529.01, -126.26, -522.17, -127.76, -515.33, -129.26, -508.49, -130.77, -501.66, -132.27, -494.82, -133.77, -487.98, -134.63, -484.08, 26.84, -448.58, 27.7, -452.48, 29.21, -459.32, 30.71, -466.16, 32.21, -472.99, 33.72, -479.83, 35.22, -486.67, 36.72, -493.5, 38.22, -500.34, 39.73, -507.18, 41.23, -514.01, 42.73, -520.85, 44.24, -527.69, 45.74, -534.52, 47.24, -541.36, 48.75, -548.2, 49.28, -550.64, 49.82, -553.08, 50.36, -555.52, 50.89, -557.96, 51.43, -560.4, 51.97, -562.85, 52.5, -565.29, 53.04, -567.73, 53.58, -570.17, 54.12, -572.61, 54.65, -575.05, 55.19, -577.5, 55.73, -579.94, 56.26, -582.38, 56.8, -584.82, 57.34, -587.26, 57.87, -589.7, 58.41, -592.15, 58.95, -594.59, 59.48, -597.03, 60.02, -599.47, 60.56, -601.91, 61.09, -604.35, 61.63, -606.8, 62.17, -609.24, 62.7, -611.68, 63.24, -614.12, 63.78, -616.56, 64.32, -619, 64.85, -621.45, 65.39, -623.89, 65.93, -626.33, 66.46, -628.77, 67, -631.21, 67.54, -633.65, 68.07, -636.1, 68.61, -638.54, 69.15, -640.98, 69.68, -643.42, 70.22, -645.86, 71.72, -652.7, 73.23, -659.54, 74.73, -666.37, 76.23, -673.21, 77.74, -680.05, 79.24, -686.88, 80.74, -693.72, 82.25, -700.56, 83.75, -707.39, 85.25, -714.23, 86.75, -721.07, 88.26, -727.9, 89.76, -734.74, 91.26, -741.58, 92.77, -748.41, 94.27, -755.25, 13.53, -773, 12.03, -766.17, 10.53, -759.33, 9.02, -752.49, 7.52, -745.65, 6.02, -738.82, 4.51, -731.98, 3.01, -725.14, 1.51, -718.31, 0, -711.47, -1.5, -704.63, -3, -697.8, -4.51, -690.96, -6.01, -684.12, -7.51, -677.29, -9.01, -670.45, -10.52, -663.61, -11.05, -661.17, -11.59, -658.73, -12.13, -656.29, -12.67, -653.85, -13.2, -651.41, -13.74, -648.96, -14.28, -646.52, -14.81, -644.08, -15.35, -641.64, -15.89, -639.2, -16.42, -636.76, -16.96, -634.31, -17.5, -631.87, -18.03, -629.43, -18.57, -626.99, -19.11, -624.55, -19.64, -622.11, -20.18, -619.66, -20.72, -617.22, -21.25, -614.78, -21.79, -612.34, -22.33, -609.9, -22.87, -607.46, -23.4, -605.01, -23.94, -602.57, -24.48, -600.13, -25.01, -597.69, -25.55, -595.25, -26.09, -592.81, -26.62, -590.36, -27.16, -587.92, -27.7, -585.48, -28.23, -583.04, -28.77, -580.6, -29.31, -578.16, -29.84, -575.71, -30.38, -573.27, -30.92, -570.83, -31.45, -568.39, -31.99, -565.95, -33.49, -559.11, -35, -552.27, -36.5, -545.44, -38, -538.6, -39.51, -531.76, -41.01, -524.93, -42.51, -518.09, -44.02, -511.25, -45.52, -504.42, -47.02, -497.58, -48.53, -490.74, -50.03, -483.91, -51.53, -477.07, -53.04, -470.23, -53.89, -466.33)
+uv = PackedVector2Array(0, 0, 0, 10.5, 0, 21, 0, 31.5, 0, 42, 0, 52.5, 0, 63, 0, 73.5, 0, 84, 0, 94.5, 0, 105, 0, 115.5, 0, 126, 0, 136.5, 0, 147, 0, 157.5, 0, 168, 0, 171.75, 0, 175.5, 0, 179.25, 0, 183, 0, 186.75, 0, 190.5, 0, 194.25, 0, 198, 0, 201.75, 0, 205.5, 0, 209.25, 0, 213, 0, 216.75, 0, 220.5, 0, 224.25, 0, 228, 0, 231.75, 0, 235.5, 0, 239.25, 0, 243, 0, 246.75, 0, 250.5, 0, 254.25, 0, 258, 0, 261.75, 0, 265.5, 0, 269.25, 0, 273, 0, 276.75, 0, 280.5, 0, 284.25, 0, 288, 0, 291.75, 0, 295.5, 0, 299.25, 0, 303, 0, 306.75, 0, 310.5, 0, 314.25, 0, 318, 0, 328.5, 0, 339, 0, 349.5, 0, 360, 0, 370.5, 0, 381, 0, 391.5, 0, 402, 0, 412.5, 0, 423, 0, 433.5, 0, 444, 0, 454.5, 0, 465, 0, 471, 248, 471, 248, 465, 248, 454.5, 248, 444, 248, 433.5, 248, 423, 248, 412.5, 248, 402, 248, 391.5, 248, 381, 248, 370.5, 248, 360, 248, 349.5, 248, 339, 248, 328.5, 248, 318, 248, 314.25, 248, 310.5, 248, 306.75, 248, 303, 248, 299.25, 248, 295.5, 248, 291.75, 248, 288, 248, 284.25, 248, 280.5, 248, 276.75, 248, 273, 248, 269.25, 248, 265.5, 248, 261.75, 248, 258, 248, 254.25, 248, 250.5, 248, 246.75, 248, 243, 248, 239.25, 248, 235.5, 248, 231.75, 248, 228, 248, 224.25, 248, 220.5, 248, 216.75, 248, 213, 248, 209.25, 248, 205.5, 248, 201.75, 248, 198, 248, 194.25, 248, 190.5, 248, 186.75, 248, 183, 248, 179.25, 248, 175.5, 248, 171.75, 248, 168, 248, 157.5, 248, 147, 248, 136.5, 248, 126, 248, 115.5, 248, 105, 248, 94.5, 248, 84, 248, 73.5, 248, 63, 248, 52.5, 248, 42, 248, 31.5, 248, 21, 248, 10.5, 248, 0, 124, 0, 124, 10.5, 124, 21, 124, 31.5, 124, 42, 124, 52.5, 124, 63, 124, 73.5, 124, 84, 124, 94.5, 124, 105, 124, 115.5, 124, 126, 124, 136.5, 124, 147, 124, 157.5, 124, 168, 124, 171.75, 124, 175.5, 124, 179.25, 124, 183, 124, 186.75, 124, 190.5, 124, 194.25, 124, 198, 124, 201.75, 124, 205.5, 124, 209.25, 124, 213, 124, 216.75, 124, 220.5, 124, 224.25, 124, 228, 124, 231.75, 124, 235.5, 124, 239.25, 124, 243, 124, 246.75, 124, 250.5, 124, 254.25, 124, 258, 124, 261.75, 124, 265.5, 124, 269.25, 124, 273, 124, 276.75, 124, 280.5, 124, 284.25, 124, 288, 124, 291.75, 124, 295.5, 124, 299.25, 124, 303, 124, 306.75, 124, 310.5, 124, 314.25, 124, 318, 124, 328.5, 124, 339, 124, 349.5, 124, 360, 124, 370.5, 124, 381, 124, 391.5, 124, 402, 124, 412.5, 124, 423, 124, 433.5, 124, 444, 124, 454.5, 124, 465, 124, 471)
+polygons = [PackedInt32Array(34, 35, 179, 178), PackedInt32Array(178, 179, 108, 109), PackedInt32Array(33, 34, 178, 177), PackedInt32Array(177, 178, 109, 110), PackedInt32Array(32, 33, 177, 176), PackedInt32Array(176, 177, 110, 111), PackedInt32Array(31, 32, 176, 175), PackedInt32Array(175, 176, 111, 112), PackedInt32Array(30, 31, 175, 174), PackedInt32Array(174, 175, 112, 113), PackedInt32Array(29, 30, 174, 173), PackedInt32Array(173, 174, 113, 114), PackedInt32Array(28, 29, 173, 172), PackedInt32Array(172, 173, 114, 115), PackedInt32Array(27, 28, 172, 171), PackedInt32Array(171, 172, 115, 116), PackedInt32Array(26, 27, 171, 170), PackedInt32Array(170, 171, 116, 117), PackedInt32Array(25, 26, 170, 169), PackedInt32Array(169, 170, 117, 118), PackedInt32Array(24, 25, 169, 168), PackedInt32Array(168, 169, 118, 119), PackedInt32Array(23, 24, 168, 167), PackedInt32Array(167, 168, 119, 120), PackedInt32Array(22, 23, 167, 166), PackedInt32Array(166, 167, 120, 121), PackedInt32Array(21, 22, 166, 165), PackedInt32Array(165, 166, 121, 122), PackedInt32Array(20, 21, 165, 164), PackedInt32Array(164, 165, 122, 123), PackedInt32Array(19, 20, 164, 163), PackedInt32Array(163, 164, 123, 124), PackedInt32Array(18, 19, 163, 162), PackedInt32Array(162, 163, 124, 125), PackedInt32Array(17, 18, 162, 161), PackedInt32Array(161, 162, 125, 126), PackedInt32Array(16, 17, 161, 160), PackedInt32Array(160, 161, 126, 127), PackedInt32Array(15, 16, 160, 159), PackedInt32Array(159, 160, 127, 128), PackedInt32Array(14, 15, 159, 158), PackedInt32Array(158, 159, 128, 129), PackedInt32Array(13, 14, 158, 157), PackedInt32Array(157, 158, 129, 130), PackedInt32Array(12, 13, 157, 156), PackedInt32Array(156, 157, 130, 131), PackedInt32Array(11, 12, 156, 155), PackedInt32Array(155, 156, 131, 132), PackedInt32Array(10, 11, 155, 154), PackedInt32Array(154, 155, 132, 133), PackedInt32Array(9, 10, 154, 153), PackedInt32Array(153, 154, 133, 134), PackedInt32Array(8, 9, 153, 152), PackedInt32Array(152, 153, 134, 135), PackedInt32Array(7, 8, 152, 151), PackedInt32Array(151, 152, 135, 136), PackedInt32Array(6, 7, 151, 150), PackedInt32Array(150, 151, 136, 137), PackedInt32Array(5, 6, 150, 149), PackedInt32Array(149, 150, 137, 138), PackedInt32Array(4, 5, 149, 148), PackedInt32Array(148, 149, 138, 139), PackedInt32Array(3, 4, 148, 147), PackedInt32Array(147, 148, 139, 140), PackedInt32Array(2, 3, 147, 146), PackedInt32Array(146, 147, 140, 141), PackedInt32Array(1, 2, 146, 145), PackedInt32Array(145, 146, 141, 142), PackedInt32Array(0, 1, 145, 144), PackedInt32Array(144, 145, 142, 143), PackedInt32Array(70, 71, 215, 214), PackedInt32Array(214, 215, 72, 73), PackedInt32Array(69, 70, 214, 213), PackedInt32Array(213, 214, 73, 74), PackedInt32Array(68, 69, 213, 212), PackedInt32Array(212, 213, 74, 75), PackedInt32Array(67, 68, 212, 211), PackedInt32Array(211, 212, 75, 76), PackedInt32Array(66, 67, 211, 210), PackedInt32Array(210, 211, 76, 77), PackedInt32Array(65, 66, 210, 209), PackedInt32Array(209, 210, 77, 78), PackedInt32Array(64, 65, 209, 208), PackedInt32Array(208, 209, 78, 79), PackedInt32Array(63, 64, 208, 207), PackedInt32Array(207, 208, 79, 80), PackedInt32Array(62, 63, 207, 206), PackedInt32Array(206, 207, 80, 81), PackedInt32Array(61, 62, 206, 205), PackedInt32Array(205, 206, 81, 82), PackedInt32Array(60, 61, 205, 204), PackedInt32Array(204, 205, 82, 83), PackedInt32Array(59, 60, 204, 203), PackedInt32Array(203, 204, 83, 84), PackedInt32Array(58, 59, 203, 202), PackedInt32Array(202, 203, 84, 85), PackedInt32Array(57, 58, 202, 201), PackedInt32Array(201, 202, 85, 86), PackedInt32Array(56, 57, 201, 200), PackedInt32Array(200, 201, 86, 87), PackedInt32Array(55, 56, 200, 199), PackedInt32Array(199, 200, 87, 88), PackedInt32Array(54, 55, 199, 198), PackedInt32Array(198, 199, 88, 89), PackedInt32Array(53, 54, 198, 197), PackedInt32Array(197, 198, 89, 90), PackedInt32Array(52, 53, 197, 196), PackedInt32Array(196, 197, 90, 91), PackedInt32Array(51, 52, 196, 195), PackedInt32Array(195, 196, 91, 92), PackedInt32Array(50, 51, 195, 194), PackedInt32Array(194, 195, 92, 93), PackedInt32Array(49, 50, 194, 193), PackedInt32Array(193, 194, 93, 94), PackedInt32Array(48, 49, 193, 192), PackedInt32Array(192, 193, 94, 95), PackedInt32Array(47, 48, 192, 191), PackedInt32Array(191, 192, 95, 96), PackedInt32Array(46, 47, 191, 190), PackedInt32Array(190, 191, 96, 97), PackedInt32Array(45, 46, 190, 189), PackedInt32Array(189, 190, 97, 98), PackedInt32Array(44, 45, 189, 188), PackedInt32Array(188, 189, 98, 99), PackedInt32Array(43, 44, 188, 187), PackedInt32Array(187, 188, 99, 100), PackedInt32Array(42, 43, 187, 186), PackedInt32Array(186, 187, 100, 101), PackedInt32Array(41, 42, 186, 185), PackedInt32Array(185, 186, 101, 102), PackedInt32Array(40, 41, 185, 184), PackedInt32Array(184, 185, 102, 103), PackedInt32Array(39, 40, 184, 183), PackedInt32Array(183, 184, 103, 104), PackedInt32Array(38, 39, 183, 182), PackedInt32Array(182, 183, 104, 105), PackedInt32Array(37, 38, 182, 181), PackedInt32Array(181, 182, 105, 106), PackedInt32Array(36, 37, 181, 180), PackedInt32Array(180, 181, 106, 107), PackedInt32Array(35, 36, 180, 179), PackedInt32Array(179, 180, 107, 108)]
+bones = [NodePath("Hips/Torso/UpperArmFront"), PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.96, 0.91, 0.84, 0.77, 0.68, 0.59, 0.5, 0.4, 0.31, 0.23, 0.15, 0.09, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.09, 0.15, 0.23, 0.31, 0.4, 0.5, 0.59, 0.68, 0.77, 0.84, 0.91, 0.96, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.96, 0.91, 0.84, 0.77, 0.68, 0.59, 0.5, 0.4, 0.31, 0.23, 0.15, 0.09, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/Torso/UpperArmFront/ElbowFront"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.09, 0.16, 0.23, 0.32, 0.41, 0.5, 0.6, 0.69, 0.77, 0.85, 0.91, 0.96, 0.99, 1, 0.99, 0.96, 0.91, 0.84, 0.77, 0.68, 0.59, 0.5, 0.4, 0.31, 0.23, 0.15, 0.09, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.09, 0.15, 0.23, 0.31, 0.4, 0.5, 0.59, 0.68, 0.77, 0.84, 0.91, 0.96, 0.99, 1, 0.99, 0.96, 0.91, 0.85, 0.77, 0.69, 0.6, 0.5, 0.41, 0.32, 0.23, 0.16, 0.09, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.09, 0.16, 0.23, 0.32, 0.41, 0.5, 0.6, 0.69, 0.77, 0.85, 0.91, 0.96, 0.99, 1, 0.99, 0.96, 0.91, 0.84, 0.77, 0.68, 0.59, 0.5, 0.4, 0.31, 0.23, 0.15, 0.09, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), NodePath("Hips/Torso/UpperArmFront/ForearmFront"), PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.09, 0.16, 0.23, 0.32, 0.41, 0.5, 0.6, 0.69, 0.77, 0.85, 0.91, 0.96, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.96, 0.91, 0.85, 0.77, 0.69, 0.6, 0.5, 0.41, 0.32, 0.23, 0.16, 0.09, 0.04, 0.01, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.01, 0.04, 0.09, 0.16, 0.23, 0.32, 0.41, 0.5, 0.6, 0.69, 0.77, 0.85, 0.91, 0.96, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]
+internal_vertex_count = 72
 
 [node name="HeadArt" type="Polygon2D" parent="Facing/Rig" unique_id=301787240]
 texture = SubResource("lit_head")
@@ -367,6 +2329,15 @@ polygon = PackedVector2Array(145.41, -1033.43, 210.08, -1033.43, 210.08, -928.1,
 uv = PackedVector2Array(0, 0, 97, 0, 97, 158, 0, 158)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso/Head", PackedFloat32Array(1, 1, 1, 1)]
+
+[node name="EyeClosed" type="Polygon2D" parent="Facing/Rig"]
+texture = ExtResource("rig_eye_closed")
+visible = false
+skeleton = NodePath("../Skeleton")
+polygon = PackedVector2Array(119.9, -997.53, 223.24, -997.53, 223.24, -944.2, 119.9, -944.2)
+uv = PackedVector2Array(0, 0, 155, 0, 155, 80, 0, 80)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+bones = [NodePath("Hips/Torso/Head"), PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="Brow" type="Polygon2D" parent="Facing/Rig" unique_id=648807435]
 texture = ExtResource("rig_brow")
@@ -394,6 +2365,11 @@ polygons = [PackedInt32Array(0, 1, 2, 3)]
 bones = ["Hips/Torso/Head", PackedFloat32Array(1, 1, 1, 1)]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1979449621]
+libraries = {
+&"": SubResource("anim_library")
+}
+callback_mode_discrete = 2
+playback_default_blend_time = 0.1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=197845224]
 position = Vector2(0, -120)

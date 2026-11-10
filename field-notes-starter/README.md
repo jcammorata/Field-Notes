@@ -18,6 +18,7 @@ art/characters/naturalist/parts/   the older parts-sheet art (no longer used)
 scenes/player.tscn                 the naturalist (movement + rig)
 scenes/test_room.tscn              a floor and a ledge for testing, with daytime lighting
 scripts/player.gd                  movement and animation switching
+scripts/joint_helper.gd            keeps knees and elbows round when they bend (on the helper bones)
 scripts/input_setup.gd             input actions, registered in code
 ```
 
@@ -33,20 +34,24 @@ Player
         │   └── Hips
         │       ├── Torso
         │       │   ├── Head
-        │       │   ├── UpperArmBack → ForearmBack → HandBack
-        │       │   ├── UpperArmFront → ForearmFront → HandFront
+        │       │   ├── UpperArmBack → (ElbowBack) ForearmBack → HandBack
+        │       │   ├── UpperArmFront → (ElbowFront) ForearmFront → HandFront
         │       │   └── Lantern         holds LanternLight, the lantern's glow
-        │       ├── ThighBack → ShinBack → FootBack
-        │       └── ThighFront → ShinFront → FootFront
+        │       ├── ThighBack → (KneeBack) ShinBack → FootBack
+        │       └── ThighFront → (KneeFront) ShinFront → FootFront
         └── the pictures (Polygon2D), drawn back to front:
-            GloveBack, ArmBack, LegBack, BootBack, LegFront, BootFront, Body,
-            Hook, Pack, Flap, LanternArt, ScarfTail, GloveFront, ArmFront,
-            HeadArt, Eye, Brow, ScarfWrap, Cap
+            GloveBack, GloveBackFist, GloveBackOpen, ArmBack, LegBack, BootBack,
+            LegFront, BootFront, Body, Hook, Pack, Flap, LanternArt, ScarfTail,
+            ScarfTailStream, GloveFront, GloveFrontFist, GloveFrontOpen, ArmFront,
+            HeadArt, Eye, EyeClosed, Brow, ScarfWrap, Cap
 ```
+
+The bones in brackets are helper bones; see below.
 
 - **Pose the bones, not the pictures.**
   - Select a bone in the Scene dock (under Skeleton), then rotate it with the Rotate tool in the 2D toolbar, or type into **Rotation** in the Inspector.
-  - Each sleeve and trouser leg is a mesh weighted to two bones, so it bends at the elbow or knee.
+  - Each sleeve and trouser leg is a mesh weighted to its two bones and a helper bone at the elbow or knee, so it bends there and stays round.
+  - **Don't pose the helper bones** (ElbowBack, ElbowFront, KneeBack, KneeFront). Each follows its shin or forearm by half, using `joint_helper.gd`, in the editor too. Without them, a deep bend pinches into a notch.
   - The other pictures are stiff, and each follows one bone:
     - the head, eye, brow and cap follow Head;
     - the coat, pack, flap, hook and both scarf pieces follow Torso;
@@ -61,6 +66,7 @@ Player
 - **The art:** each picture is an SVG cut from `art/characters/naturalist/source/` at 1.5 pixels per rig unit. Both arms share one sleeve picture, and both legs share one trouser picture. `tools/naturalist_rig/` at the repo root rebuilds the pictures and this scene. Rebuilding replaces the scene, including any nudges.
 - **Mipmaps.** The pictures import with mipmaps on, and the Rig's Linear Mipmap filter uses them, so outlines stay smooth when the large art is drawn small.
 - **To edit a mesh,** select a picture such as ArmFront and open the **Polygon** panel at the bottom of the editor. You can move points and repaint bone weights there.
+- **Swap pictures** are extra pictures hidden at rest, which animations show in place of the usual one. They are the fists and open hands (GloveFrontFist, GloveFrontOpen, GloveBackFist, GloveBackOpen), the closed eye (EyeClosed) and the streaming scarf (ScarfTailStream). In the editor, click the eye icon next to one in the Scene dock to see it.
 
 ## Lighting
 
@@ -77,8 +83,30 @@ The kid is lit by Godot's 2D lights, so the kid takes on each scene's light.
 
 ## Animations
 
-In the **AnimationPlayer**, create animations named `idle`, `walk`, `jump` and `fall` by keying the **rotation** of the bones, the position of **Hips** for bobbing, and the scale of **Rig** for squash and stretch. Don't key **Facing**; the script owns it. Turn on looping for `idle` and `walk`. The script plays them automatically and skips any that don't exist yet. Use the key pose sheets in `docs/references/` as reference.
+The **AnimationPlayer** holds the kid's animations, posed from the key pose sheet in `docs/references/`. `player.gd` plays them by name:
+
+| Animation | When | What it does |
+| --- | --- | --- |
+| `idle` | standing still | Breathes, looks up for a moment and blinks. A 4-second loop. |
+| `walk` | moving on the ground | Contact, down, passing and up on each leg, with fists and the streaming scarf. A 0.44-second loop. |
+| `jump` | rising | From a stretched launch, reaching forward, to the apex with the knees tucked. Open hands. |
+| `fall` | dropping | From the apex to legs reaching down for the landing. |
+| `RESET` | in the editor | The rest pose. Godot puts it back before saving, so previewing an animation never saves a posed kid. |
+
+- **To watch one,** open `player.tscn`, select **AnimationPlayer**, pick the animation in the **Animation** panel at the bottom, and press its Play button.
+- **Every animation keys the same things,** so switching never leaves an arm raised or a fist showing:
+  - the bones' **rotation**;
+  - **Hips**' position, for the bob;
+  - **Rig**'s scale, for breathing and the launch stretch;
+  - which swap pictures are **visible**;
+  - the near arm's **Z Index**, which puts it in front of the head while it reaches in a jump.
+  
+  When you add a key to one animation, add it to the others too. Don't key **Facing**; the script owns it.
+- **Blending:** animations blend into each other over 0.1 s (**Playback Default Blend Time**). The AnimationPlayer's **Callback Mode › Discrete** is set to **Force Continuous**, so swap pictures switch with the animation that is playing instead of lagging behind.
+- **The walk's steps are timed to Walk Speed 220,** so each planted boot keeps pace with the ground. If you change **Walk Speed** on the Player, the feet will slide unless the walk is retimed.
+- **Rebuilding:** `tools/naturalist_rig/make_animations.py` writes these first-pass animations into a scene that has none. It refuses a scene that already has animations, so your edits are safe.
 
 Later:
 - Code will handle the scarf and lantern swing. The lantern already has its own bone.
-- Face expressions and hand shapes (fist, open palm) will be texture swaps.
+- A short `land` crouch (on the pose sheet) needs a small change to `player.gd`, which only knows the four states above.
+- More face expressions and hand shapes (palm up, pinch, happy eyes, brows) are in the source sheets, ready to add as swap pictures.

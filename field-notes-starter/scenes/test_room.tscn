@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://u3tnvwrlrrk1"]
 
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://kln8tudhgilg" path="res://scenes/player.tscn" id="1_player"]
 
 [sub_resource type="RectangleShape2D" id="1_floor"]
 size = Vector2(4000, 80)
@@ -8,49 +8,50 @@ size = Vector2(4000, 80)
 [sub_resource type="RectangleShape2D" id="2_ledge"]
 size = Vector2(300, 40)
 
-[node name="TestRoom" type="Node2D"]
+[node name="TestRoom" type="Node2D" unique_id=1879192447]
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=154237039]
 offset_left = -2000.0
 offset_top = -1200.0
 offset_right = 3000.0
 offset_bottom = 1200.0
 color = Color(0.17, 0.18, 0.28, 1)
 
-[node name="Ambient" type="CanvasModulate" parent="."]
+[node name="Ambient" type="CanvasModulate" parent="." unique_id=1371990625]
 color = Color(0.64, 0.66, 0.72, 1)
 
-[node name="KeyLight" type="DirectionalLight2D" parent="."]
+[node name="KeyLight" type="DirectionalLight2D" parent="." unique_id=42637580]
 rotation = -0.7853982
 color = Color(1, 0.97, 0.92, 1)
 energy = 0.5
+shadow_enabled = true
 height = 0.45
 
-[node name="Floor" type="StaticBody2D" parent="."]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1660091281]
 position = Vector2(640, 680)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=803992201]
 shape = SubResource("1_floor")
 
-[node name="Visual" type="ColorRect" parent="Floor"]
+[node name="Visual" type="ColorRect" parent="Floor" unique_id=2000254058]
 offset_left = -2000.0
 offset_top = -40.0
 offset_right = 2000.0
 offset_bottom = 40.0
 color = Color(0.09, 0.1, 0.17, 1)
 
-[node name="Ledge" type="StaticBody2D" parent="."]
+[node name="Ledge" type="StaticBody2D" parent="." unique_id=914551697]
 position = Vector2(1000, 560)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge" unique_id=834575690]
 shape = SubResource("2_ledge")
 
-[node name="Visual" type="ColorRect" parent="Ledge"]
+[node name="Visual" type="ColorRect" parent="Ledge" unique_id=1056321219]
 offset_left = -150.0
 offset_top = -20.0
 offset_right = 150.0
 offset_bottom = 20.0
 color = Color(0.09, 0.1, 0.17, 1)
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Player" parent="." unique_id=1287568524 instance=ExtResource("1_player")]
 position = Vector2(400, 640)

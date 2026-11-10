@@ -17,7 +17,7 @@ import math, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageChops, ImageMath
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKIP = {"eye", "brow"}  # small, flat face parts: no rounding needed
+SKIP = {"eye", "eye_closed", "brow"}  # small, flat face parts: no rounding needed
 SOFTER = {"head": 0.55, "glove_front": 0.8, "glove_back": 0.8}  # skin and hands: gentler rounding
 EDGE, BULGE = 1.0, 2.2  # strength of the edge rounding and of the middle bulge
 NEW_IMPORT = '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\nmipmaps/generate=true\n'

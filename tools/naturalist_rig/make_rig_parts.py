@@ -15,6 +15,8 @@ T = 1.5          # texture px per concept px
 U = 1.645        # sheet units per concept px (scale 1 in the paste-up)
 PAD = 12         # sheet units of transparent margin around each crop
 CE = "claude_edits/"
+NEW_IMPORT = '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\nmipmaps/generate=true\nsvg/scale=1.0\n'
+
 
 # name, source file, group id, crop rect (sheet units), scale p, sx, flip, anchor (sheet), target (concept px)
 PARTS = [
@@ -35,6 +37,15 @@ PARTS = [
     ("brow", CE + "brow.svg", None, (0, 0, 160, 110), 1.0, 1.0, False, (85.8, 61.1), (710, 395)),
     ("scarf_wrap", "updates/scarf_wrap.svg", "scarf_wrap", (20, 20, 455, 249), 0.987, 1.0, False, (463, 32), (687.3, 597.3)),
     ("cap", "sheet1b_cap.svg", "cap", (50, 50, 1152, 717), 0.9, 1.0, False, (124, 746), (362, 494)),
+    # Swaps that animations show in place of a part (hidden at rest). Each anchor is the same
+    # point as its base part's (the cuff's edge, the eye patch's centre, the scarf knot) at the
+    # same target, and the cuffs are scaled to match the relaxed glove's so they fit the sleeve.
+    ("glove_front_fist", "sheet4_hands.svg", "hand_fist", (440, 50, 215, 185), 0.91, 1.0, False, (456, 148.5), (497.7, 956.5)),
+    ("glove_front_open", "sheet4_hands.svg", "hand_open_reach", (830, 50, 286, 251), 0.88, 1.0, False, (846, 179), (497.7, 956.5)),
+    ("glove_back_fist", "sheet4_hands.svg", "hand_fist", (440, 50, 215, 185), 0.91, 1.0, False, (456, 148.5), (723, 948)),
+    ("glove_back_open", "sheet4_hands.svg", "hand_open_reach", (830, 50, 286, 251), 0.88, 1.0, False, (846, 179), (723, 948)),
+    ("eye_closed", "sheet5_face.svg", "eye_closed", (390, 144, 85, 32), 0.74 * 2.1, 1.0, False, (439.5, 149.5), (723, 480)),
+    ("scarf_tail_stream", "sheet3b_scarf.svg", "scarf_tail_streaming", (58, 1028, 906, 399), 0.987, 1.0, False, (850, 1110), (500, 680)),
 ]
 
 def group(svg, gid):
@@ -44,8 +55,8 @@ def group(svg, gid):
     return m.group(0)
 
 def element(name, svg, gid):
-    if name == "eye":
-        # The open eye is the hole in its skin patch: keep just that outline, filled dark.
+    if name.startswith("eye"):
+        # Each eye is the hole in its skin patch: keep just that outline, filled dark.
         g = group(svg, gid)
         head = re.match(r'<g[^>]*>', g).group(0)
         skin = [p for p in re.findall(r'<path[^>]*/>', g) if 'fill="#e0894c"' in p][0]
@@ -80,6 +91,9 @@ for name, src, gid, rect, p, sx, flip, anchor, target in PARTS:
     out = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">%s'
            '<g transform="matrix(%.6f 0 0 %.6f %.4f %.4f)">%s</g></svg>' % (W, H, W, H, defs, a, m, e, -y0 * m, el))
     open(os.path.join(OUT, name + ".svg"), "w").write(out)
+    if not os.path.exists(os.path.join(OUT, name + ".svg.import")):
+        # a new picture imports with mipmaps on, so it stays smooth when drawn small
+        open(os.path.join(OUT, name + ".svg.import"), "w").write(NEW_IMPORT)
     meta["parts"][name] = {"size": [W, H], "anchor": [round(ax, 3), round(ay, 3)], "target": target}
     print("%-11s %4dx%-4d anchor (%.1f, %.1f)" % (name, W, H, ax, ay))
 json.dump(meta, open(os.path.join(OUT, "parts.json"), "w"), indent=1)
