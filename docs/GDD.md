@@ -302,7 +302,8 @@ References set principles such as light, scale and depth, never designs to copy.
 The HUD stays minimal so the world does the talking.
 
 - **In the world:** analog stick (left), Jump and Use buttons (right), the backpack, a journal button with a new-entry dot, and a small location name on arrival. A "?" floats over creatures not yet understood. No health bar.
-- **Touch sizing:** large buttons and a floating stick that appears where the thumb lands, sized for small hands.
+- **Touch sizing:** large round buttons, about 1.5 cm across on a phone with extra touch room around them, and a floating stick that appears where the thumb lands in the lower left, sized for small hands. A small push on the stick walks slowly.
+- **Screen shapes:** the controls sit in the screen's corners, and the rest of the screen stays free for tapping the world. Wider screens show more of the world instead of black bars.
 - **The journal:** opens as a two-page spread. Time pauses while drawing.
 - **Parent gate:** a press-and-hold check before saving or printing journal pages, and before any settings or links out of the game.
 - **Reading load:** little required text. Icons, stamps and creature behavior carry meaning so early readers can play, with optional read-aloud for journal prompts.

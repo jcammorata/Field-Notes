@@ -1,6 +1,7 @@
 extends Node
 ## Registers the game's input actions in code, so the project runs
-## without editing the Input Map. Touch controls come later.
+## without editing the Input Map. The touch controls (touch_controls.tscn)
+## press these same actions.
 
 const ACTIONS := {
 	"move_left": [KEY_A, KEY_LEFT],

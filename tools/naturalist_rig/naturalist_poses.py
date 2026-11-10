@@ -34,7 +34,7 @@ PATH = {"Torso": "Hips/Torso", "Head": "Hips/Torso/Head",
         "ThighBack": "Hips/ThighBack", "ShinBack": "Hips/ThighBack/ShinBack",
         "FootBack": "Hips/ThighBack/ShinBack/FootBack"}
 
-WALK_SPEED = 220.0    # game px per second: player.gd's walk_speed
+WALK_SPEED = 220.0    # game px per second the walk is made for: player.gd's WALK_ANIMATION_SPEED
 GAME_SCALE = 0.12     # game px per rig unit: Facing's scale
 STEP = 101.0          # rig units the planted boot moves back per walk key
 

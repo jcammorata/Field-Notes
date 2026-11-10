@@ -6,7 +6,7 @@ A Godot 4 adventure where kids learn to think like scientists by figuring out th
 
 1. Open Godot 4, choose **Import**, and select `project.godot` in this folder.
 2. Press **Play**. You'll get a test room with a floor and a ledge, and the naturalist standing in it.
-3. Controls: **A/D** or arrow keys to move, **Space** to jump. Touch controls come later.
+3. Controls: **A/D** or arrow keys to move, **Space** to jump, **E** to use. The touch controls work with the mouse too: drag in the lower left for the stick, and click Jump or Use. See **Touch controls** below, and **Testing on iPhone** to put the game on your phone.
 
 ## Folder layout
 
@@ -15,11 +15,15 @@ art/characters/naturalist/rig/     the naturalist's pictures (SVG), cut from the
                                    lighting maps (*_n.png); the other PNGs there are no longer used
 art/characters/naturalist/source/  source art made to docs/naturalist-art-spec.md; Godot skips this folder
 art/characters/naturalist/parts/   the older parts-sheet art (no longer used)
+art/ui/                            the touch controls' pictures and the app icon (placeholders)
 scenes/player.tscn                 the naturalist (movement + rig)
-scenes/test_room.tscn              a floor and a ledge for testing, with daytime lighting
+scenes/test_room.tscn              a floor and a ledge for testing, with daytime lighting and the touch controls
+scenes/touch_controls.tscn         the on-screen stick and the Jump and Use buttons
 scripts/player.gd                  movement and animation switching
 scripts/joint_helper.gd            keeps knees and elbows round when they bend (on the helper bones)
 scripts/input_setup.gd             input actions, registered in code
+scripts/touch_stick.gd             the floating stick
+scripts/touch_button.gd            a round on-screen button that holds an input action
 ```
 
 ## The rig
@@ -103,10 +107,57 @@ The **AnimationPlayer** holds the kid's animations, posed from the key pose shee
   
   When you add a key to one animation, add it to the others too. Don't key **Facing**; the script owns it.
 - **Blending:** animations blend into each other over 0.1 s (**Playback Default Blend Time**). The AnimationPlayer's **Callback Mode › Discrete** is set to **Force Continuous**, so swap pictures switch with the animation that is playing instead of lagging behind.
-- **The walk's steps are timed to Walk Speed 220,** so each planted boot keeps pace with the ground. If you change **Walk Speed** on the Player, the feet will slide unless the walk is retimed.
+- **The walk keeps the boots planted at any speed.** It was made for 220 pixels per second, and `player.gd` plays it faster or slower to match the kid. A light push on the stick slows the steps down, and so does a lower **Walk Speed** on the Player.
 - **Rebuilding:** `tools/naturalist_rig/make_animations.py` writes these first-pass animations into a scene that has none. It refuses a scene that already has animations, so your edits are safe.
 
 Later:
 - Code will handle the scarf and lantern swing. The lantern already has its own bone.
 - A short `land` crouch (on the pose sheet) needs a small change to `player.gd`, which only knows the four states above.
 - More face expressions and hand shapes (palm up, pinch, happy eyes, brows) are in the source sheets, ready to add as swap pictures.
+- The swinging boot's toe dips about 3 pixels into the floor as it passes under the body. Lift it a little in the next walk pass.
+
+## Touch controls
+
+`scenes/touch_controls.tscn` puts the controls on screen. It's a **CanvasLayer**: a layer drawn on top of the world that doesn't move with the camera, so the controls stay put while the kid walks. The test room has one. Each world scene needs one too: drag `touch_controls.tscn` from the FileSystem dock onto the scene's root node.
+
+```
+TouchControls     CanvasLayer, layer 10, above the world
+├── StickArea     where a thumb can start the stick: the lower left (touch_stick.gd)
+│   └── Stick     where the stick waits; drag it to change its resting spot
+│       ├── Base
+│       └── Knob
+├── JumpButton    holds the jump action while pressed (touch_button.gd)
+└── UseButton     holds the use action
+```
+
+- **They press the same input actions as the keyboard,** so nothing else in the game needs to know about touch.
+- **The stick floats.** It waits, faint, in the lower left. A thumb landing anywhere in **StickArea** brings the stick under it, and the stick follows a thumb that slides past its edge. The rest of the screen stays free for tapping the world.
+- **The stick is analog.** A small push walks slowly and a bigger push walks at full speed, and the walk animation slows to match. Select **StickArea** to tune it in the Inspector:
+  - **Reach:** how far the knob moves, in pixels;
+  - **Dead Zone:** the part of the reach that does nothing;
+  - **Slowest:** the walking speed just past the dead zone, as a part of full speed;
+  - **Full Speed At:** the part of the reach that gives full speed.
+- **The buttons are round.** **Extra Reach** counts touches up to that many pixels outside the picture, for small fingers. **Action** is the input action a button holds. A quick tap on Jump gives a small hop, and holding it gives the full jump.
+- **Placing them:** the buttons are anchored to the bottom-right corner and the stick area to the bottom-left, so they hug the screen's edges on any phone or tablet. Drag them in the 2D view to move them. On an iPhone, keep them about 110 pixels from the left and right edges and 40 from the bottom, clear of the rounded corners and the camera cutout.
+- **Screen shapes:** the project's stretch aspect is **expand** (**Project Settings › Display › Window › Stretch › Aspect**), so wider phones see more of the world instead of black bars.
+- **On the computer,** a mouse click counts as a touch (**Project Settings › Input Devices › Pointing › Emulate Touch From Mouse**). The mouse is only one finger, so trying the stick and Jump together needs a phone.
+- **Pictures:** the pictures in `art/ui/` are placeholders. They're drawn at twice their on-screen size so they stay sharp on phones. The stick's **Base** and **Knob** use **Scale** 0.5, and each button fits its picture to its size. To use your own art, set each one's **Texture**.
+- **Menus later:** the controls take touches the way other UI does, from the top layer down, so a menu on a higher layer gets touches first. Hide **TouchControls** while a full-screen menu or the journal is open.
+
+## Testing on iPhone
+
+Godot makes an Xcode project, and Xcode puts it on your phone. Your Apple ID needs to be signed in to Xcode (**Xcode › Settings › Accounts**); a free account works.
+
+1. **Make the iOS export preset (once).** In Godot, choose **Project › Export…**, then **Add… › iOS**, and set:
+   - **App Store Team ID:** your Apple team's 10-character ID. If you don't know it, type `ABCDE12345` for now; you'll pick your team in Xcode in step 3.
+   - **Bundle Identifier:** a name that's yours, written like a reversed web address, such as `com.yourname.fieldnotes`.
+   - **Export Project Only:** on.
+   - **Icons › Icon 1024 X 1024:** `res://art/ui/app_icon.png`, a placeholder icon.
+   - If the dialog says the platform needs **ETC2/ASTC** texture compression, click **Fix Import**. Every iPhone and Android build needs this project setting. If there's no button, turn on **Project Settings › Rendering › Textures › VRAM Compression › Import ETC2 ASTC** instead (switch on **Advanced Settings** at the top right of Project Settings to see it).
+2. **Export.** Click **Export Project…**, choose a folder outside the game folder (for example `Documents/FieldNotes-iOS`), name the file `FieldNotes.ipa`, leave **Export With Debug** on, and save. Godot writes `FieldNotes.xcodeproj` into that folder.
+3. **Sign it in Xcode.** Open `FieldNotes.xcodeproj`. Click **FieldNotes** at the top of the left sidebar, choose the **FieldNotes** target, and open **Signing & Capabilities**. Keep **Automatically manage signing** on and pick your team.
+4. **Run it.** Connect the iPhone with a cable, unlock it and tap **Trust**. Choose the iPhone in the device menu at the top of the Xcode window, then press **Run** (▶). The first build takes a few minutes.
+   - The first time, the iPhone needs **Developer Mode**: open **Settings › Privacy & Security › Developer Mode**, turn it on, and restart the phone when it asks.
+   - If the phone says the developer isn't trusted, open **Settings › General › VPN & Device Management**, tap your Apple ID, and tap **Trust**.
+   - With a free Apple account, the app stops opening after 7 days. Run it from Xcode again to renew it.
+5. **After a change,** export again into the same folder and press **Run** in Xcode. Exporting rebuilds the Xcode project, so with the stand-in team ID you'll need to pick your team again (step 3). With your real team ID in the preset, you won't.

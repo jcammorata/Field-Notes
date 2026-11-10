@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c0s7gmf45h26f"]
+
+[ext_resource type="Script" uid="uid://doeqjsre0cnsq" path="res://scripts/touch_stick.gd" id="1_stick"]
+[ext_resource type="Texture2D" uid="uid://bmd2plegkqnxi" path="res://art/ui/stick_base.svg" id="2_base"]
+[ext_resource type="Texture2D" uid="uid://djpka8b328ynw" path="res://art/ui/stick_knob.svg" id="3_knob"]
+[ext_resource type="Script" uid="uid://b55tc5ee61rmc" path="res://scripts/touch_button.gd" id="4_button"]
+[ext_resource type="Texture2D" uid="uid://c4ml2owbm4g0m" path="res://art/ui/button_jump.svg" id="5_jump"]
+[ext_resource type="Texture2D" uid="uid://ic2kwjyilx8s" path="res://art/ui/button_use.svg" id="6_use"]
+
+[node name="TouchControls" type="CanvasLayer" unique_id=114439378]
+layer = 10
+
+[node name="StickArea" type="Control" parent="." unique_id=1904726993]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -540.0
+offset_right = 620.0
+grow_vertical = 0
+script = ExtResource("1_stick")
+
+[node name="Stick" type="Node2D" parent="StickArea" unique_id=1757217223]
+position = Vector2(240, 340)
+
+[node name="Base" type="Sprite2D" parent="StickArea/Stick" unique_id=1581679282]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_base")
+
+[node name="Knob" type="Sprite2D" parent="StickArea/Stick" unique_id=927843963]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_knob")
+
+[node name="JumpButton" type="TextureRect" parent="." unique_id=616463365]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -250.0
+offset_right = -110.0
+offset_bottom = -90.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("5_jump")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("4_button")
+
+[node name="UseButton" type="TextureRect" parent="." unique_id=757896517]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -454.0
+offset_top = -234.0
+offset_right = -326.0
+offset_bottom = -106.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("6_use")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("4_button")
+action = &"use"

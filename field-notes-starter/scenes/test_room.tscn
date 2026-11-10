@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://u3tnvwrlrrk1"]
 
 [ext_resource type="PackedScene" uid="uid://kln8tudhgilg" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://c0s7gmf45h26f" path="res://scenes/touch_controls.tscn" id="2_touch"]
 
 [sub_resource type="RectangleShape2D" id="1_floor"]
 size = Vector2(4000, 80)
@@ -55,3 +56,5 @@ color = Color(0.09, 0.1, 0.17, 1)
 
 [node name="Player" parent="." unique_id=1287568524 instance=ExtResource("1_player")]
 position = Vector2(400, 640)
+
+[node name="TouchControls" parent="." unique_id=1468107093 instance=ExtResource("2_touch")]

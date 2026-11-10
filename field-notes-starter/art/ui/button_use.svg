@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Placeholder: the Use button, an open hand. Drawn at twice its on-screen
+       size. -->
+  <circle cx="128" cy="128" r="118" fill="#211a15" fill-opacity="0.5" stroke="#f3e7cf" stroke-opacity="0.8" stroke-width="10"/>
+  <g fill="none" stroke="#f3e7cf" stroke-width="20" stroke-linecap="round">
+    <path d="M 104 130 L 102 76"/>
+    <path d="M 126 126 L 126 64"/>
+    <path d="M 148 128 L 150 70"/>
+    <path d="M 168 136 L 172 92"/>
+    <path d="M 98 170 L 72 138"/>
+  </g>
+  <rect x="94" y="118" width="84" height="80" rx="30" fill="#f3e7cf"/>
+</svg>

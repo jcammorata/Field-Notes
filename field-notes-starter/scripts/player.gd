@@ -15,6 +15,11 @@ extends CharacterBody2D
 ## Falling below this height returns the kid to the last safe spot.
 @export var fall_limit_y := 1500.0
 
+## The speed (px per second) the walk animation was made for. The walk plays
+## faster or slower to match the kid's real speed, so the boots stay planted
+## with any walk_speed, and with a light push on the touch stick.
+const WALK_ANIMATION_SPEED := 220.0
+
 @onready var facing: Node2D = $Facing
 @onready var anim: AnimationPlayer = $AnimationPlayer
 
@@ -72,3 +77,5 @@ func _update_animation(direction: float) -> void:
 	# current_animation goes blank, which would restart it mid-air.
 	if anim.assigned_animation != next and anim.has_animation(next):
 		anim.play(next)
+	# A light push on the stick walks slowly, so slow the steps to match.
+	anim.speed_scale = absf(direction) * walk_speed / WALK_ANIMATION_SPEED if next == "walk" else 1.0

@@ -21,4 +21,4 @@ Lighting map settings live at the top of `make_lighting_maps.py`. `EDGE` and `BU
 
 How the limbs bend: each sleeve and trouser leg is a strip with a middle column of points and fine rows near the joint. It is weighted to the upper bone, a helper bone at the joint and the lower bone. The helper turns half as far as the joint (`HB` and `FINE` in `build_rig2.py`). Where the limb folds, the thigh is drawn over the back of the knee and the forearm over the inside of the elbow.
 
-How the walk is posed: `naturalist_poses.py` plants each boot with two-bone IK, moving it back `STEP` rig units per key. The walk's length then matches `WALK_SPEED` (player.gd's walk speed), so the feet don't slide.
+How the walk is posed: `naturalist_poses.py` plants each boot with two-bone IK, moving it back `STEP` rig units per key. The walk's length then matches `WALK_SPEED`, the speed the walk is made for. `player.gd` plays the walk faster or slower to match the kid's actual speed, so its `WALK_ANIMATION_SPEED` must equal `WALK_SPEED`.
