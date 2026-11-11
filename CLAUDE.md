@@ -96,6 +96,7 @@ Input actions: `move_left`, `move_right`, `jump`, `use`, pressed by the keyboard
 - **Mistakes are progress:** a wrong guess gets a funny reaction and a blue "Ruled out" stamp; a right one gets an orange "Confirmed" stamp. Retries are always seconds away. Hints escalate after misses but never give the answer.
 - **Creatures are never fought or harmed** by the kid. Food chains still happen: a Bubble Toad eats a glowmoth the kid offers. The only enemies are the blight (shadow wisps, thorn crawlers, dust blooms). Blight bursts into petals or light rather than dying. A hit knocks the kid back and may drop one backpack item; no health bar.
 - **Creatures run on simple shared rules,** not scripts: what attracts them, what scares them, moods, and schedule. Rules are consistent across all worlds so kids can predict and experiment. Puzzles should allow more than one solution ("Found a new way!" stamp).
+- **Invented creatures, real cause and effect:** creatures and their science are made up, with no real-world cousins, but the kinds of cause and effect they run on are real (eating and hunger, light and dark, hiding, being chased), and so are physics and building. A creature that looks like a real animal differs from it in big, obviously magical ways, never small, believable ones.
 - **Controls:** floating analog stick on the left, Jump and Use buttons on the right, tap objects to interact, tap a spot to send the companion. Large touch targets for small hands. Little required reading; icons and behavior carry meaning.
 
 ## Privacy and child safety (non-negotiable)

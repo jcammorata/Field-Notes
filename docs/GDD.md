@@ -44,29 +44,29 @@ Five rules keep the learning honest; the decisions behind them are listed below 
 
 1. Every creature has a distinct and repeatable behavior. 
 2. Journal entries have logs of previous mistakes so kids can trace back to previous entries.
-3. Fantasy is limited to travel and story.
+3. Creatures and their science are invented, but they run on real kinds of cause and effect.
 4. A science educator reviews the content.
 5. Playtests include a simple before-and-after check.
 
 | Area | Decision | Proposal |
 | --- | --- | --- |
-| Creature behaviors | How far can a creature exaggerate a real behavior? | Exaggerate size, look and effect; keep the cause real |
-| Creature behaviors | Who verifies each real behavior? | The designer researches it; the science reviewer confirms it before the creature is built |
-| Cousin cards | What is on each card? | The real creature's name, one surprising fact, where it lives, and an illustration |
-| Cousin cards | Photo or illustration? | Illustration in the journal style, which also avoids photo licensing |
-| Cousin cards | When does a card unlock? | Undecided: after the first confirmed fact, or when the entry is complete |
-| Cousin cards | Reading level | One or two short sentences, with read-aloud |
-| Fantasy | What may be fantastical? | The beacons, mural doors, blight and ancients; creatures, physics and building stay real |
+| Fantasy | What may be fantastical? | The creatures and their science, the beacons, mural doors, blight and ancients. No creature has a real-world cousin. Physics and building stay real |
 | Fantasy | How are gray areas framed? | The companion's wings as a kind of metamorphosis; the blight mirroring mold or invasive species |
-| Fantasy | Does the journal mark which facts are real-world? | Undecided |
-| Educator review | Who reviews? | A classroom science teacher for age fit, plus a biologist for accuracy if budget allows |
+| Fantasy | Does the journal mark which facts are real-world? | No: every creature fact belongs to the game's worlds, so there is nothing to mark |
+| Creature science | What stays real? | The kinds of cause and effect: eating and hunger, light and dark, hiding, being chased, growing up |
+| Creature science | What if a creature looks like a real animal? | It differs in big, obviously magical ways, like a toad that floats, never in small, believable ones that could teach a kid something false |
+| Creature science | What keeps it science rather than magic? | Every creature follows the same shared rules, so what kids learn about one helps them predict the next |
+| Creature science | Who checks each creature? | The science reviewer, before it's built: its cause and effect holds up, and nothing in it could mislead a kid about real animals |
+| Ancients' notes | What follows a confirmed fact? | The ancients' pictograph of it, on the back of the stamped card (see The field journal) |
+| Ancients' notes | Reading level | None: the notes are pictures |
+| Educator review | Who reviews? | A classroom science teacher for age fit, plus a biologist if budget allows, to check that each creature's cause and effect holds up |
 | Educator review | When? | Each world at the concept stage, and once before launch |
 | Educator review | Curriculum alignment? | Only if selling to schools; the standards depend on the country |
 | Playtest check | What is measured? | Reasoning first: can kids predict and test? |
 | Playtest check | Format | Three to five picture-based questions, asked aloud |
 | Playtest check | When? | At the systems prototype and the vertical slice |
 | Playtest check | Consent and data | Written parent permission; answers stored without names |
-| Public claims | What does the game promise? | Only what testing supports, such as "learn to think like scientists" |
+| Public claims | What does the game promise? | Only what testing supports, such as "learn to think like scientists", and never "learn about animals", since the creatures are invented |
 
 ## Story and setting
 
@@ -160,6 +160,8 @@ Food chains are part of the science: a kid can offer a glowmoth to a Bubble Toad
 The journal has two layers. The game layer records confirmed facts and drives progression. The creative layer is free: drawing with living watercolor, colors caught from the world, sketch mode with an optional tracing outline, naming species, rubbings, pressed specimens and stickers. Wrong guesses stay on the page, crossed out. The game never grades or requires art.
 
 Each creature gets a two-page spread. The left page is the kid's: their drawing of the creature and their own name for it. The right page holds its questions, each with a card for everything the kid has found, then lines for notes. Before testing, kids can circle the card they think is right. When they test it, the stamp lands on that card, so their prediction stays beside the result. Kids write by hand with a finger, never by typing.
+
+Tapping a confirmed card turns it over to show the ancients' notes on that discovery: their pictograph of it, so kids can check their result against the scientists who came before them. Together, a creature's pictographs make its symbol readable (see Creature symbols). The notes come in with the ancients, after the phase 1 prototype.
 
 ### Backpack and building
 
