@@ -2,15 +2,17 @@ class_name Creature
 extends CharacterBody2D
 ## A creature the kid can figure out. Each species is a scene inherited from
 ## creature.tscn, with its own pictures, animations and rule nodes (such as
-## Eats and Bouncy). It reacts by playing animations by name: "idle",
-## "refuse", "eat", "curious", "tell", "squish" and "bounce". Any it lacks
-## are skipped.
+## Eats and Bouncy). It reacts by playing animations by name: "idle" (or
+## "idle_content" once it's been fed, if it has one), "refuse", "eat", then
+## "inflate" the first time it's fed, "curious", "tell", "squish" and
+## "bounce". Any it lacks are skipped.
 ##
 ## Tapping its "?" opens its journal page. While it's hungry it shows a tell:
-## it turns to look at its food when that's nearby, and after two wrong
-## offers it also plays "tell" (the Bubble Toad flicks its tongue). After
-## four, the journal shows journal_hint. Hints nudge; they never give the
-## answer.
+## the moment its food comes into sight it turns to it and plays "notice" (a
+## quick double take), it keeps turning to look at its food while that's
+## nearby, and after two wrong offers it also plays "tell" (the Bubble Toad
+## licks its lips). After four, the journal shows journal_hint. Hints nudge;
+## they never give the answer.
 
 ## Sent when the kid taps its "?"; the journal opens on its page.
 signal spotted(creature: Creature)
@@ -27,6 +29,17 @@ signal guess_tested(creature: Creature, fact: StringName, item: ItemData, confir
 @export var offer_distance := 110.0
 ## Seconds into "refuse" when it clearly says no; the kid takes the item back.
 @export var refuse_answer_time := 0.95
+## Seconds into "eat" when the food leaves the kid's hand for its mouth, for
+## a creature without a tongue.
+@export var take_time := 0.12
+## Its tongue, if it catches food with one (the Bubble Toad's): during "eat"
+## it reaches the food in the kid's hand and brings it back.
+@export var tongue: Tongue
+## Its moving pupils, if it has them (the Bubble Toad's). They watch what the
+## kid holds out to it, else its food when that's near, else the kid.
+@export var gaze: Gaze
+## How near the kid has to be for it to keep an eye on them, in pixels.
+@export var look_range := 700.0
 
 @export_group("Hints")
 ## Seconds between tells while it's hungry.
@@ -47,10 +60,18 @@ var misses := 0
 var _busy := false       # in the middle of a reaction
 var _spotted_frame := -1 # a tap can arrive as a click and a touch; act once
 var _tell_clock := 0.0   # counts up to tell_every
+var _food_in_sight := false   # noticed already; it notices again once the food has been gone a while
+var _food_gone_for := 0.0
+
+## Seconds its food must be out of sight before it notices it again, so a kid
+## stepping in and out of range doesn't set it off over and over.
+const NOTICE_AGAIN_AFTER := 2.0
+
+const KID_FACE := Vector2(0.0, -135.0)   # from the kid's feet to their face
 
 
 func _ready() -> void:
-	_play(&"idle")
+	_play(_idle())
 	_question.gui_input.connect(_on_question_input)
 	# The "?" bobs until the creature is understood.
 	var tween := create_tween().set_loops()
@@ -60,6 +81,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if gaze:
+		gaze.target = _look_target()
+	_notice_food(delta)
 	_tell_clock += delta
 	if _tell_clock >= tell_every:
 		_tell_clock = 0.0
@@ -86,17 +110,28 @@ func offer(item: ItemData, kid: Player) -> void:
 	var eats := _eats(item)
 	if eats:
 		Backpack.remove(item)
-		await _take(item, kid.hand_position())
+		var food := _food_from(item, kid)
+		var was_hungry := mood == &"hungry"
+		if _anim.has_animation(&"eat"):
+			_anim.play(&"eat")
+		if tongue:
+			await tongue.catch(food, kid.hands)
+		else:
+			await get_tree().create_timer(take_time, false).timeout
+			await _fly_to_mouth(food)
 		kid.answer_offer(true)
-		await _play(&"eat")
+		if _anim.current_animation == &"eat":
+			await _anim.animation_finished
 		mood = &"content"
 		_question.hide()
+		if was_hungry:
+			await _play(&"inflate")
 	else:
 		misses += 1
 		get_tree().create_timer(refuse_answer_time, false).timeout.connect(kid.answer_offer.bind(false))
 		await _play(&"refuse")
 	_busy = false
-	_play(&"idle")
+	_play(_idle())
 	guess_tested.emit(self, &"eats", item, eats)
 
 
@@ -114,7 +149,14 @@ func react(reaction: StringName) -> void:
 	_busy = true
 	await _play(reaction)
 	_busy = false
-	_play(&"idle")
+	_play(_idle())
+
+
+## The idle that fits its mood: "idle_content" once it's been fed, if it has one.
+func _idle() -> StringName:
+	if mood == &"content" and _anim.has_animation(&"idle_content"):
+		return &"idle_content"
+	return &"idle"
 
 
 func _eats(item: ItemData) -> bool:
@@ -136,6 +178,38 @@ func _play(reaction: StringName) -> void:
 	_anim.play(reaction)
 	if _anim.get_animation(reaction).loop_mode == Animation.LOOP_NONE:
 		await _anim.animation_finished
+
+
+## The moment its food comes into sight while it's hungry (pulled out of the
+## backpack, picked up nearby, or carried near), it turns to it and plays
+## "notice", once each time the food appears.
+func _notice_food(delta: float) -> void:
+	var food := _nearest_food(tell_range * 1.5) if mood == &"hungry" else Vector2.INF
+	if food == Vector2.INF:
+		_food_gone_for += delta
+		if _food_gone_for >= NOTICE_AGAIN_AFTER:
+			_food_in_sight = false
+		return
+	_food_gone_for = 0.0
+	if _food_in_sight or _busy:
+		return
+	_food_in_sight = true
+	_face(food)
+	react(&"notice")
+
+
+## What it watches: what the kid holds out to it, else its food when that's
+## near (it can't take its eyes off a glowmoth), else the kid, or nothing.
+func _look_target() -> Vector2:
+	var kid := get_tree().get_first_node_in_group(&"player") as Player
+	if kid and kid.is_acting():
+		return kid.hand_position()
+	var food := _nearest_food(tell_range * 1.5)
+	if food != Vector2.INF:
+		return food
+	if kid and kid.global_position.distance_to(global_position) <= look_range:
+		return kid.global_position + KID_FACE
+	return Vector2.INF
 
 
 ## While hungry, it looks at its food when that's near. After two wrong
@@ -173,19 +247,25 @@ func _nearest_food(within: float) -> Vector2:
 	return best
 
 
+## The food the kid holds out, as a picture of its own (it lives only a
+## moment, so it's made here), right where the kid's hand shows it.
+func _food_from(item: ItemData, kid: Player) -> Sprite2D:
+	var food := Sprite2D.new()
+	food.texture = item.icon
+	food.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	food.z_index = kid.hands.z_index
+	get_parent().add_child(food)
+	food.global_transform = kid.hands.global_transform
+	return food
+
+
 ## The food flies from the kid's hand into the creature's mouth.
-func _take(item: ItemData, from: Vector2) -> void:
-	var bite := Sprite2D.new()   # a picture that lives for a moment, so it's made here
-	bite.texture = item.icon
-	bite.scale = Vector2(0.27, 0.27)
-	bite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	get_parent().add_child(bite)
-	bite.global_position = from
-	var tween := bite.create_tween().set_parallel()
-	tween.tween_property(bite, "global_position", _mouth.global_position, 0.22).set_ease(Tween.EASE_IN)
-	tween.tween_property(bite, "scale", Vector2(0.1, 0.1), 0.22)
+func _fly_to_mouth(food: Node2D) -> void:
+	var tween := food.create_tween().set_parallel()
+	tween.tween_property(food, "global_position", _mouth.global_position, 0.22).set_ease(Tween.EASE_IN)
+	tween.tween_property(food, "scale", food.scale * 0.4, 0.22)
 	await tween.finished
-	bite.queue_free()
+	food.queue_free()
 
 
 func _on_question_input(event: InputEvent) -> void:

@@ -4,6 +4,9 @@ extends Area2D
 ## item in hand to a creature.
 ## With nothing in hand, the creature just looks curious.
 
+## How fast the kid steps back to make room for an offer, in pixels per second.
+const STEP_BACK_SPEED := 360.0
+
 @onready var _kid: Player = get_parent()
 
 var _busy := false   # still finishing the last action
@@ -30,18 +33,19 @@ func _physics_process(_delta: float) -> void:
 	_busy = false
 
 
-## Shuffles the kid back if they're closer than the creature's offer_distance,
-## a little each physics frame, stopping at walls.
+## Steps the kid back if they're closer than the creature's offer_distance, a
+## little each physics frame (half a second at most), stopping at walls.
 func _make_room(creature: Creature) -> void:
 	var away := signf(_kid.global_position.x - creature.global_position.x)
 	if away == 0.0:
 		away = -1.0
-	var gap := creature.offer_distance - absf(_kid.global_position.x - creature.global_position.x)
-	for i in 9:
+	for i in 30:
+		var gap := creature.offer_distance - absf(_kid.global_position.x - creature.global_position.x)
 		if gap <= 0.0:
 			return
-		_kid.move_and_collide(Vector2(away * minf(gap, creature.offer_distance / 9.0), 0.0))
-		gap = creature.offer_distance - absf(_kid.global_position.x - creature.global_position.x)
+		var step := minf(gap, STEP_BACK_SPEED * get_physics_process_delta_time())
+		if _kid.move_and_collide(Vector2(away * step, 0.0)):
+			return   # a wall
 		await get_tree().physics_frame
 
 

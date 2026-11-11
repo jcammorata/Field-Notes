@@ -91,6 +91,7 @@ size = 48.0
 
 [node name="BubbleToad" parent="." unique_id=98089256 instance=ExtResource("7_toad")]
 position = Vector2(1330, 640)
+scale = Vector2(1.6800196, 1.6800196)
 
 [node name="Player" parent="." unique_id=1287568524 instance=ExtResource("1_player")]
 position = Vector2(-42, 640)

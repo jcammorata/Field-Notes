@@ -26,7 +26,7 @@ Every image in steps 2 and 4 follows these rules, the same as the naturalist's, 
 - **No effects.** No glow, halo, drop shadow, ground shadow, blur, texture or noise. Anything see-through or glowing, such as a bubble, a glow or a sparkle, is made by the game, so it can move and takes the scene's light.
 - **Side view, facing right, light from the upper left.** A head may turn toward the viewer if the design calls for it, as the Bubble Toad's does, but every image keeps the same angle.
 - **Flat background:** solid `#00FF00`, another flat color the creature never uses, or transparent. No ground or scenery.
-- **One design.** Attach the design concepts when making the model sheet, and the approved model sheet when making every image after it.
+- **One design.** When making the model sheet, attach the design concepts plus `docs/references/naturalist-style-reference.png`, the kid's finished art, as a style example, so every creature matches the kid's lines and shading. Attach the approved model sheet when making every image after it.
 - **No text,** except a small number under each pose or head.
 
 ## Step 2: the concept pack
@@ -37,7 +37,9 @@ The pack has three kinds of image. They're references, not game art, so they sta
 | --- | --- | --- |
 | Model sheet | The whole creature in its rest pose, with every limb and feature visible and nothing cropped or hidden. If it has more than one body state (the toad's deflated and inflated), one pose per state, side by side at one scale. | The design and proportions every part is fitted to, where the joints go, and the creature's size in the game |
 | Expression sheet | The head alone in each expression its reactions need, all at one size and angle, in a grid. Only for creatures whose face acts. | Which face pieces to cut, and how they combine |
-| Key pose sheets | One sheet per group of reactions: 3–7 full-body poses in order from left to right, at the model sheet's scale, numbered | The key poses of each animation |
+| Key pose sheets | One sheet per group of reactions: 3–7 full-body poses, numbered in order, two to four to a row, at the model sheet's scale | The key poses of each animation |
+
+**Ask for one head that never changes.** If the expression sheet's prompt says that only the eyes, lids, mouth and lips change from head to head, and the heads come out identical everywhere else, the sheet is also a parts sheet. I cut the head and the face swaps straight from it, so no separate head or face sheet is needed. The Bubble Toad's sheet worked this way. Such a sheet goes in the creature's `source/` folder, and it stays a PNG so the heads keep lining up.
 
 A creature's reactions decide which expressions and poses it needs. `creature.gd` plays `idle`, `curious`, `tell`, `refuse` and `eat`, and rules add their own, such as Bouncy's `squish` and `bounce`. The creature's spec lists them all.
 
@@ -79,11 +81,17 @@ What I do with the parts:
 2. **Cut** each part into its own SVG picture in `rig/`.
 3. **Make lighting maps:** a normal map for each picture, made from its outline, so the scene's lights shade it as if it were rounded.
 4. **Rig it** in the creature's scene, under `Facing/Visual`: a Skeleton2D with its bones, and one Polygon2D layer per picture bound to the bones. Swaps are extra layers, hidden at rest.
-5. **Add game-drawn effects:** shaders, lights and particles for what the art leaves out.
+5. **Add game-drawn effects:** shaders, lights and particles for what the art leaves out, and parts that must stretch or aim, such as a tongue drawn by code from its picture, or pupils that code slides behind the eye pictures. Floppy parts, such as ear flaps, are swung by code on springs around their animated pose.
 6. **Animate** a first pass from the key poses, named the way `creature.gd` and the rules play them.
 7. **Check** everything in Godot's own renderer, at close zoom and at game size.
 
-The tools in `tools/naturalist_rig/` were written for the kid, with his parts, bones and poses built into them. With the Bubble Toad I'll turn them into shared tools that read one config file per creature, so a new creature needs a config and its art, not new code.
+Where a limb lies over a body part with no line between them, as the toad's hind foot does over its haunch, the tools draw four layers: the whole part, the whole limb, the part's inside without its outline (hiding the limb's outline wherever it overlaps the part), and the limb's inside without its outline on top. The limb's outline then disappears exactly where it overlaps the part, in any pose, so its art needs no changes.
+
+A floppy part, such as the toad's ear flaps, keeps its root anchored where it grows from the body and bends out from there. Turned stiffly about one point, its root would slide over the head, or the far end of a long root would lift off the head or push out past it. The tools skin it to both bones instead: by its root it stays with the head, farther out it swings with its own bone, and it bends in between. And a part cut out of a picture takes its whole outline with it, soft edge included. Otherwise a faint line of that outline stays behind on whatever was under it, and shows when the part moves.
+
+The shared tools in `tools/creature_rig/` do steps 2 to 6 above from one config file per creature, plus an animation file for step 6; its README says how. A new creature needs those two files and its art, not new tools. The Bubble Toad's are `bubble_toad.py` and `bubble_toad_anim.py`. The kid's older tools, with his parts built in, stay in `tools/naturalist_rig/`.
+
+The rig goes in a scene of its own (`scenes/creatures/<creature>_rig.tscn`), which the creature's scene instances, so rebuilding the rig never touches the creature's rules or animations. The rig tool refuses to rebuild a rig scene that was changed in the editor, so your nudges are never lost by accident.
 
 ## Step 6: review
 
@@ -107,10 +115,12 @@ Folder names use underscores inside the game project (`bubble_toad`) and hyphens
 
 > 2D game creature art for a side-view cutout rig, the same creature, design and colors as the reference images, clean crisp cartoon line art, uniform dark brown outline, flat cel shading with one shadow tone and one highlight tone per color, hard edges, light from the upper left, no texture, no brush strokes, no glow, no drop shadow, no ground, plain solid #00FF00 background
 
+For full worked examples, see the Bubble Toad's prompts in [its spec](creatures/bubble-toad.md#prompts). They use the detailed form that worked best with your tool for the kid's parts: each one gives every attached image's role, says what to keep and what to change, and lists everything to leave out.
+
 **Patterns** (each creature's spec fills them in):
 - Model sheet: `[style block]. A model sheet of [creature]: [poses], side by side at the same scale, not touching. [view]. The whole creature visible, nothing cropped or hidden.`
 - Expression sheet: `[style block]. An expression sheet of [creature]'s head only, [n] heads in a grid, all the same size and angle as the model sheet: [expressions]. A small number under each head.`
-- Key pose sheet: `[style block]. An animation key pose sheet of [creature] [doing what]: [n] full-body poses in order from left to right, same scale as the model sheet, not touching: [poses]. A small number under each pose.`
+- Key pose sheet: `[style block]. An animation key pose sheet of [creature] [doing what]: [n] full-body poses in rows of two to four, numbered in reading order, same scale as the model sheet, not touching: [poses]. Keep the head at the same angle as the model sheet in every pose. A small number under each pose.` A long, low creature in one long row comes out small. The head keeps its angle because in the rig it's one picture, which can tip but not turn.
 - Parts sheet: `[style block]. A parts sheet for a cutout rig: these separate pieces, spaced apart and not touching, all at the same scale: [parts and notes]. Each piece complete, nothing cropped.`
 
 **Avoid** (if your tool takes a negative prompt): blur, soft edges, glow, halo, bloom, noise, paper texture, gradient background, shadow, ground, scenery, overlapping parts, cropped parts, extra fingers, text, watermark.

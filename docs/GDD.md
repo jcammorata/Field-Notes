@@ -204,6 +204,8 @@ The only enemies. Kids push blight back with the Use button: a lantern flash, a 
 
 No lives, no game over, no timers. Wrong guesses are logged as progress and retries take seconds. Hints escalate after misses but never give the answer. Younger players get fewer choices and clearer creature tells.
 
+The first tell needs no misses. A hungry creature notices its food the moment the kid brings it into sight: it turns to it with a quick double take, then keeps watching it. Things it doesn't eat get no reaction, so kids can find out by comparing. Stronger tells, such as the Bubble Toad licking its lips, wait for misses.
+
 ## Progression and structure
 
 Knowledge opens the map: kids progress by understanding creatures, not by collecting power-ups.
@@ -245,8 +247,8 @@ Candidate biomes for later worlds: rainforest canopy, coral reef and tide pools,
 The first world's first creature, and the only one in the phase 1 prototype: a grumpy, heavy-lidded orange toad with floppy skin flaps, one buck tooth and a spotted haunch, with a thin, see-through membrane on its back. The concepts are in `references/bubble-toad/`, and the [Bubble Toad art spec](creatures/bubble-toad.md) covers its art.
 
 - **Hungry,** its membrane hangs deflated over its back. A kid who lands on it only gets a squish.
-- **Fed a glowmoth,** it snatches the moth from the kid's hand with its tongue. Then its membrane inflates into a big, shimmering bubble and it floats a little off the ground. Landing on the bubble bounces the kid high.
-- **Size:** small enough for the kid to hop onto from the ground, even inflated and floating.
+- **Fed a glowmoth,** it snatches the moth from the kid's hand with its tongue. Then its membrane inflates into a big, shimmering bubble and it floats a little off the ground. Landing on it then bounces the kid high.
+- **Size:** a little longer than the kid is tall. Floating, its bubble rises higher than the kid can jump, so the kid bounces by hopping onto its back.
 
 ## Art and audio direction
 
