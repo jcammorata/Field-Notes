@@ -27,7 +27,7 @@ When I make a design decision in a session, update `docs/GDD.md` to match (and t
 - iOS test builds: an iOS export preset with Export Project Only writes an Xcode project, which the user signs and runs on their iPhone from Xcode (steps in `field-notes-starter/README.md`). iOS export needs Import ETC2 ASTC on and an app icon (placeholder `art/ui/app_icon.png`).
 - Guess-and-test loop: items are `ItemData` resources (`items/*.tres`); `Backpack` and `Journal` are autoloads. The Player's `Interactor` (an Area2D) handles Use: it picks up a `Pickup` (Area2D, physics layer 2) or offers `Backpack.in_hand` to a `Creature`, which picks a reaction from its rule nodes. Creatures start from `scenes/creature.tscn` (CharacterBody2D, `scripts/creature.gd`); each species is an inherited scene in `scenes/creatures/` with its rig, reaction animations (`idle`, `idle_content` once fed, `notice`, `refuse`, `eat`, `inflate` the first time it's fed, `curious`, `tell`, `squish`, `bounce`) and rule nodes from `scripts/rules/` (`Eats`, `Bouncy`). A creature's mood tracks (for the toad: its Float bone, legs, bubble fill and Bouncy area) are keyed only by its idles and its inflate, so reactions never undo a mood. A creature emits `guess_tested`; the Journal listens, and the HUD (`scenes/hud.tscn`, a CanvasLayer on layer 20 that keeps running while paused) listens to the Journal. Opening the journal pauses the game.
 - The kid's hand: `HeldItem` (a Sprite2D on the HandFront bone, `scripts/held_item.gd`) shows `Backpack.in_hand` and runs the item's trips. Picking up plays `pick_up` and sends the old in-hand item into the pack. A bar tap (`Backpack.held`) plays `stow` and swaps. Anything going into the pack arcs to `PackOpening` (a Marker2D on the Torso bone) with a sparkle (`scenes/sparkle.tscn`) and a bounce of the `Flap`. The creature calls `Player.answer_offer()` so the kid plays `offer_accepted` or `offer_rejected`.
-- Journal and hints: tapping a creature's "?" emits `spotted`; the Journal emits `page_requested` and the page opens. Each creature's page lists its questions (from its rules: Eats asks "What does it eat?"), its hint once unlocked, and its stamped ideas. While hungry, a creature turns to its food and plays `notice` the moment the food comes into sight (pulled out, picked up or carried near; once each time it appears). It counts `misses`. From 2 it plays `tell` when its food is near; from 4 the Journal unlocks its `journal_hint` (`hint_unlocked`), and the journal button glows. Stamps fly into the journal button, and the first stamp opens the journal once.
+- Journal and hints: tapping a creature's "?" emits `spotted`; the Journal emits `page_requested` and the page opens at that creature. Each creature gets a two-page spread (`JournalPage` in `hud.tscn`). On the left are `SketchPad`s for the kid's name for it and a drawing. On the right are its questions (from its rules: Eats asks "What does it eat?"), each with a `GuessCard` for every item the kid has found (`Journal.found`). Tapping a card circles it as the kid's guess (`Journal.guesses`), and its stamp lands on it once tested. Below come its hint once unlocked and a notes pad. Kids draw and write by finger with `JournalTools` (colors, thin or thick, eraser, undo). The strokes live in `Journal.marks`, in memory only: nothing is saved or sent. While hungry, a creature turns to its food and plays `notice` the moment the food comes into sight (pulled out, picked up or carried near; once each time it appears). It counts `misses`. From 2 it plays `tell` when its food is near; from 4 the Journal unlocks its `journal_hint` (`hint_unlocked`), and the journal button glows. Stamps fly into the journal button, and the first stamp opens the journal once.
 - Physics layers: 1 for solid bodies (world, kid, creatures), 2 for pickups.
 
 ### Architecture conventions
@@ -49,7 +49,7 @@ The Godot project lives in `field-notes-starter/` (open its `project.godot`); th
 art/characters/naturalist/rig/     the rig's pictures (SVG parts cut from source/) and their lighting maps (*_n.png); the other PNGs there are unused placeholders
 art/characters/naturalist/source/  source art made to the spec (vector sheets, fixes, boots, claude_edits/); Godot skips it (.gdignore)
 art/characters/naturalist/parts/   older parts-sheet art, no longer used
-art/ui/                            touch control pictures, the journal button and the app icon (placeholders)
+art/ui/                            touch control pictures, the journal button and its tools' icons, and the app icon (placeholders)
 art/items/                         item pictures (placeholders)
 art/creatures/bubble_toad/rig/     the Bubble Toad's rig pictures and lighting maps, cut by tools/creature_rig/ (the standin_*.svg one folder up are unused)
 art/creatures/bubble_toad/source/  the toad's parts art: expression sheet, E1 head, body-and-legs SVG; Godot skips it (.gdignore)
@@ -82,7 +82,7 @@ scripts/held_item.gd               on the hand bone's HeldItem: the item in hand
 scripts/sparkle.gd                 the sparkle burst; frees itself when done
 scripts/creature.gd, pickup.gd     a creature's reactions; an item in the world
 scripts/rules/                     creature rule nodes: Eats, Bouncy
-scripts/hud/                       the HUD: backpack bar, stamp, journal page and button
+scripts/hud/                       the HUD: backpack bar, stamp, journal page and button, and the journal's sketch pads, drawing tools and guess cards
 ```
 
 `tools/naturalist_rig/` at the repo root rebuilds the rig pictures, their lighting maps, `player.tscn` and its first-pass animations from `source/`. Rebuilding replaces any editor changes to the scene, so check with me first. `tools/creature_rig/` does the same for creatures (see its README): it refuses to rebuild a rig scene changed in the editor, and its `animate` step only replaces animations it wrote.
@@ -117,7 +117,7 @@ Input actions: `move_left`, `move_right`, `jump`, `use`, pressed by the keyboard
 
 ## Current milestone: phase 1, one-screen prototype
 
-Goal: the player, one Bubble Toad, a leaf and a moth, and the guess-and-test loop, nothing else. Gate to move on: kids replay it without being asked.
+Goal: the player, one Bubble Toad, a leaf and a moth, and the guess-and-test loop with a journal kids can draw, write and guess in, nothing else. Gate to move on: kids replay it without being asked.
 
 Next tasks, in order:
 
@@ -127,6 +127,7 @@ Next tasks, in order:
 4. Pick-up: item arcs from hand into the pack (Tween, shrinking), a small CPUParticles2D sparkle, and a one-time bounce of the pack flap. (done: the item in hand goes into the pack when the kid picks up another or swaps from the bar)
 5. A Bubble Toad that reacts to offered items: a leaf gets a sniff and a turned-away head ("Ruled out"), a moth gets eaten ("Confirmed"). (done; the real rig, its first-pass animations, the tongue catch, moving pupils, flopping ear flaps and its shadow while floating are in, awaiting your review)
 6. A minimal journal that records those two stamps. (done)
+7. A journal kids can draw, write and guess in, before the playtest: a spread per creature with a drawing, a name and notes by hand, and guess cards the stamps land on. (done; awaiting your review)
 
 Later phases: systems prototype (3–4 creatures with 3–4 rules each), then a vertical slice of the first world, then full production.
 

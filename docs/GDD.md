@@ -159,6 +159,8 @@ Food chains are part of the science: a kid can offer a glowmoth to a Bubble Toad
 
 The journal has two layers. The game layer records confirmed facts and drives progression. The creative layer is free: drawing with living watercolor, colors caught from the world, sketch mode with an optional tracing outline, naming species, rubbings, pressed specimens and stickers. Wrong guesses stay on the page, crossed out. The game never grades or requires art.
 
+Each creature gets a two-page spread. The left page is the kid's: their drawing of the creature and their own name for it. The right page holds its questions, each with a card for everything the kid has found, then lines for notes. Before testing, kids can circle the card they think is right. When they test it, the stamp lands on that card, so their prediction stays beside the result. Kids write by hand with a finger, never by typing.
+
 ### Backpack and building
 
 Kids gather materials in the worlds, combine them, and build at the treehouse workbench. Every build opens something.
@@ -358,12 +360,12 @@ The game is 2D. Characters are cutout rigs: separately drawn parts bound to a sk
 
 Build in four phases, and don't move on until real kids' play passes each gate.
 
-1. **One-screen prototype:** the player, one Bubble Toad, a leaf and a moth; the guess-and-test loop and nothing else. *Gate: kids replay it without being asked.*
+1. **One-screen prototype:** the player, one Bubble Toad, a leaf and a moth; the guess-and-test loop, with a journal kids can draw, write and guess in, and nothing else. *Gate: kids replay it without being asked.*
 2. **Systems prototype:** 3–4 creatures with 3–4 rules each, journal stamps and the mistake loop. *Gate: playtesters find unplanned interactions.*
 3. **Vertical slice:** the first world polished end to end (journal, backpack, one build, one treehouse room, blight); doubles as the demo and the pitch. *Gate: ready to pitch or release as a demo.*
 4. **Full production:** remaining worlds, the finale and polish, then launch on iOS and Android.
 
-Before phase 1, Godot's official "Your first 2D game" tutorial covers the scenes, scripts and signals the prototype needs. The journal's creative tools and the treehouse wait until the guess-and-test loop is fun on its own.
+Before phase 1, Godot's official "Your first 2D game" tutorial covers the scenes, scripts and signals the prototype needs. A first version of the journal's creative layer comes into phase 1, so the playtest shows whether kids use it: drawing, naming and notes by hand, and circling a guess before testing. The rest of its creative tools and the treehouse wait until the guess-and-test loop is fun on its own.
 
 ## Open questions
 

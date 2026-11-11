@@ -1,10 +1,14 @@
 extends Node
-## The game layer of the field journal (an autoload, so the whole game
-## shares it). Each creature the kid meets gets a page with its open
-## questions (such as "What does it eat?") and every idea tested on it,
-## confirmed or ruled out. Creatures announce what happens with their
-## signals; the journal listens to every creature that enters the game, and
-## the HUD listens to the journal.
+## The field journal (an autoload, so the whole game shares it). Each
+## creature the kid meets gets a page with its open questions (such as "What
+## does it eat?") and every idea tested on it, confirmed or ruled out. That's
+## the game layer. The kid's own layer sits beside it: a drawing of the
+## creature, a name for it and notes, all by hand, and the guesses the kid
+## marks before testing. Creatures announce what happens with their signals;
+## the journal listens to every creature that enters the game, and the HUD
+## listens to the journal.
+##
+## Everything here lives only while the game runs: nothing is saved or sent.
 
 ## Sent when a new result is written down.
 signal stamped(entry: JournalEntry)
@@ -23,6 +27,14 @@ var questions := {}
 var hints := {}
 ## Results the kid hasn't looked at yet; the journal button shows a dot.
 var unread := 0
+## The kid's own marks on each page, as SketchPad strokes:
+## creature -> area (&"drawing", &"name" or &"notes") -> its strokes.
+var marks := {}
+## The kid's guesses: creature -> fact -> the items they think are right.
+var guesses := {}
+## Every kind of item the kid has found, in the order found. Each becomes a
+## card the kid can guess with on a creature's page.
+var found: Array[ItemData] = []
 
 
 func _ready() -> void:
@@ -30,11 +42,49 @@ func _ready() -> void:
 	# When the game starts, the first scene enters before this runs, so its
 	# creatures have already been added: look through what's there too.
 	_watch_tree(get_tree().root)
+	Backpack.changed.connect(_on_backpack_changed)
+	_on_backpack_changed()   # anything already carried counts as found
 
 
 ## Marks everything as seen, when the kid opens the journal.
 func mark_read() -> void:
 	unread = 0
+
+
+## The strokes the kid has drawn in one area of a creature's page. The array
+## is the journal's own, so a sketch pad can add to it and take from it.
+func marks_for(creature: String, area: StringName) -> Array:
+	var page: Dictionary = marks.get_or_add(creature, {})
+	return page.get_or_add(area, [])
+
+
+## Whether the kid has marked this item as a guess for one of a creature's questions.
+func is_guessed(creature: String, fact: StringName, item: ItemData) -> bool:
+	return (guesses.get(creature, {}) as Dictionary).get(fact, []).has(item)
+
+
+## Marks or unmarks an item as the kid's guess.
+func set_guess(creature: String, fact: StringName, item: ItemData, guessed: bool) -> void:
+	var page: Dictionary = guesses.get_or_add(creature, {})
+	var picked: Array = page.get_or_add(fact, [])
+	if guessed and not picked.has(item):
+		picked.append(item)
+	elif not guessed:
+		picked.erase(item)
+
+
+## What testing an item on a creature showed: the entry, or null if it's untested.
+func result_of(creature: String, fact: StringName, item: ItemData) -> JournalEntry:
+	for entry in entries:
+		if entry.creature == creature and entry.fact == fact and entry.item == item:
+			return entry
+	return null
+
+
+func _on_backpack_changed() -> void:
+	for item in Backpack.items:
+		if not found.has(item):
+			found.append(item)
 
 
 func _watch_tree(node: Node) -> void:
