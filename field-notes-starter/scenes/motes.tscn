@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_dot"]
+offsets = PackedFloat32Array(0, 0.22, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dot"]
+gradient = SubResource("Gradient_dot")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_brightness"]
+colors = PackedColorArray(1, 1, 1, 0.3, 1, 1, 1, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+blend_mode = 1
+light_mode = 1
+
+[node name="Motes" type="CPUParticles2D"]
+material = SubResource("CanvasItemMaterial_glow")
+amount = 60
+lifetime = 10.0
+preprocess = 10.0
+randomness = 0.2
+lifetime_randomness = 0.4
+local_coords = true
+texture = SubResource("GradientTexture2D_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(640, 360)
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 2.5)
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.12
+scale_amount_max = 0.3
+color = Color(0.92, 0.98, 1, 0.85)
+color_ramp = SubResource("Gradient_fade")
+color_initial_ramp = SubResource("Gradient_brightness")
