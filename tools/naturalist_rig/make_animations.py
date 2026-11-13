@@ -1,5 +1,5 @@
 """Writes the naturalist's first-pass animations into player.tscn: RESET, idle,
-walk, jump, fall, offer (and its answers), pick_up and stow, posed from the key
+walk, jump, fall, offer (and its answers), pick_up, stow and slap, posed from the key
 pose sheets (naturalist_poses.py).
 
 Every animation keys the same tracks (bone rotations, the Hips position, the
@@ -16,8 +16,9 @@ the repo root:
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from naturalist_poses import (JUMP, OFFER, OFFER_ACCEPTED, OFFER_REJECTED, PATH, PICK_BEND, STANDING, STOW, SWAPS,
-                              hips_position, walk_length, walk_poses)
+from naturalist_poses import (JUMP, OFFER, OFFER_ACCEPTED, OFFER_REJECTED, PATH, PICK_BEND, SLAP_FOLLOW,
+                              SLAP_HIT, SLAP_START, SLAP_WINDUP, STANDING, STOW, SWAPS, hips_position, walk_length,
+                              walk_poses)
 
 ROT = ["Torso", "Head", "UpperArmFront", "ForearmFront", "HandFront", "UpperArmBack", "ForearmBack", "HandBack",
        "ThighFront", "ShinFront", "FootFront", "ThighBack", "ShinBack", "FootBack"]
@@ -122,6 +123,11 @@ def animations():
                                                          (0.6, STANDING)], interp=1, transition=-1.6)
     # reach back to the pack and return; the swap happens at 0.2 s
     anims["stow"] = animation("stow", 0.6, False, [(0.0, STANDING), (0.2, STOW), (0.4, STOW), (0.6, STANDING)],
+                              interp=1, transition=-1.6)
+    # swing back, the hand lands at 0.2 s (player.gd's SLAP_HIT), follow
+    # through, and back to standing
+    anims["slap"] = animation("slap", 0.62, False, [(0.0, SLAP_START), (0.13, SLAP_WINDUP), (0.2, SLAP_HIT),
+                                                    (0.32, SLAP_FOLLOW), (0.62, STANDING)],
                               interp=1, transition=-1.6)
     return anims
 

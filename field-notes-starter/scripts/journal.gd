@@ -14,8 +14,25 @@ extends Node
 signal stamped(entry: JournalEntry)
 ## Sent when a page should open, such as after the kid taps a creature's "?".
 signal page_requested(creature: String)
+## Sent the first time the kid taps a creature's "?": its page starts, and
+## the HUD shows its name off (NameReveal) before opening the page.
+signal met(creature: Creature)
+## Sent when the kid stamps a creature's page "Discovered".
+signal discovered(creature: String)
 ## Sent when a creature's hint appears on its page, after four wrong offers.
 signal hint_unlocked(creature: String)
+## Sent when a new kind of thing gets a card. from is where on screen the kid
+## met it (a glowmoth they tapped), for its card's flight into the journal
+## button, or Vector2.INF for an item picked up (that goes into the pack).
+signal found_new(thing: ItemData, from: Vector2)
+
+## How many scratch pages the scratch tab has, each a two-page spread.
+const SCRATCH_PAGES := 5
+## How much ink a name or a picture needs to count toward discovering a
+## creature: the total length of its strokes, in px. Any real try counts, and
+## what it looks like is never judged.
+const NAME_INK := 40.0
+const PICTURE_INK := 150.0
 
 ## Every result so far, oldest first.
 var entries: Array[JournalEntry] = []
@@ -23,6 +40,8 @@ var entries: Array[JournalEntry] = []
 var pages: Array[String] = []
 ## Each creature's open questions, such as [&"eats"].
 var questions := {}
+## Each creature's sign in the ancients' writing, from the creature, for its page.
+var symbols := {}
 ## Each creature's hint, once it has appeared.
 var hints := {}
 ## Results the kid hasn't looked at yet; the journal button shows a dot.
@@ -30,10 +49,23 @@ var unread := 0
 ## The kid's own marks on each page, as SketchPad strokes:
 ## creature -> area (&"drawing", &"name" or &"notes") -> its strokes.
 var marks := {}
+## The kid's scratch pages, free for anything: page (0 to SCRATCH_PAGES - 1)
+## -> side (&"left" or &"right") -> its strokes.
+var scratch := {}
+## The kid's own name, written by finger on the journal's first page ("This
+## journal belongs to"), as strokes; the ThoughtBox shows it above thoughts.
+var owner_name: Array = []
+## Creatures whose name has been shown off: the reveal when the kid first
+## taps their "?", or their page's title writing itself in.
+var introduced: Array[String] = []
+## Creatures the kid has stamped "Discovered", in order.
+var discoveries: Array[String] = []
 ## The kid's guesses: creature -> fact -> the items they think are right.
 var guesses := {}
-## Every kind of item the kid has found, in the order found. Each becomes a
-## card the kid can guess with on a creature's page.
+## Every kind of thing the kid has found, in the order found: items picked
+## up, and small creatures the kid has met that others might eat (glowmoths,
+## once the kid taps one or they follow the lantern). Each becomes a card the
+## kid can guess with on a creature's page.
 var found: Array[ItemData] = []
 
 
@@ -56,6 +88,51 @@ func mark_read() -> void:
 func marks_for(creature: String, area: StringName) -> Array:
 	var page: Dictionary = marks.get_or_add(creature, {})
 	return page.get_or_add(area, [])
+
+
+## The strokes on one side of a scratch page, as marks_for() gives a creature's.
+func scratch_for(page: int, side: StringName) -> Array:
+	var sheet: Dictionary = scratch.get_or_add(page, {})
+	return sheet.get_or_add(side, [])
+
+
+## The steps to discovering a creature, each done or not: a name for it
+## (&"name"), a picture of it (&"picture"), and every question on its page
+## answered (&"facts": for the Bubble Toad, what it eats).
+func discovery_steps(creature: String) -> Dictionary:
+	var answered: bool = questions.get(creature, []).all(func(fact: StringName) -> bool:
+		return entries.any(func(entry: JournalEntry) -> bool:
+			return entry.creature == creature and entry.fact == fact and entry.confirmed))
+	return {
+		&"name": ink(creature, &"name") >= NAME_INK,
+		&"picture": ink(creature, &"drawing") >= PICTURE_INK,
+		&"facts": answered,
+	}
+
+
+## Whether every step is done, so the kid can stamp the page "Discovered".
+func can_discover(creature: String) -> bool:
+	if not pages.has(creature) or discoveries.has(creature):
+		return false
+	return discovery_steps(creature).values().all(func(done: bool) -> bool: return done)
+
+
+## The kid stamps a creature's page "Discovered", once every step is done.
+func discover(creature: String) -> void:
+	if can_discover(creature):
+		discoveries.append(creature)
+		discovered.emit(creature)
+
+
+## How much the kid has drawn or written in one area of a creature's page:
+## the total length of its strokes, in px.
+func ink(creature: String, area: StringName) -> float:
+	var total := 0.0
+	for stroke: Dictionary in marks_for(creature, area):
+		var points: PackedVector2Array = stroke.points
+		for i in points.size() - 1:
+			total += points[i].distance_to(points[i + 1])
+	return total
 
 
 ## Whether the kid has marked this item as a guess for one of a creature's questions.
@@ -81,10 +158,18 @@ func result_of(creature: String, fact: StringName, item: ItemData) -> JournalEnt
 	return null
 
 
+## Adds a kind of thing to the cards, once: an item picked up, or a creature
+## the kid has met that others might eat, such as a glowmoth. from: where on
+## screen the kid met it, if it wasn't picked up.
+func find(thing: ItemData, from := Vector2.INF) -> void:
+	if thing and not found.has(thing):
+		found.append(thing)
+		found_new.emit(thing, from)
+
+
 func _on_backpack_changed() -> void:
 	for item in Backpack.items:
-		if not found.has(item):
-			found.append(item)
+		find(item)
 
 
 func _watch_tree(node: Node) -> void:
@@ -101,18 +186,25 @@ func _on_node_added(node: Node) -> void:
 
 
 func _on_spotted(creature: Creature) -> void:
-	_add_page(creature)
-	page_requested.emit(creature.display_name)
+	if _add_page(creature):
+		met.emit(creature)   # the HUD shows its name off, then opens the page
+	else:
+		page_requested.emit(creature.display_name)
 
 
-func _add_page(creature: Creature) -> void:
-	if not pages.has(creature.display_name):
-		pages.append(creature.display_name)
-		questions[creature.display_name] = creature.facts()
+## Starts a creature's page, unless it has one. Returns true if it's new.
+func _add_page(creature: Creature) -> bool:
+	if pages.has(creature.display_name):
+		return false
+	pages.append(creature.display_name)
+	questions[creature.display_name] = creature.facts()
+	symbols[creature.display_name] = creature.symbol
+	return true
 
 
 func _on_guess_tested(creature: Creature, fact: StringName, item: ItemData, confirmed: bool) -> void:
 	_add_page(creature)
+	find(item)   # whatever was tested has a card for its stamp to land on
 	var name := creature.display_name
 	# After four wrong offers, the page gets the creature's hint.
 	if not confirmed and creature.misses >= 4 and creature.journal_hint != "" and not hints.has(name):

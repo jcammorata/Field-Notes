@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/gaze.gd" id="10_gaze"]
 [ext_resource type="Script" path="res://scripts/flop.gd" id="11_flop"]
 [ext_resource type="Script" path="res://scripts/ground_shadow.gd" id="12_shadow"]
+[ext_resource type="Texture2D" uid="uid://b3ahxdmwguiuu" path="res://art/creatures/bubble_toad/symbol.svg" id="13_symbol"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wjf24"]
 size = Vector2(112, 44)
@@ -4770,7 +4771,10 @@ _data = {
 
 [node name="BubbleToad" node_paths=PackedStringArray("tongue", "gaze") instance=ExtResource("1_base")]
 display_name = "Bubble Toad"
+symbol = ExtResource("13_symbol")
 journal_hint = "It keeps watching anything that glows."
+tell_range = 360.0
+question_rise = 42.0
 offer_distance = 200.0
 tongue = NodePath("Facing/Visual/Rig/TongueArt")
 gaze = NodePath("Gaze")
@@ -4802,6 +4806,7 @@ foods = Array[ExtResource("6_dmrsi")]([ExtResource("7_nq7wp")])
 [node name="Bouncy" type="Area2D" parent="." unique_id=352232468]
 collision_layer = 0
 script = ExtResource("8_iun8c")
+launch_speed = 1100.0
 
 [node name="Shape" type="CollisionShape2D" parent="Bouncy" unique_id=1430602428]
 position = Vector2(0, -49)

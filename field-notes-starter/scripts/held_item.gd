@@ -1,16 +1,24 @@
 class_name HeldItem
 extends Sprite2D
 ## The item in the kid's hand: the one the kid will offer. It also runs the
-## item's trips in and out of the pack. Picking something up puts what was in
-## hand into the pack, and choosing another item in the backpack bar swaps
-## them. Whatever goes into the pack arcs in, shrinking, with a sparkle and a
-## bounce of the pack's flap.
+## item's trips in and out of the pack, and onto things in the world (put).
+## Picking something up puts what was in hand into the pack first. Choosing
+## another item (from the hand bubble's front pocket, keys 1 to 3, or the
+## open pack) swaps them, and putting it away (a tap on the hand bubble, or
+## Q) leaves the hand empty. Whatever goes into the pack arcs in, shrinking,
+## with a sparkle and a bounce of the pack's flap. A find that doesn't fit
+## bounces off the pack.
 
 const SPARKLE := preload("res://scenes/sparkle.tscn")
 ## Seconds into the kid's "pick_up" animation when the hand reaches the ground.
 const GRAB_TIME := 0.25
 ## Seconds into the kid's "stow" animation when the hand reaches the pack.
 const STOW_TIME := 0.2
+## Seconds into the kid's "offer" animation when the arm is out, for laying
+## an item on something.
+const PUT_TIME := 0.25
+## How big the item in hand is in the world, for the pictures that fly from it.
+const HAND_SCALE := 0.27
 
 @onready var _kid: Player = owner
 @onready var _pack: Node2D = owner.get_node("Facing/Rig/Skeleton/Hips/Torso/PackOpening")
@@ -27,27 +35,72 @@ func _ready() -> void:
 
 
 ## Picks up an item lying in the world: the kid bends down for it, and
-## whatever was in hand goes into the pack first.
+## whatever was in hand goes into the pack first. With no room in the pack,
+## it hops up, bounces off the pack and drops back where it lay.
 func pick_up(pickup: Pickup) -> void:
-	if _busy or Backpack.is_full() or pickup.item == null:
+	if _busy or pickup.item == null:
 		return
 	_busy = true
 	var item := pickup.item
 	_kid.start_action(&"pick_up", pickup.global_position)
-	if Backpack.in_hand:
-		_into_pack(Backpack.in_hand)   # runs alongside the bend
-	texture = null
-	await get_tree().create_timer(GRAB_TIME, false).timeout
-	_sparkle(pickup.global_position)
-	await pickup.collect(self)
-	Backpack.add(item)
-	texture = item.icon
+	if Backpack.fits(item):
+		if Backpack.in_hand:
+			_into_pack(Backpack.in_hand)   # runs alongside the bend
+		texture = null
+		await get_tree().create_timer(GRAB_TIME, false).timeout
+		_sparkle(pickup.global_position)
+		await pickup.collect(self)
+		Backpack.add(item)
+		texture = item.icon
+	else:
+		await get_tree().create_timer(GRAB_TIME, false).timeout
+		Backpack.add(item)   # it doesn't fit, so this tells the backpack button
+		await pickup.bounce_off(_pack)
 	await _rest_of_action()
 	_busy = false
 
 
-## The bar put another item in hand: the kid reaches back to the pack, puts
-## the old one in and takes the new one out.
+## Lays the item in hand on something in the world, such as a leaf over the
+## glow flower: the kid holds it out and it arcs over, growing to the size of
+## `onto` (a picture that shows it there), and leaves the backpack. Returns
+## true once it's there, while the kid's arm is still coming back, or false
+## if the hand is busy. With more of them in the pack, the hand keeps one.
+func put(item: ItemData, onto: Node2D) -> bool:
+	if _busy or item == null:
+		return false
+	_busy = true
+	_kid.start_action(&"offer", onto.global_position)
+	await get_tree().create_timer(PUT_TIME, false).timeout
+	texture = null
+	await _fly(item, global_position, onto, 0.3, HAND_SCALE, onto.global_scale.x)
+	Backpack.remove(item)
+	_finish_put()   # not waited for: the arm comes back while the flower shuts
+	return true
+
+
+func _finish_put() -> void:
+	await _rest_of_action()
+	_busy = false
+	_sync()
+
+
+## Q (or a tap on the hand bubble) puts the item in hand away; 1 to 3 (or the
+## bubble's fan) hold what's in the front pocket.
+func _unhandled_input(event: InputEvent) -> void:
+	if _busy or _kid.is_acting():
+		return
+	if event.is_action_pressed("stow"):
+		Backpack.put_away()
+		return
+	for i in Backpack.FRONT:
+		if event.is_action_pressed("pocket_%d" % (i + 1)):
+			Backpack.hold(Backpack.pockets[i])
+			return
+
+
+## Another item went in hand, or the hand was emptied (item is null): the kid
+## reaches back to the pack, puts the old one in and takes the new one out, a
+## quick, small move.
 func _on_held(item: ItemData, previous: ItemData) -> void:
 	if _busy or _kid.is_acting():
 		_sync()
@@ -58,8 +111,9 @@ func _on_held(item: ItemData, previous: ItemData) -> void:
 	if previous:
 		texture = null
 		await _into_pack(previous)
-	await _fly(item, _pack.global_position, self, 0.2, 0.1, 0.27)
-	texture = item.icon
+	if item:
+		await _fly(item, _pack.global_position, self, 0.2, 0.1, 0.27)
+		texture = item.icon
 	await _rest_of_action()
 	_busy = false
 	_sync()
@@ -67,16 +121,13 @@ func _on_held(item: ItemData, previous: ItemData) -> void:
 
 ## Waits for the kid's action animation to finish, then frees the kid.
 func _rest_of_action() -> void:
-	var rest := _kid.anim.current_animation_length - _kid.anim.current_animation_position
-	if rest > 0.0:
-		await get_tree().create_timer(rest, false).timeout
-	_kid.end_action()
+	await _kid.finish_action()
 
 
 ## Arcs an item from the hand into the pack, shrinking, then a sparkle and a
 ## bounce of the flap.
 func _into_pack(item: ItemData) -> void:
-	await _fly(item, global_position, _pack, 0.32, 0.27, 0.08)
+	await _fly(item, global_position, _pack, 0.32, HAND_SCALE, 0.08)
 	_sparkle(_pack.global_position)
 	_bounce_flap()
 

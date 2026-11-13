@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="190" viewBox="0 0 120 190">
+  <!-- Placeholder: the glow flower's stem and leaves. Its base is the bottom middle. -->
+  <path d="M 60 190 C 66 150 50 112 57 72 C 61 48 60 30 60 14" fill="none" stroke="#211a15" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 60 190 C 66 150 50 112 57 72 C 61 48 60 30 60 14" fill="none" stroke="#4f8a3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 55 124 C 38 104 14 106 6 120 C 20 136 42 136 55 124 Z" fill="#5f9b48" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 50 124 C 38 119 26 118 14 121" fill="none" stroke="#a9d77f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 62 156 C 80 138 104 141 113 152 C 99 167 78 168 62 156 Z" fill="#5f9b48" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 67 156 C 80 152 93 151 105 153" fill="none" stroke="#a9d77f" stroke-width="3" stroke-linecap="round"/>
+</svg>

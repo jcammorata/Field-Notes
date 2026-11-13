@@ -49,6 +49,19 @@ func collect(hand: Node2D) -> void:
 	queue_free()
 
 
+## The kid's pack has no room for it: it hops toward the pack, bounces off
+## and lands back where it lay.
+func bounce_off(pack: Node2D) -> void:
+	var start := global_position
+	var tween := create_tween()
+	tween.tween_method(func(t: float) -> void:
+		global_position = start.lerp(pack.global_position, 0.75 * t)
+		scale = Vector2.ONE * lerpf(1.0, 0.85, t), 0.0, 1.0, 0.16).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "global_position", start, 0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(self, "scale", Vector2.ONE, 0.25)
+	await tween.finished
+
+
 func _set_bob(value: float) -> void:
 	_bob = value
 	queue_redraw()

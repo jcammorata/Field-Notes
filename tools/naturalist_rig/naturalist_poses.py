@@ -4,7 +4,9 @@ A pose is a dict of bone rotations in radians, added to the rest pose.
 Positive turns clockwise on screen, so for the right-facing kid: arms and legs
 swing back with +, forward with -; knees bend +, elbows bend -; feet + point
 the toes down. Other keys:
-  swaps   swap pictures to show ("fist", "open", "blink", "stream")
+  swaps   swap pictures to show ("fist", "open", "blink"; "stream", the scarf's
+          old streaming picture, is no longer used: scripts/scarf_ribbon.gd moves
+          the scarf's tail)
   hips    Hips position; otherwise ground poses rest on the lowest boot point,
           and air poses lift the Hips by dy
   scale   the Rig's scale, for squash and stretch
@@ -110,7 +112,7 @@ def walk_poses():
     poses = []
     for k in range(8):
         hips = (0.0, HIPS_Y[k % 4])
-        p = dict(swaps=["fist", "stream"], hips=hips, **UPPER[k % 4], **ARMS[k])
+        p = dict(swaps=["fist"], hips=hips, **UPPER[k % 4], **ARMS[k])
         for side, phase in (("Front", k), ("Back", (k + 4) % 8)):
             if phase <= 4:
                 p.update(leg_ik(side, hips, *STANCE[phase]))
@@ -125,7 +127,7 @@ def walk_length():
     return round(8 * STEP * GAME_SCALE / WALK_SPEED, 3)
 
 
-AIR = dict(swaps=["open", "stream"], arm_on_top=True)   # the near arm draws above the head
+AIR = dict(swaps=["open"], arm_on_top=True)   # the near arm draws above the head
 JUMP = {
     "launch": dict(AIR, dy=-25, Torso=0.42, Head=-0.3, UpperArmFront=-2.1, ForearmFront=0.05, HandFront=-0.3,
                    UpperArmBack=0.8, ForearmBack=-0.2, ThighFront=0.15, ShinFront=0.25, FootFront=0.9,
@@ -168,3 +170,17 @@ PICK_BEND = dict(crouch(-285.0, -10.0, -175.0), swaps=["open"], Torso=0.75, Head
 # pack round): the near arm reaches back over the shoulder strap to the pack.
 STOW = dict(hips=REST_HIPS, swaps=["open"], Torso=-0.08, Head=-0.05, UpperArmFront=1.75, ForearmFront=-0.6,
             HandFront=0.1)
+
+# Slapping something in front, like a glow flower: a swat. The open near hand
+# swings back behind the hip (leaning back a little), then sweeps forward to
+# land at about chin height, 32 px in front (player.gd's slap() stands the kid
+# so it lands on the thing), wrist bent back so the palm leads. The near arm
+# draws above the head throughout, so the swinging hand stays in front.
+SLAP_START = dict(STANDING, swaps=["open"], arm_on_top=True)
+SLAP_WINDUP = dict(hips=REST_HIPS, swaps=["open"], arm_on_top=True, Torso=-0.12, Head=-0.06, UpperArmFront=1.05,
+                   ForearmFront=-0.55, HandFront=-0.45, UpperArmBack=0.05, ForearmBack=-0.7, scale=[0.98, 1.02])
+SLAP_HIT = dict(hips=REST_HIPS, swaps=["open"], arm_on_top=True, Torso=0.1, Head=-0.1, UpperArmFront=-1.95,
+                ForearmFront=-0.05, HandFront=-0.5, UpperArmBack=0.55, ForearmBack=-0.3, scale=[1.03, 0.97])
+SLAP_FOLLOW = dict(SLAP_HIT, Torso=0.06, Head=-0.06, UpperArmFront=-1.8, ForearmFront=-0.3, HandFront=-0.25,
+                   UpperArmBack=0.45, scale=[1.0, 1.0])
+

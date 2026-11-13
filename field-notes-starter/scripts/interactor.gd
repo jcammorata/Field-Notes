@@ -1,11 +1,9 @@
 extends Area2D
 ## The kid's reach. When Use is pressed, the kid acts on the nearest thing in
-## reach: bends down for an item (held_item.gd runs that), or holds out the
-## item in hand to a creature.
-## With nothing in hand, the creature just looks curious.
-
-## How fast the kid steps back to make room for an offer, in pixels per second.
-const STEP_BACK_SPEED := 360.0
+## reach: bends down for an item (held_item.gd runs that), holds out the item
+## in hand to a creature, or uses a glow flower: a leaf covers it, and
+## otherwise the kid slaps it (glow_flower.gd decides).
+## With nothing in hand, a creature just looks curious.
 
 @onready var _kid: Player = get_parent()
 
@@ -30,6 +28,8 @@ func _physics_process(_delta: float) -> void:
 			_kid.end_action()
 		else:
 			await creature.greet(_kid)
+	elif target is GlowFlower:
+		await (target as GlowFlower).use(_kid)
 	_busy = false
 
 
@@ -43,19 +43,19 @@ func _make_room(creature: Creature) -> void:
 		var gap := creature.offer_distance - absf(_kid.global_position.x - creature.global_position.x)
 		if gap <= 0.0:
 			return
-		var step := minf(gap, STEP_BACK_SPEED * get_physics_process_delta_time())
+		var step := minf(gap, Player.STEP_BACK_SPEED * get_physics_process_delta_time())
 		if _kid.move_and_collide(Vector2(away * step, 0.0)):
 			return   # a wall
 		await get_tree().physics_frame
 
 
-## The pickup or creature in reach that's closest, or null.
+## The pickup, creature or glow flower in reach that's closest, or null.
 func _nearest() -> Node2D:
 	var best: Node2D = null
 	var best_distance := INF
 	var things: Array = get_overlapping_areas() + get_overlapping_bodies()
 	for thing: Node2D in things:
-		if thing is Pickup or thing is Creature:
+		if thing is Pickup or thing is Creature or thing is GlowFlower:
 			var distance := thing.global_position.distance_to(global_position)
 			if distance < best_distance:
 				best = thing

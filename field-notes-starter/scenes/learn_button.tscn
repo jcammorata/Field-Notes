@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://n1b17ym6kwnl"]
+
+[ext_resource type="Script" uid="uid://cv6xjfuf4abtf" path="res://scripts/learn_button.gd" id="1_learn"]
+
+[node name="LearnButton" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_learn")
+
+[node name="Mark" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+theme_override_font_sizes/font_size = 46
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1

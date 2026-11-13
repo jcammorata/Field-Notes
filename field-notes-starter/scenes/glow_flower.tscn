@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://7y3lkvjh66vh"]
+
+[ext_resource type="Script" uid="uid://d0kmdp44v3hkr" path="res://scripts/glow_flower.gd" id="1_flower"]
+[ext_resource type="Script" uid="uid://bsrdmujadlm50" path="res://scripts/glow.gd" id="2_glow"]
+[ext_resource type="Texture2D" uid="uid://2h7175q153f6" path="res://art/world/glow_flower_stem.svg" id="3_stem"]
+[ext_resource type="Texture2D" uid="uid://brare4i24xvml" path="res://art/world/glow_flower_open.svg" id="4_open"]
+[ext_resource type="Texture2D" uid="uid://cacbw0i82npke" path="res://art/world/glow_flower_shut.svg" id="5_shut"]
+[ext_resource type="Script" uid="uid://bym4ewgon06j8" path="res://scripts/item_data.gd" id="6_item"]
+[ext_resource type="Resource" uid="uid://4s1pnyxxemnw" path="res://items/leaf.tres" id="7_leaf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(80, 130)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="GlowFlower" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_flower")
+covers = Array[ExtResource("6_item")]([ExtResource("7_leaf")])
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -65)
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="Stem" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_stem")
+centered = false
+offset = Vector2(-60, -190)
+
+[node name="Head" type="Node2D" parent="."]
+position = Vector2(0, -95)
+
+[node name="Open" type="Sprite2D" parent="Head"]
+texture_filter = 4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_open")
+
+[node name="Shut" type="Sprite2D" parent="Head"]
+visible = false
+texture_filter = 4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_shut")
+
+[node name="Cover" type="Sprite2D" parent="Head"]
+visible = false
+texture_filter = 4
+position = Vector2(1, -13)
+rotation = -0.45
+scale = Vector2(0.56, 0.56)
+
+[node name="Light" type="PointLight2D" parent="Head"]
+color = Color(0.6, 1, 0.92, 1)
+energy = 1.1
+texture = SubResource("GradientTexture2D_glow")
+texture_scale = 3.2
+height = 30.0
+
+[node name="Glow" type="Marker2D" parent="Head"]
+script = ExtResource("2_glow")
+
+[node name="Tap" type="Control" parent="."]
+offset_left = -50.0
+offset_top = -150.0
+offset_right = 50.0
+mouse_default_cursor_shape = 2

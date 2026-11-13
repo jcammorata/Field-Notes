@@ -5,4 +5,6 @@ extends CPUParticles2D
 
 func _ready() -> void:
 	finished.connect(queue_free)
-	emitting = true
+	# Start at the end of the frame: whoever adds it moves it into place first,
+	# so the burst doesn't flash where it was added (the parent's corner).
+	set_deferred(&"emitting", true)

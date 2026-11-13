@@ -5,7 +5,8 @@ extends Button
 ## guess with a pencil circle; tapping again takes the guess back. Once it's
 ## been tested, its stamp lands on it: orange "Confirmed", or blue "Ruled out"
 ## with the picture crossed out. The guess circle stays either way, so the
-## page shows what the kid predicted and what happened.
+## page shows what the kid predicted and what happened. Once the question is
+## answered, the untested cards close (close_guessing).
 
 @export var confirmed_color := Color(0.85, 0.45, 0.1)
 @export var ruled_out_color := Color(0.2, 0.42, 0.75)
@@ -32,6 +33,14 @@ func show_item(new_item: ItemData, is_guessed: bool, tested: JournalEntry) -> vo
 		_stamp.text = "Confirmed" if result.confirmed else "Ruled out"
 		_stamp.modulate = confirmed_color if result.confirmed else ruled_out_color
 	queue_redraw()
+
+
+## Once the question is answered, the cards that weren't tested close: they
+## fade and can't be tapped, but a guess circled on one stays to see.
+func close_guessing(closed: bool) -> void:
+	disabled = closed
+	modulate.a = 0.4 if closed else 1.0
+	mouse_default_cursor_shape = Control.CURSOR_ARROW if closed else Control.CURSOR_POINTING_HAND
 
 
 ## A little bounce when the kid marks or unmarks it.

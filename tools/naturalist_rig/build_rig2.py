@@ -108,8 +108,8 @@ def uid(file):
 
 # The lantern's light: on the Lantern bone at the glass, lighting the kid and the world nearby.
 LANTERN_LIGHT = ('[node name="LanternLight" type="PointLight2D" parent="Facing/Rig/Skeleton/Hips/Torso/Lantern"]\n'
-                 'position = Vector2(0, 140)\ncolor = Color(1, 0.66, 0.3, 1)\nenergy = 0.4\n'
-                 'texture = SubResource("lantern_glow")\ntexture_scale = 4.0\nheight = 12.0\n')
+                 'position = Vector2(0, 140)\ncolor = Color(1, 0.62, 0.28, 1)\nenergy = 1.4\n'
+                 'texture = SubResource("lantern_glow")\ntexture_scale = 14.0\nheight = 12.0\n')
 LANTERN_GLOW = ('[sub_resource type="Gradient" id="lantern_falloff"]\noffsets = PackedFloat32Array(0, 0.3, 1)\n'
                 'colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)\n\n'
                 '[sub_resource type="GradientTexture2D" id="lantern_glow"]\ngradient = SubResource("lantern_falloff")\n'
@@ -168,7 +168,8 @@ tex = sorted({t for _, t, _, _, _ in LAYERS})
 lit = [t for t in tex if os.path.exists(os.path.join(RIG_DIR, t + "_n.png.import"))]
 o = ['[gd_scene format=3 uid="uid://kln8tudhgilg"]\n',
      '[ext_resource type="Script" uid="uid://b6snx2cum8jjk" path="res://scripts/player.gd" id="1_script"]',
-     '[ext_resource type="Script" path="res://scripts/joint_helper.gd" id="2_joint"]']
+     '[ext_resource type="Script" path="res://scripts/joint_helper.gd" id="2_joint"]',
+     '[ext_resource type="Script" path="res://scripts/scarf_ribbon.gd" id="3_scarf"]']
 for t in tex:
     o.append('[ext_resource type="Texture2D" uid="%s" path="res://art/characters/naturalist/rig/%s.svg" id="rig_%s"]' % (uid(t + ".svg"), t, t))
 for t in lit:
@@ -216,6 +217,8 @@ for node, part, rot, target, kind in LAYERS:
     o.append("bones = [" + ", ".join('NodePath("%s"), PackedFloat32Array(%s)' % (b, ", ".join(fmt(w) for w in ws)) for b, ws in bones) + "]")
     if kind[0] == "strip":
         o.append("internal_vertex_count = %d" % (len(uvs) // 3))
+    if node == "ScarfTail":
+        o.append('script = ExtResource("3_scarf")')   # the loose end flows by itself (scarf_ribbon.gd)
     o.append("")
 o.append('[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1979449621]\n')
 o.append('[node name="Camera2D" type="Camera2D" parent="." unique_id=197845224]\nposition = Vector2(0, -120)\nposition_smoothing_enabled = true\n')

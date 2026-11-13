@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dvqd3km4qrd1y"]
+
+[ext_resource type="Script" uid="uid://dvarhgvtb4ab2" path="res://scripts/glowmoth.gd" id="1_moth"]
+[ext_resource type="Script" uid="uid://j3irkl7lysws" path="res://scripts/rules/attracted_by_light.gd" id="2_rule"]
+[ext_resource type="Texture2D" uid="uid://s3wxnf0g83dg" path="res://art/items/glowmoth.svg" id="3_picture"]
+[ext_resource type="Resource" uid="uid://cn645noell7oq" path="res://items/glowmoth.tres" id="4_kind"]
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.4, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 18.0
+
+[node name="Glowmoth" type="Node2D"]
+z_index = 4
+script = ExtResource("1_moth")
+kind = ExtResource("4_kind")
+
+[node name="Picture" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_picture")
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(0.95, 1, 0.62, 1)
+energy = 1.0
+texture = SubResource("GradientTexture2D_glow")
+texture_scale = 2.6
+height = 20.0
+
+[node name="Body" type="Area2D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Body"]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Tap" type="Control" parent="."]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_default_cursor_shape = 2
+
+[node name="AttractedByLight" type="Node" parent="."]
+script = ExtResource("2_rule")

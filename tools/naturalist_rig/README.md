@@ -13,7 +13,7 @@ These scripts rebuild the player's rig pictures, their lighting maps, the scene 
    Each part with an imported lighting map gets a CanvasTexture that pairs the two. The scene also gets the lantern's light, the helper bones at the knees and elbows (with `scripts/joint_helper.gd`), and the swap pictures, hidden.
 5. Add the animations:
    `python3 -I tools/naturalist_rig/make_animations.py field-notes-starter/scenes/player.tscn field-notes-starter/scenes/player.tscn`
-   This writes `RESET`, `idle`, `walk`, `jump`, `fall`, `offer` (with `offer_accepted` and `offer_rejected`), `pick_up` and `stow` from the poses in `naturalist_poses.py`, and refuses a scene that already has animations. To add only the animations a scene doesn't have yet (such as a new pose), put `--add` before the two paths; it never touches animations already there.
+   This writes `RESET`, `idle`, `walk`, `jump`, `fall`, `offer` (with `offer_accepted` and `offer_rejected`), `pick_up`, `stow` and `slap` from the poses in `naturalist_poses.py`, and refuses a scene that already has animations. To add only the animations a scene doesn't have yet (such as a new pose), put `--add` before the two paths; it never touches animations already there.
 
 Step 4 replaces `player.tscn`, including anything changed in the editor and the animations. Part placements live in the `PARTS` table in `make_rig_parts.py`, and bones and layers in `build_rig2.py`. To refresh only the lighting maps after an art change, run step 2 alone. The scene picks up the new maps without a rebuild.
 

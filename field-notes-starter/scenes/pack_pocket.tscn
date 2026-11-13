@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud/pack_pocket.gd" id="1_pocket"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_count"]
+content_margin_left = 9.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9529412, 0.90588236, 0.8117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 12
+
+[node name="PackPocket" type="Control"]
+texture_filter = 4
+custom_minimum_size = Vector2(116, 116)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 116.0
+offset_bottom = 116.0
+pivot_offset = Vector2(58, 58)
+script = ExtResource("1_pocket")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16
+anchor_top = 0.16
+anchor_right = 0.84
+anchor_bottom = 0.84
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -34.0
+offset_top = -34.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_count")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1

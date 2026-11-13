@@ -7,7 +7,15 @@ extends CharacterBody2D
 ## "inflate" the first time it's fed, "curious", "tell", "squish" and
 ## "bounce". Any it lacks are skipped.
 ##
-## Tapping its "?" opens its journal page. While it's hungry it shows a tell:
+## A creature with a tongue also catches living food that comes near while
+## it's hungry, such as a glowmoth following the kid's lantern: a double take,
+## then the tongue snaps it out of the air, and that counts as a test too.
+##
+## Tapping its "?" button (LearnButton) opens its journal page. The button
+## shows how far the kid is with discovering the creature (a name, a picture,
+## what it eats) and pops away once the kid stamps its page "Discovered".
+##
+## While it's hungry it shows a tell:
 ## the moment its food comes into sight it turns to it and plays "notice" (a
 ## quick double take), it keeps turning to look at its food while that's
 ## nearby, and after two wrong offers it also plays "tell" (the Bubble Toad
@@ -19,8 +27,13 @@ signal spotted(creature: Creature)
 ## Sent when the kid tests an idea on it, such as offering a leaf.
 signal guess_tested(creature: Creature, fact: StringName, item: ItemData, confirmed: bool)
 
-## Its name in the journal.
+## Its name in the journal: the ancients' name for it, which the kid can
+## read once they've discovered it.
 @export var display_name := "Creature"
+## Its sign in the ancients' writing, which is its name: white lines the
+## journal tints like a sketch. Its page shows the sign from the first
+## meeting, and the name beside it once it's discovered.
+@export var symbol: Texture2D
 ## How it feels. Rules can depend on it: eating makes a hungry creature
 ## content, and a content Bubble Toad lets the kid bounce on it.
 @export var mood: StringName = &"hungry"
@@ -40,6 +53,12 @@ signal guess_tested(creature: Creature, fact: StringName, item: ItemData, confir
 @export var gaze: Gaze
 ## How near the kid has to be for it to keep an eye on them, in pixels.
 @export var look_range := 700.0
+## How near its mouth living food (a glowmoth) has to come for its tongue to
+## catch it, in pixels. Only a creature with a tongue catches.
+@export var catch_range := 230.0
+## How far its "?" rises once it's fed, in pixels, to clear anything it grows
+## (the Bubble Toad's bubble).
+@export var question_rise := 0.0
 
 @export_group("Hints")
 ## Seconds between tells while it's hungry.
@@ -55,10 +74,10 @@ var misses := 0
 @onready var _facing: Node2D = $Facing
 @onready var _mouth: Node2D = $Facing/Visual/Mouth
 @onready var _anim: AnimationPlayer = $AnimationPlayer
-@onready var _question: Control = $Question
+@onready var _question: LearnButton = $Question
 
 var _busy := false       # in the middle of a reaction
-var _spotted_frame := -1 # a tap can arrive as a click and a touch; act once
+var _progress_clock := 0.0   # counts up to PROGRESS_EVERY
 var _tell_clock := 0.0   # counts up to tell_every
 var _food_in_sight := false   # noticed already; it notices again once the food has been gone a while
 var _food_gone_for := 0.0
@@ -66,28 +85,31 @@ var _food_gone_for := 0.0
 ## Seconds its food must be out of sight before it notices it again, so a kid
 ## stepping in and out of range doesn't set it off over and over.
 const NOTICE_AGAIN_AFTER := 2.0
+## Seconds between looks at the journal, for the "?" button's pips.
+const PROGRESS_EVERY := 0.3
 
 const KID_FACE := Vector2(0.0, -135.0)   # from the kid's feet to their face
 
 
 func _ready() -> void:
 	_play(_idle())
-	_question.gui_input.connect(_on_question_input)
-	# The "?" bobs until the creature is understood.
-	var tween := create_tween().set_loops()
-	var y := _question.position.y
-	tween.tween_property(_question, "position:y", y - 8.0, 0.8).set_trans(Tween.TRANS_SINE)
-	tween.tween_property(_question, "position:y", y, 0.8).set_trans(Tween.TRANS_SINE)
+	_question.pressed.connect(func() -> void: spotted.emit(self))
+	Journal.discovered.connect(_on_discovered)
 
 
 func _process(delta: float) -> void:
 	if gaze:
 		gaze.target = _look_target()
 	_notice_food(delta)
+	_catch_nearby()
 	_tell_clock += delta
 	if _tell_clock >= tell_every:
 		_tell_clock = 0.0
 		_show_tell()
+	_progress_clock += delta
+	if _progress_clock >= PROGRESS_EVERY:
+		_progress_clock = 0.0
+		_show_progress()
 
 
 ## The kinds of idea the kid can test on it, such as [&"eats"].
@@ -120,12 +142,7 @@ func offer(item: ItemData, kid: Player) -> void:
 			await get_tree().create_timer(take_time, false).timeout
 			await _fly_to_mouth(food)
 		kid.answer_offer(true)
-		if _anim.current_animation == &"eat":
-			await _anim.animation_finished
-		mood = &"content"
-		_question.hide()
-		if was_hungry:
-			await _play(&"inflate")
+		await _after_eating(was_hungry)
 	else:
 		misses += 1
 		get_tree().create_timer(refuse_answer_time, false).timeout.connect(kid.answer_offer.bind(false))
@@ -133,6 +150,76 @@ func offer(item: ItemData, kid: Player) -> void:
 	_busy = false
 	_play(_idle())
 	guess_tested.emit(self, &"eats", item, eats)
+
+
+## The food's gone down: the rest of "eat" plays, it's content, and the first
+## time it's fed it plays "inflate".
+func _after_eating(was_hungry: bool) -> void:
+	if _anim.current_animation == &"eat":
+		await _anim.animation_finished
+	mood = &"content"
+	var kid := get_tree().get_first_node_in_group(&"player") as Player
+	if kid:
+		kid.think(&"ate")
+	if question_rise != 0.0:
+		_question.rise(question_rise)
+	if was_hungry:
+		await _play(&"inflate")
+
+
+## While it's hungry, living food that comes near enough gets caught.
+func _catch_nearby() -> void:
+	if _busy or mood != &"hungry" or tongue == null:
+		return
+	var moth := _moth_near_mouth()
+	if moth:
+		_catch(moth)
+
+
+## The glowmoth nearest its mouth within catch_range that it eats, or null.
+func _moth_near_mouth() -> Glowmoth:
+	var best: Glowmoth = null
+	var best_distance := catch_range
+	for node in get_tree().get_nodes_in_group(Glowmoth.GROUP):
+		var moth := node as Glowmoth
+		if moth and _eats(moth.kind):
+			var distance := moth.global_position.distance_to(_mouth.global_position)
+			if distance <= best_distance:
+				best = moth
+				best_distance = distance
+	return best
+
+
+## A double take, then its tongue snaps the moth out of the air. That's a
+## test like an offer, so the journal stamps it.
+func _catch(moth: Glowmoth) -> void:
+	_busy = true
+	var kind := moth.kind
+	moth.hold_still()
+	_face(moth.global_position)
+	await _play(&"notice")
+	var was_hungry := mood == &"hungry"
+	if _anim.has_animation(&"eat"):
+		_anim.play(&"eat")
+	await tongue.catch(moth, moth)   # it waits in the air for the tip, then rides it back
+	await _after_eating(was_hungry)
+	_busy = false
+	_play(_idle())
+	guess_tested.emit(self, &"eats", kind, true)
+
+
+## The "?" button's pips: one for each step to discovering it the kid has
+## done, once it has a page.
+func _show_progress() -> void:
+	if not Journal.pages.has(display_name) or Journal.discoveries.has(display_name):
+		return
+	var steps := Journal.discovery_steps(display_name).values().count(true)
+	_question.show_progress(steps, Journal.can_discover(display_name))
+
+
+func _on_discovered(creature: String) -> void:
+	if creature == display_name:
+		_question.dismiss()
 
 
 ## The kid pressed Use with nothing in hand: a curious look.
@@ -181,7 +268,7 @@ func _play(reaction: StringName) -> void:
 
 
 ## The moment its food comes into sight while it's hungry (pulled out of the
-## backpack, picked up nearby, or carried near), it turns to it and plays
+## backpack, picked up nearby, carried near, or flying near), it turns to it and plays
 ## "notice", once each time the food appears.
 func _notice_food(delta: float) -> void:
 	var food := _nearest_food(tell_range * 1.5) if mood == &"hungry" else Vector2.INF
@@ -225,14 +312,18 @@ func _show_tell() -> void:
 		react(&"tell")
 
 
-## Where its nearest food is, lying in the world or in the kid's hand, or
-## Vector2.INF if none is within reach.
+## Where its nearest food is, lying in the world, in the kid's hand or flying
+## (a glowmoth), or Vector2.INF if none is within reach.
 func _nearest_food(within: float) -> Vector2:
 	var spots: Array[Vector2] = []
 	for node in get_tree().get_nodes_in_group(&"pickups"):
 		var pickup := node as Pickup
 		if pickup and _eats(pickup.item):
 			spots.append(pickup.global_position)
+	for node in get_tree().get_nodes_in_group(Glowmoth.GROUP):
+		var moth := node as Glowmoth
+		if moth and _eats(moth.kind):
+			spots.append(moth.global_position)
 	for node in get_tree().get_nodes_in_group(&"player"):
 		var kid := node as Player
 		if kid and Backpack.in_hand and _eats(Backpack.in_hand):
@@ -267,14 +358,3 @@ func _fly_to_mouth(food: Node2D) -> void:
 	await tween.finished
 	food.queue_free()
 
-
-func _on_question_input(event: InputEvent) -> void:
-	var click := event as InputEventMouseButton
-	var touch := event as InputEventScreenTouch
-	var pressed := (click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT) or (touch and touch.pressed)
-	if not pressed:
-		return
-	_question.accept_event()
-	if _spotted_frame != Engine.get_process_frames():
-		_spotted_frame = Engine.get_process_frames()
-		spotted.emit(self)

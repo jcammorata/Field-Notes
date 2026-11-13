@@ -6,6 +6,13 @@ extends CharacterBody2D
 ## scale (squash and stretch). It plays animations by name:
 ## "idle", "walk", "jump" and "fall" (any that don't exist yet are skipped),
 ## and an action's animation, such as "offer", while the kid is busy with it.
+##
+## The kid also has thoughts about what happens (think()): the HUD's
+## ThoughtBox shows each one once, as a short line above the kid's head.
+
+## Sent when the kid has a thought about something, such as &"refused" when a
+## creature turns down an offer. The ThoughtBox holds the words.
+signal thinks(about: StringName)
 
 @export var walk_speed := 220.0
 @export var jump_velocity := -620.0
@@ -21,6 +28,10 @@ extends CharacterBody2D
 ## faster or slower to match the kid's real speed, so the boots stay planted
 ## with any walk_speed, and with a light push on the touch stick.
 const WALK_ANIMATION_SPEED := 220.0
+## Seconds into the "slap" animation when the open hand lands.
+const SLAP_HIT := 0.2
+## How fast the kid shuffles back to make room before an action, in px per second.
+const STEP_BACK_SPEED := 360.0
 
 @onready var facing: Node2D = $Facing
 @onready var anim: AnimationPlayer = $AnimationPlayer
@@ -107,17 +118,73 @@ func end_action() -> void:
 	_acting = false
 
 
+## Waits for the action's animation to finish, then frees the kid.
+func finish_action() -> void:
+	var rest := anim.current_animation_length - anim.current_animation_position
+	if rest > 0.0:
+		await get_tree().create_timer(rest, false).timeout
+	end_action()
+
+
 func is_acting() -> bool:
 	return _acting
 
 
+## Slaps something with an open hand, such as a glow flower: the kid gets to
+## `distance` from `spot` (walking up, or shuffling back if too close), faces
+## it and swings. Returns the moment the hand lands, with the kid still busy;
+## call finish_action() for the rest of the swing.
+func slap(spot: Vector2, distance: float) -> void:
+	_acting = true
+	var side := signf(global_position.x - spot.x)   # which side of it the kid is on
+	if side == 0.0:
+		side = -signf(facing.scale.x)
+	await _step_to(spot.x + side * distance)
+	start_action(&"slap", spot)
+	await get_tree().create_timer(SLAP_HIT, false).timeout
+
+
+## Moves the kid to x along the ground, ignoring the controls: walking if
+## that's forward, shuffling backward (still facing the same way) if it's
+## only a little way behind. Stops at walls, and after a second at most.
+func _step_to(x: float) -> void:
+	var time := 0.0
+	while absf(x - global_position.x) > 1.0 and time < 1.0:
+		var way := signf(x - global_position.x)
+		var forward := way == signf(facing.scale.x) or absf(x - global_position.x) > 40.0
+		if forward:
+			facing.scale.x = absf(facing.scale.x) * way
+			if anim.assigned_animation != &"walk":
+				anim.play(&"walk")
+				anim.speed_scale = walk_speed / WALK_ANIMATION_SPEED
+		var speed := walk_speed if forward else STEP_BACK_SPEED
+		var step := minf(absf(x - global_position.x), speed * get_physics_process_delta_time())
+		if move_and_collide(Vector2(way * step, 0.0)):
+			return   # a wall
+		await get_tree().physics_frame
+		time += get_physics_process_delta_time()
+
+
 ## A creature has answered an offer: the kid looks pleased (the item was
-## eaten), or takes the item back and looks at it.
+## eaten), or takes the item back, looks at it, and wonders.
 func answer_offer(accepted: bool) -> void:
 	if _acting:
 		var answer := &"offer_accepted" if accepted else &"offer_rejected"
 		if anim.has_animation(answer):
 			anim.play(answer)
+	if not accepted:
+		think(&"refused")
+
+
+## The kid has a thought about something (a key such as &"refused"); the
+## ThoughtBox shows its words.
+func think(about: StringName) -> void:
+	thinks.emit(about)
+
+
+## Whether a creature has just sent the kid flying, like a fed toad's bounce.
+func is_launched() -> bool:
+	return _launched
 
 
 ## A creature sends the kid flying upward, like a fed Bubble Toad's bounce.

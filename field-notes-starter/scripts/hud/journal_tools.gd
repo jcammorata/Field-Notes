@@ -6,6 +6,9 @@ extends HBoxContainer
 ## named Swatch...; each one's color is its own normal style's color. The
 ## chosen tool shows its Ring.
 
+## Sent when a mark is made, erased or taken back, so the page can see what's on it.
+signal changed
+
 ## How wide a thin and a thick line are, in px.
 @export var thin := 6.0
 @export var thick := 16.0
@@ -44,12 +47,14 @@ func _ready() -> void:
 func remember(take_back: Callable) -> void:
 	_undo.append(take_back)
 	_show()
+	changed.emit()
 
 
 ## Takes back the newest mark.
 func undo() -> void:
 	if not _undo.is_empty():
 		_undo.pop_back().call()
+		changed.emit()
 	_show()
 
 

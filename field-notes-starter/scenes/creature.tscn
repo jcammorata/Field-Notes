@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqvxltg60cujq"]
 
 [ext_resource type="Script" uid="uid://di8lxa7k1tmhw" path="res://scripts/creature.gd" id="1_upmfi"]
+[ext_resource type="PackedScene" uid="uid://n1b17ym6kwnl" path="res://scenes/learn_button.tscn" id="2_learn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bvms0"]
 size = Vector2(100, 64)
@@ -20,20 +21,9 @@ texture_filter = 4
 [node name="Mouth" type="Marker2D" parent="Facing/Visual" unique_id=829983996]
 position = Vector2(50, -40)
 
-[node name="Question" type="Label" parent="." unique_id=1712983145]
-offset_left = -44.0
-offset_top = -176.0
-offset_right = 44.0
-offset_bottom = -88.0
-mouse_filter = 0
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 52
-theme_override_colors/font_color = Color(0.9529412, 0.90588236, 0.8117647, 1)
-theme_override_colors/font_outline_color = Color(0.12941177, 0.101960786, 0.08235294, 1)
-theme_override_constants/outline_size = 12
-text = "?"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Question" parent="." unique_id=1712983145 instance=ExtResource("2_learn")]
+offset_top = -160.0
+offset_bottom = -56.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=771413659]
 callback_mode_discrete = 2

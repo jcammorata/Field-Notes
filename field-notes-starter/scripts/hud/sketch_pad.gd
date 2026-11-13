@@ -9,7 +9,8 @@ extends Control
 
 enum Paper { BOX, LINES, BASELINE }
 
-## Which of the page's marks this shows: &"drawing", &"name" or &"notes".
+## Which of the page's marks this shows: &"drawing", &"name" or &"notes" on
+## a creature's spread, &"left" or &"right" on the scratch pages.
 @export var area: StringName = &"drawing"
 ## What's printed on it: a frame, writing lines, or one line to write on.
 @export var paper := Paper.BOX
@@ -19,6 +20,10 @@ enum Paper { BOX, LINES, BASELINE }
 @export var print_color := Color(0.13, 0.1, 0.08, 0.3)
 ## Shows a faint pencil while it's empty, inviting a drawing.
 @export var invite := false
+## Writing lines get a faint red margin line down the left, like notebook paper.
+@export var margin_line := false
+## The margin line's color.
+@export var margin_color := Color(0.85, 0.3, 0.25, 0.35)
 
 ## The tools every pad on the page shares. The page sets it.
 var tools: JournalTools
@@ -178,6 +183,8 @@ func _draw() -> void:
 			while y < size.y - 4.0:
 				draw_line(Vector2(0.0, y), Vector2(size.x, y), print_color, 2.0)
 				y += line_gap
+			if margin_line:
+				draw_line(Vector2(line_gap, 0.0), Vector2(line_gap, size.y), margin_color, 2.0)
 		Paper.BASELINE:
 			draw_line(Vector2(0.0, size.y - 8.0), Vector2(size.x, size.y - 8.0), print_color, 2.0)
 	if invite and _strokes.is_empty():
