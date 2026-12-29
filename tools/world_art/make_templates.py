@@ -29,7 +29,7 @@ SCENE = {
     "name": "test-room",
     "world": "pond-valley",
     "path": "res://scenes/test_room.tscn",
-    "view_center": [1200, 520],  # the key frame: world x 560..1840 (the camera sits 120 px above the kid's feet)
+    "view_center": [1200, 460],  # the key frame: world x 560..1840 (the camera sits 180 px above the kid's feet)
     "kid_node": "Player",
     "kid_at": [1080, 640],       # between the flower's ledge and the toad
     "hide": ["HUD", "TouchControls", "Background"],

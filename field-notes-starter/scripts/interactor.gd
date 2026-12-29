@@ -1,9 +1,11 @@
 extends Area2D
 ## The kid's reach. When Use is pressed, the kid acts on the nearest thing in
 ## reach: bends down for an item (held_item.gd runs that), holds out the item
-## in hand to a creature, or uses a glow flower: a leaf covers it, and
-## otherwise the kid slaps it (glow_flower.gd decides).
-## With nothing in hand, a creature just looks curious.
+## in hand to a creature, or uses anything else with a use() method, which
+## decides what happens: on a glow flower a leaf covers it and otherwise the
+## kid slaps it; on a zipline a rope mends it, and then the kid rides it.
+## With nothing in hand, a creature just looks curious. Use does nothing
+## while the kid is busy, such as riding.
 
 @onready var _kid: Player = get_parent()
 
@@ -11,7 +13,7 @@ var _busy := false   # still finishing the last action
 
 
 func _physics_process(_delta: float) -> void:
-	if _busy or not Input.is_action_just_pressed("use"):
+	if _busy or _kid.is_acting() or not Input.is_action_just_pressed("use"):
 		return
 	var target := _nearest()
 	if target == null:
@@ -28,8 +30,9 @@ func _physics_process(_delta: float) -> void:
 			_kid.end_action()
 		else:
 			await creature.greet(_kid)
-	elif target is GlowFlower:
-		await (target as GlowFlower).use(_kid)
+	else:
+		var usable: Variant = target   # a glow flower, a zipline: anything with use(kid)
+		await usable.use(_kid)
 	_busy = false
 
 
@@ -49,13 +52,13 @@ func _make_room(creature: Creature) -> void:
 		await get_tree().physics_frame
 
 
-## The pickup, creature or glow flower in reach that's closest, or null.
+## The pickup, creature or other usable thing in reach that's closest, or null.
 func _nearest() -> Node2D:
 	var best: Node2D = null
 	var best_distance := INF
 	var things: Array = get_overlapping_areas() + get_overlapping_bodies()
 	for thing: Node2D in things:
-		if thing is Pickup or thing is Creature or thing is GlowFlower:
+		if thing is Pickup or thing is Creature or thing.has_method(&"use"):
 			var distance := thing.global_position.distance_to(global_position)
 			if distance < best_distance:
 				best = thing

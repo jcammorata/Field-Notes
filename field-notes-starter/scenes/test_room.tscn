@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://bfgiah1rgk7fl" path="res://art/world/pond_valley/test_room/path/shelf.png" id="13_shelf"]
 [ext_resource type="Texture2D" uid="uid://bdu6dbj5426wc" path="res://art/world/pond_valley/test_room/path/stone.png" id="14_stone"]
 [ext_resource type="PackedScene" path="res://scenes/vignette.tscn" id="15_vignette"]
+[ext_resource type="PackedScene" uid="uid://cbgtfxng1io2s" path="res://scenes/zipline.tscn" id="16_zip"]
+[ext_resource type="PackedScene" uid="uid://cvw72vlpkbap" path="res://scenes/mural_door.tscn" id="17_door"]
 
 [sub_resource type="RectangleShape2D" id="1_floor"]
 size = Vector2(4000, 80)
@@ -28,6 +30,12 @@ size = Vector2(300, 30)
 
 [sub_resource type="RectangleShape2D" id="4_too_high"]
 size = Vector2(380, 56)
+
+[sub_resource type="RectangleShape2D" id="5_cliff"]
+size = Vector2(1200, 174)
+
+[sub_resource type="RectangleShape2D" id="6_wall"]
+size = Vector2(40, 420)
 
 [node name="TestRoom" type="Node2D" unique_id=1879192447]
 
@@ -107,6 +115,39 @@ scale = Vector2(0.65, 0.65)
 texture = ExtResource("14_stone")
 flip_h = true
 
+[node name="Cliff" type="StaticBody2D" parent="."]
+position = Vector2(-1500, 557)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cliff"]
+shape = SubResource("5_cliff")
+
+[node name="Visual" type="ColorRect" parent="Cliff"]
+offset_left = -600.0
+offset_top = -89.0
+offset_right = 600.0
+offset_bottom = 850.0
+mouse_filter = 2
+color = Color(0.079, 0.161, 0.143, 1)
+
+[node name="Ground" type="TextureRect" parent="Cliff"]
+self_modulate = Color(0.877, 0.873, 0.847, 1)
+texture_repeat = 2
+offset_left = -600.0
+offset_top = -89.0
+offset_right = 1800.0
+offset_bottom = 663.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("11_ground")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(-1340, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("6_wall")
+
 [node name="Ledge" type="StaticBody2D" parent="." unique_id=914551697]
 position = Vector2(883, 560)
 
@@ -156,6 +197,12 @@ size = 48.0
 [node name="BubbleToad" parent="." unique_id=98089256 instance=ExtResource("7_toad")]
 position = Vector2(1330, 640)
 scale = Vector2(1.6800196, 1.6800196)
+
+[node name="MuralDoor" parent="." instance=ExtResource("17_door")]
+position = Vector2(-1220, 470)
+
+[node name="Zipline" parent="." instance=ExtResource("16_zip")]
+position = Vector2(1590, 291)
 
 [node name="TooHigh" type="Area2D" parent="." unique_id=47781022]
 position = Vector2(1620, 409)

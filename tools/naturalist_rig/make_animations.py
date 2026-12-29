@@ -1,5 +1,5 @@
 """Writes the naturalist's first-pass animations into player.tscn: RESET, idle,
-walk, jump, fall, offer (and its answers), pick_up, stow and slap, posed from the key
+walk, jump, fall, offer (and its answers), pick_up, stow, slap and hang, posed from the key
 pose sheets (naturalist_poses.py).
 
 Every animation keys the same tracks (bone rotations, the Hips position, the
@@ -16,7 +16,7 @@ the repo root:
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from naturalist_poses import (JUMP, OFFER, OFFER_ACCEPTED, OFFER_REJECTED, PATH, PICK_BEND, SLAP_FOLLOW,
+from naturalist_poses import (HANG, JUMP, OFFER, OFFER_ACCEPTED, OFFER_REJECTED, PATH, PICK_BEND, SLAP_FOLLOW,
                               SLAP_HIT, SLAP_START, SLAP_WINDUP, STANDING, STOW, SWAPS, hips_position, walk_length,
                               walk_poses)
 
@@ -129,6 +129,8 @@ def animations():
     anims["slap"] = animation("slap", 0.62, False, [(0.0, SLAP_START), (0.13, SLAP_WINDUP), (0.2, SLAP_HIT),
                                                     (0.32, SLAP_FOLLOW), (0.62, STANDING)],
                               interp=1, transition=-1.6)
+    # reach up and grab a zipline's handle, then hang there (zipline.gd)
+    anims["hang"] = animation("hang", 0.25, False, [(0.0, STANDING), (0.25, HANG)], interp=1, transition=-1.6)
     return anims
 
 

@@ -19,6 +19,9 @@ extends Control
 	&"moth_to_lantern": "Did that moth just fly toward my lantern?",
 	&"moths_to_light": "It closed! And the moths came toward my light...",
 	&"too_high": "Too high... I need a boost.",
+	&"way_home": "Too high to climb back up... how will I get home?",
+	&"broken_line": "This old line has snapped... I need something to mend it.",
+	&"mended": "Mended! I can ride it back to the doorway.",
 }
 ## Seconds a thought stays up, plus a little more for each letter.
 @export var stay := 2.4

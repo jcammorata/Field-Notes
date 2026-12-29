@@ -43,6 +43,14 @@ func _init() -> void:
 	pockets.resize(FRONT + MAIN)
 
 
+## Empties the pack and the hand, for starting over.
+func reset() -> void:
+	pockets.fill(null)
+	counts.clear()
+	in_hand = null
+	changed.emit()
+
+
 ## How many of an item the kid carries.
 func count(item: ItemData) -> int:
 	return counts.get(item, 0) if item else 0

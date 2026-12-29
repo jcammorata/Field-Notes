@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cbgtfxng1io2s"]
+
+[ext_resource type="Script" path="res://scripts/zipline.gd" id="1_zip"]
+[ext_resource type="Texture2D" path="res://art/world/pond_valley/props/zip_post.svg" id="2_post"]
+[ext_resource type="Texture2D" path="res://art/world/pond_valley/props/zip_handle.svg" id="3_handle"]
+[ext_resource type="Script" uid="uid://bym4ewgon06j8" path="res://scripts/item_data.gd" id="4_item"]
+[ext_resource type="Resource" uid="uid://xly6kdy4o3mv" path="res://items/rope.tres" id="5_rope"]
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(240, 150)
+
+[node name="Zipline" type="Area2D"]
+texture_filter = 4
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_zip")
+mends = Array[ExtResource("4_item")]([ExtResource("5_rope")])
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+position = Vector2(-20, -75)
+shape = SubResource("reach")
+
+[node name="HighPost" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_post")
+offset = Vector2(0, -230)
+
+[node name="Top" type="Marker2D" parent="HighPost"]
+position = Vector2(-26, -428)
+
+[node name="Peg" type="Marker2D" parent="HighPost"]
+position = Vector2(-33, -308)
+
+[node name="Knot" type="Sprite2D" parent="HighPost"]
+visible = false
+position = Vector2(0, -425)
+scale = Vector2(0.7, 0.7)
+
+[node name="LowPost" type="Sprite2D" parent="."]
+position = Vector2(-2650, 179)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_post")
+offset = Vector2(0, -230)
+
+[node name="Top" type="Marker2D" parent="LowPost"]
+position = Vector2(26, -428)
+
+[node name="Handle" type="Sprite2D" parent="."]
+z_index = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_handle")
+offset = Vector2(0, 44)

@@ -92,10 +92,11 @@ A kid helps a lost creature home and finds a ruined treehouse that once guided a
 
 ## Player character
 
-The player is a young naturalist whom kids can customize, carrying a backpack and a field journal everywhere.
+The player is a young naturalist in a carved wooden mask, whom kids can customize, carrying a backpack and a field journal everywhere.
 
+- **The look.** The naturalist wears a round wooden mask with two short ears, diamond eye holes and the crossroads mark, a Y, painted in teal. A big red knitted scarf trails long tails like a cape. A dark coat with pale patterned trim falls to the shins, and leather bracers, gloves and boots mean no skin shows. On their back is a round leather pack, and the lantern hangs from a brass crook that rises over their head, with the same Y on its glass. See the [concept](references/naturalist-concept-mask.png). The teal-cap kid in the prototype is a stand-in until the new rig is built.
 - **Customizable.** Kids choose how their naturalist looks, so the hero feels like theirs.
-- **The backpack.** Always on screen and always with them. It holds finds such as rope, pulleys, shells and seeds: a front pocket of 3 for quick access and a main compartment of 8. Each pocket holds one kind of thing, as many as the kid finds, with a count on it. A new kind takes the first free pocket in the main compartment (the front pocket's, once that's full); kids choose what rides in the front pocket by dragging things there in the open pack. When every pocket holds something else, a new find bounces off the pack and the backpack button wiggles, with no words. Items can be combined inside it, and silly wrong combinations are their own small mistake loop. Patches, pins and charms earned on the adventure decorate it. A small beacon charm on the backpack returns the kid home at any time.
+- **The backpack.** Always on screen and always with them. It holds finds such as rope, pulleys, shells and seeds: a front pocket of 3 for quick access and a main compartment of 8. Each pocket holds one kind of thing, as many as the kid finds, with a count on it. A new kind takes the first free pocket in the main compartment (the front pocket's, once that's full); kids choose what rides in the front pocket by dragging things there in the open pack. When every pocket holds something else, a new find bounces off the pack and the backpack button wiggles, with no words. Items can be combined inside it, and silly wrong combinations are their own small mistake loop. Patches, pins and charms earned on the adventure decorate it. A small beacon charm on the backpack returns the kid home at any time. The kid gets it once they're home from their first trip, so the first way back is one they have to find.
 - **The field journal.** The kid's personal record of every creature: drawings, names, guesses and confirmed facts. See Mechanics.
 - **The silent companion.** The lost young migrator from the opening. It never speaks, follows the kid everywhere, reacts to discoveries, and grows stronger as each world heals, perhaps growing wings by the end. It carries the story's stakes: kids care about the treehouse because they care about it.
 
@@ -127,8 +128,8 @@ The first 15 minutes teach every core skill through helping the lost creature, w
 | 5–7 | Stronger now, the creature wanders deeper into the woods and the kid follows. Glowing plants and puffballs react along the path. | Tapping the world, following the companion |
 | 7–9 | An old tree with a ruined treehouse. The kid climbs up. Inside, the creature sniffs at a carving of its own kind, which the kid can now read: it shows a dark beacon. | Reading the companion's hints, readable symbols |
 | 9–10 | The kid relights the first beacon. A mural section glows and opens a doorway. | The treehouse as home, beacons, mural doors |
-| 10–14 | The first world: Bubble Toad's discovery loop, with the companion's hints if needed. The kid finds rope and a pulley. | The full discovery loop, the backpack |
-| 14–15 | Home with the beacon charm. The kid builds a pulley lift, reviews the journal by lamplight, and the creature curls up to sleep. | Building, returning home, a natural stopping point |
+| 10–14 | The first world. The kid steps out of the mural doorway onto a cliff, hops down into the valley and can't climb back. Bubble Toad's discovery loop, with the companion's hints if needed, gets them up to the rope they need to repair the ancients' zipline back to the doorway. They find a pulley too. | The full discovery loop, the backpack |
+| 14–15 | Home through the doorway. The toad's sign lights up on the ancients' mural, and the kid gets the beacon charm, so later trips home are instant. The kid builds a pulley lift, reviews the journal by lamplight, and the creature curls up to sleep. | Building, returning home, a natural stopping point |
 
 Teaching rules:
 
@@ -264,7 +265,7 @@ The first world's first creature, and the one the phase 1 prototype is built aro
 
 #### Its puzzle: up to the ledge
 
-The prototype's one puzzle, and the model for the rest. The rope sits on a ledge too high to jump to: the fed toad's bounce is the only way up. Knowing what the toad eats isn't enough: the kid also has to work out how to get its food to it.
+The prototype's one puzzle, and the model for the rest. The kid needs the rope to get home (see below), and it sits on a ledge too high to jump to: the fed toad's bounce is the only way up. Knowing what the toad eats isn't enough: the kid also has to work out how to get its food to it.
 
 1. **The toad wants the moths.** Glowmoths circle a glowing flower on a low ledge, and the hungry toad stares at them. The kid can see what it wants but can't hand it over: glowmoths are creatures, not items, so they can't be picked up. A jump into one makes it flit away and come back. Tapping one notices it: the glowmoth card flies into the journal. After that, taps on the moths go through to the flower they circle.
 2. **Glowmoths fly to the brightest light they can see.** The flower outshines the kid's lantern. When the kid comes near, a moth dips toward the lantern, then goes back to the flower: the clue that moths go to light. Slapping the flower (Use with nothing that fits) or tapping it makes it flinch shut for a moment, and the moths swoop toward the lantern, then go back when it opens.
@@ -273,11 +274,23 @@ The prototype's one puzzle, and the model for the rest. The rope sits on a ledge
 
 The leaf is the toad's wrong answer too: offered, it gets a turned-away head and "Ruled out". Glowmoths get their card on the toad's page once the kid taps one (or they follow the lantern), so the guess is the kid's own discovery, and kids can circle it before testing. If playtests show the puzzle is too hard for the youngest kids, a slap can keep the flower shut longer: once it stays dark longer than the moths wait before flying to another light, a slap alone sends them to the lantern.
 
+#### The prototype's start and end: the way home
+
+The puzzle sits inside a short trip that starts and ends at a mural doorway, so the prototype is a piece of the story, not just a room.
+
+- **Arrival.** The kid steps out of the mural doorway from the treehouse onto a cliff at the valley's left end, and hops down. The cliff is too high to jump back up, and the kid doesn't have the beacon charm yet, so the way home is in sight but out of reach. That sets the goal without words. The doorway's mural shows where all the worlds meet: paths from glimpses of each world flowing in to the great tree, invented creatures traveling them (never real animals), and an energy the game draws over it, light flowing along the paths.
+- **The broken zipline.** From the valley, the kid can see the ancients' zipline: a carved post by the doorway, another on the high ledge, and the snapped line dangling between them. A zipline only runs downhill, so it can bring the kid from the high ledge to the doorway, but never up.
+- **The repair.** On the high ledge, the kid uses the rope on the post, the way the leaf goes on the flower. The new line strings across and stays: the kid's patched-together repair, blending with the ancients' work and keeping the way open.
+- **The ride home.** The kid rides it across the valley, over the toad and the flower, lands by the doorway and steps through.
+- **Home.** A short end at the treehouse. In the pond's room, the ancients' mural shows the pond's creatures as signs, joined by which needs which. The toad's sign lights up, because the kid can read it now, and a thread glows from it to the glowmoth's sign, because the kid found out what the toad eats. The kid's own toad page, with their drawing and name, goes up beside it: the game's finale in miniature. The other signs stay dim, showing what's left to understand before the pond is reconnected. Then the kid can play again.
+
+What the kid carries home is understanding, not an object: the toad's sign, now readable. The rope stays behind as the repaired line.
+
 ## Art and audio direction
 
 Wondrous with a touch of mystery: indie atmosphere in the spirit of Hollow Knight, Limbo, Maskborne and Tyto, softened for kids.
 
-- **Worlds.** Dark, soft and tactile, lit by glowing points of interest. Light guides the eye, so anything interactive catches light or glows. Layered depth with foreground silhouettes: each scene is a stack of painted layers that slide slower, soften and sink further into fog the farther back they are, and only the path the kid walks on is in crisp focus, so sharp means touchable. Scenes are made through the [world art pipeline](world-art-pipeline.md).
+- **Worlds.** Dark, soft and tactile, lit by glowing points of interest. Light guides the eye, so anything interactive catches light or glows. Layered depth with foreground silhouettes: each scene is a stack of painted layers that slide slower, soften and sink further into fog the farther back they are, and only the path the kid walks on is in crisp focus, so sharp means touchable. The camera frames the kid low, as in Maskborne: the ground they walk on sits three quarters of the way down the screen, so the world has room above them, and the ground in front of them is a thin lit strip that sinks into dark foliage. Scenes are made through the [world art pipeline](world-art-pipeline.md).
 - **Characters.** Sharp, clean line art that stays crisp at any zoom; it's a selling point. Parts are drawn flat with cel shading, and the game's lights add soft, rounded shading, so characters take on each scene's light, including the lantern's glow. Each character is drawn as separate parts made for the rig, not cut out of a concept painting. See the [naturalist art spec](naturalist-art-spec.md).
 - **Creatures.** Strong, readable silhouettes that work on small screens, with clear animated "tells" kids can learn to read. They follow the same art rules as the naturalist and are made through the [creature art pipeline](creature-art-pipeline.md). Anything see-through or glowing, such as the Bubble Toad's bubble, is drawn by the game.
 - **The journal.** Ink and watercolor on cream paper, like an old naturalist's field guide. Kids' own drawings are part of the look.
@@ -402,12 +415,12 @@ The game is 2D. Characters are cutout rigs: separately drawn parts bound to a sk
 
 Build in four phases, and don't move on until real kids' play passes each gate.
 
-1. **One-screen prototype:** the player, one Bubble Toad, glowmoths and their glowing flower, a leaf and a rope; the guess-and-test loop and the toad's puzzle, with a journal kids can draw, write and guess in (plus scratch pages) and a toad they can stamp "Discovered", and nothing else. *Gate: kids replay it without being asked.*
+1. **One-screen prototype:** the player, one Bubble Toad, glowmoths and their glowing flower, a leaf and a rope; the guess-and-test loop and the toad's puzzle, with a journal kids can draw, write and guess in (plus scratch pages) and a toad they can stamp "Discovered"; and a start and end that make it part of the story (arriving through the mural doorway, repairing the zipline home, a short end at the treehouse), and nothing else. *Gate: kids replay it without being asked.*
 2. **Systems prototype:** 3–4 creatures with 3–4 rules each, journal stamps and the mistake loop. *Gate: playtesters find unplanned interactions.*
 3. **Vertical slice:** the first world polished end to end (journal, backpack, one build, one treehouse room, blight); doubles as the demo and the pitch. *Gate: ready to pitch or release as a demo.*
 4. **Full production:** remaining worlds, the finale and polish, then launch on iOS and Android.
 
-Before phase 1, Godot's official "Your first 2D game" tutorial covers the scenes, scripts and signals the prototype needs. A first version of the journal's creative layer comes into phase 1, so the playtest shows whether kids use it: drawing, naming and notes by hand, and circling a guess before testing. The rest of its creative tools and the treehouse wait until the guess-and-test loop is fun on its own. Glowmoths come into phase 1 as living creatures with one rule (they fly to the brightest light they can see) because the toad's puzzle needs them; their own journal page waits for phase 2.
+Before phase 1, Godot's official "Your first 2D game" tutorial covers the scenes, scripts and signals the prototype needs. A first version of the journal's creative layer comes into phase 1, so the playtest shows whether kids use it: drawing, naming and notes by hand, and circling a guess before testing. The rest of its creative tools and the treehouse (beyond the prototype's short end there) wait until the guess-and-test loop is fun on its own. Glowmoths come into phase 1 as living creatures with one rule (they fly to the brightest light they can see) because the toad's puzzle needs them; their own journal page waits for phase 2.
 
 ## Open questions
 
@@ -420,5 +433,6 @@ These decisions are still open and block later production work.
 - [ ] Which business model: one-time unlock, subscription, or a platform deal?
 - [ ] What is the first world's keystone puzzle?
 - [ ] How much can kids customize their naturalist?
+- [x] What does the naturalist look like? Decided: a young naturalist in a carved wooden mask, with a big red scarf, a round pack and a crook lantern (see Player character).
 - [ ] Which restored world grants which companion ability?
 - [ ] Does the companion have an official name for marketing, with kids free to rename it?

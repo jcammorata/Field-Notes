@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="500" viewBox="0 0 340 500">
+  <!-- Placeholder: a mural doorway, the ancients' path between this world and the treehouse: an arch of carved wood with woven rope, shell mosaic and glowing moss. Drawn at 2x. The opening is left clear: the mural behind it (mural_door_panel.svg) shows through, and the game adds its glow. Its foot is at the bottom middle. -->
+  <g stroke="#22160e" stroke-width="5" stroke-linejoin="round">
+    <!-- the arch: a thick carved band over two pillars -->
+    <path d="M 12 488 L 12 172 A 158 158 0 0 1 328 172 L 328 488 L 276 488 L 276 172 A 106 106 0 0 0 64 172 L 64 488 Z" fill="#664832"/>
+    <!-- the step -->
+    <rect x="2" y="478" width="336" height="20" rx="6" fill="#4b4c47"/>
+    <!-- rope wraps on the pillars -->
+    <rect x="10" y="300" width="56" height="30" rx="4" fill="#b8925e"/>
+    <rect x="274" y="300" width="56" height="30" rx="4" fill="#b8925e"/>
+  </g>
+  <g stroke="#8a6a40" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 16 304 L 28 326 M 30 304 L 42 326 M 44 304 L 56 326 M 280 304 L 292 326 M 294 304 L 306 326 M 308 304 L 320 326"/>
+  </g>
+  <!-- the ancients' carved signs along the arch -->
+  <g fill="none" stroke="#e2cfa4" stroke-width="3.5" stroke-linecap="round" opacity="0.75">
+    <path d="M 52 128 q 10 -14 22 -4 q -6 12 -22 4"/>
+    <path d="M 112 66 m -9 0 a 9 9 0 1 0 18 0 a 6 6 0 1 0 -12 0"/>
+    <path d="M 160 40 L 170 30 L 180 40 M 170 30 L 170 54"/>
+    <path d="M 226 64 q 8 -10 18 0 q -9 9 -18 0 M 235 64 L 235 74"/>
+    <path d="M 270 116 l 14 8 l -14 8"/>
+  </g>
+  <!-- shell mosaic -->
+  <g fill="#e8dcc4" stroke="#22160e" stroke-width="2">
+    <circle cx="36" cy="200" r="6"/><circle cx="36" cy="228" r="5"/><circle cx="304" cy="200" r="6"/><circle cx="304" cy="228" r="5"/>
+    <circle cx="38" cy="420" r="5"/><circle cx="302" cy="420" r="5"/>
+  </g>
+  <!-- glowing moss -->
+  <g fill="#3f7a5d" stroke="#22160e" stroke-width="3">
+    <ellipse cx="30" cy="470" rx="24" ry="11"/><ellipse cx="312" cy="472" rx="22" ry="10"/><ellipse cx="74" cy="150" rx="14" ry="7"/>
+  </g>
+  <g fill="#9ff0cf" opacity="0.85">
+    <circle cx="24" cy="466" r="3"/><circle cx="36" cy="468" r="2.5"/><circle cx="310" cy="468" r="3"/><circle cx="72" cy="147" r="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="100" viewBox="0 0 60 100">
+  <!-- Placeholder: the ancients' zipline handle, seen from the side: a wooden wheel that runs on the line, a carved arm, and a round grip the kid holds. Drawn at 2x. The top of the wheel (30, 6) sits on the line; the grip's middle is at (30, 82). -->
+  <g stroke="#1f140c" stroke-width="3" stroke-linejoin="round">
+    <rect x="25" y="40" width="10" height="44" rx="3" fill="#8a603a"/>
+    <rect x="18" y="28" width="24" height="18" rx="5" fill="#7e5735"/>
+    <circle cx="30" cy="20" r="14" fill="#4a3220"/>
+    <circle cx="30" cy="82" r="9" fill="#a5784a"/>
+  </g>
+  <circle cx="30" cy="20" r="4" fill="#c9a46a"/>
+  <circle cx="27" cy="79" r="2.5" fill="#d9b07a"/>
+</svg>

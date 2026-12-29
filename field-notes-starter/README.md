@@ -26,7 +26,11 @@ art/creatures/bubble_toad/         the Bubble Toad's stand-in pictures
 items/                             the items: leaf, glowmoth, rope (ItemData resources)
 scenes/player.tscn                 the naturalist (movement + rig)
 scenes/test_room.tscn              the test room: ledges, the leaf, glowmoth, rope and Bubble Toad, the HUD,
-                                   daytime lighting, and the touch controls (hidden for now)
+                                   daytime lighting, and the touch controls (hidden for now); the cliff with the
+                                   mural doorway, and the zipline
+scenes/mural_door.tscn             a mural doorway: the way in from the treehouse, and the way home
+scenes/zipline.tscn                the ancients' zipline from the high ledge down to the doorway's cliff
+scenes/home.tscn                   home: the treehouse at the end of the trip (placeholder art)
 scenes/creature.tscn               the base every creature inherits
 scenes/creatures/bubble_toad.tscn  the Bubble Toad (stand-in art)
 scenes/pickup.tscn                 an item lying in the world
@@ -43,6 +47,8 @@ scripts/interactor.gd              Use: picks up or offers
 scripts/creature.gd, rules/        a creature's reactions, and its rule nodes (Eats, Bouncy)
 scripts/pickup.gd, item_data.gd    an item in the world; what an item is
 scripts/hud/                       the HUD's scripts
+scripts/mural_door.gd, zipline.gd  the doorway and the zipline
+scripts/home/                      home's scripts: the ending, the mural, the pinned page, the beacon, play again
 ```
 
 ## The guess-and-test loop
@@ -51,29 +57,35 @@ The test room holds the phase 1 loop: the Bubble Toad's puzzle, the journal, and
 
 **Try it:** press **Play**.
 
+0. The kid steps out of a glowing mural doorway on a cliff and hops down into the valley. The cliff is too high to climb back up, and the kid wonders how to get home. A snapped old line hangs from a post by the doorway.
 1. Walk right with **A**/**D** (**Space** jumps). Walk past the leaf for now and hop onto the low ledge, where glowmoths circle a glowing flower.
 2. The toad comes into view with a round **?** over it that ripples. Click it: the world dims, "New creature!" appears, and the toad's sign in the ancients' writing sketches itself in glowing light where the **?** was. The kid can't read it yet: the toad's name is what discovering it earns. The sign flies into the journal and becomes a pencil sketch at the top of the toad's page. Close the journal (**Esc**).
 3. Click a glowmoth: its card pops out of it and flies into the journal button. Just seeing the moths doesn't add a card.
 4. Press **E** beside the flower with empty hands: the kid walks up and slaps it. It flinches shut for a moment, and the moths swoop toward the kid's lantern, then go back. Clicking the flower does the same.
 5. Go back for the leaf (**E** beside it) and offer it to the toad (**E** beside the toad): it sniffs, turns away, and a blue **Ruled out** stamp lands. The very first stamp opens the journal by itself, so kids learn where results go.
 6. Stand beside the flower with the leaf in hand and press **E**: the leaf covers it, and the moths follow the lantern instead. Lead them to the toad: it catches one with its tongue (**Confirmed**), fills up and floats.
-7. Jump on its back to bounce up to the high ledge and the rope.
+7. Jump on its back to bounce up to the high ledge and the rope. A post stands there with the other snapped end of the line. Press **E** by it with empty hands, and the kid thinks it needs mending.
 8. Discover the toad: on its journal page, write a name for it and draw it. A badge fills in for each step (name, picture, food), and so does a pip under the toad's **?**. With all three, the **?** turns into **!**, and the page's stamp waits: press it, and the "Discovered" seal slams on. Then its name, "Bubble Toad", writes itself in beside the sign. Once what it eats is confirmed, the page's other guess cards fade and close.
 
-The kid thinks out loud now and then: a short line in a box above their head when the toad turns something down or eats, when a moth dips toward the lantern, when the flower closes, and when the high ledge is out of reach. Each thought shows once. To change what the kid thinks, select **HUD › ThoughtBox** in the test room and edit its **Lines** in the Inspector.
+9. Pick up the rope (**E**), then press **E** by the post: the rope arcs to it and a new line flies across the valley to the doorway's post and pulls taut. Press **E** there again: the kid grabs the handle and rides down over the toad and the flower, and lets go on the cliff.
+10. Walk into the doorway: home. In the treehouse, the ancients' mural lights a thread from the toad's sign to the glowmoth's (what it eats). If the toad is discovered, its sign lights up, the beacon above warms a little, and the kid's own page (their drawing and name) is pinned up beside the mural. If not, open the journal and stamp it there, then close the journal to watch it light up. The round arrow button starts the valley over; the journal keeps everything the kid drew and wrote.
+
+**To skip the arrival** while testing something else, select **MuralDoor** in the test room and turn off **Arrive** in the Inspector: the kid then starts where the Player is placed.
+
+The kid thinks out loud now and then: a short line in a box above their head when the toad turns something down or eats, when a moth dips toward the lantern, when the flower closes, when the high ledge is out of reach, when the doorway's cliff is, and at the snapped and the mended line. Each thought shows once. To change what the kid thinks, select **HUD › ThoughtBox** in the test room and edit its **Lines** in the Inspector.
 
 Wrong guesses bring hints, and never the answer: after 2 wrong offers, the toad licks its lips at its food whenever it's near; after 4, the journal adds a hint and its button glows until you open it.
 
 The journal button at the top right, or **J**, opens the journal at any time; **J** or **Esc** closes it. Its tabs switch between the creature pages and five scratch pages for anything, and the arrows turn the pages. The game pauses while it's open.
 
-To play again, stop and press **Play**.
+To play again, press the round arrow at home, or stop and press **Play**.
 
 **How it's built:**
 
 - **Items** are resources in `items/`: each is an ItemData with a name and a picture. To add one, right-click `items/` in the FileSystem dock, choose **New Resource › ItemData**, and set **Display Name** and **Icon**.
 - **Pickups:** `scenes/pickup.tscn` is an item lying in the world. Drag it into a scene and choose its **Item** in the Inspector; the picture shows in the editor too. **Size** sets how big it's drawn. It glows and bobs so kids notice it.
 - **The backpack and the journal** (`scripts/backpack.gd`, `scripts/journal.gd`) are autoloads: scripts the whole game shares, listed in **Project Settings › Globals › Autoload**.
-- **Use** goes through the kid's **Interactor**, an Area2D on the Player that marks the kid's reach. It picks up the nearest pickup, holds out the item in hand to the nearest creature, or acts on the glow flower: the leaf covers it, and anything else gets a slap. With nothing in hand, a creature just looks curious.
+- **Use** goes through the kid's **Interactor**, an Area2D on the Player that marks the kid's reach. It picks up the nearest pickup, holds out the item in hand to the nearest creature, or uses whatever else is there. On the glow flower, the leaf covers it and anything else gets a slap; on the zipline, the rope mends it, and then the kid rides it. With nothing in hand, a creature just looks curious.
 - **The kid's hand:** **HeldItem**, a picture on the hand bone (`scripts/held_item.gd`), shows the item in hand and runs its trips in and out of the pack.
   - Things fly to **PackOpening**, a marker on the Torso bone, and land with a sparkle (`scenes/sparkle.tscn`) and a bounce of the **Flap**.
   - The poses are the kid's `pick_up` and `stow` animations.
@@ -88,9 +100,13 @@ To play again, stop and press **Play**.
   - In the Inspector, **Mood** starts as hungry, and eating makes it content. **Offer Distance** is how far back the kid stands to offer, so the item lands at the creature's mouth.
 - **The journal** (`scripts/journal.gd`) gives a creature a page when the kid taps its "?" (the first time, its name is shown off) or tests an idea on it. The page asks the creature's questions, which come from its rule nodes (Eats asks "What does it eat?").
 - **Stamps:** when a creature finishes reacting, it reports the result. The journal writes it down, once per idea, and the HUD shows the stamp, which then flies into the journal button. `scenes/hud.tscn` holds the backpack button and the open pack, the journal button, the stamp and the journal page. It's a CanvasLayer on layer 20 that keeps running while the game is paused.
-- **Physics layers:** layer 1 is for solid things (the floor, the kid, creatures) and layer 2 for pickups and the glow flower.
+- **The way home:**
+  - **MuralDoor** (`scripts/mural_door.gd`) plays the arrival and, once the kid has left it, takes them home when they walk in. **Arrive** turns the arrival off; **Walk Out** is how far the kid walks before hopping down; **Rest Glow** is how bright it glows.
+  - **Zipline** (`scripts/zipline.gd`) is mended by anything in its **Mends** list (the rope). Under **Ride Time**, **Sag** and **Swing** you can tune how long the ride takes, how far the line dips under the kid, and how much they swing. Its **Look** group holds the rope's color, width and how long the snapped ends hang. Move **LowPost** (and the zipline itself, by the high post) to change where it runs; a zipline only runs downhill.
+  - **Home** (`scenes/home.tscn`): the **Mural**'s **Pictures** are its signs, in the order of its sign children, and **Links** says which are joined. The art there is placeholder.
+- **Physics layers:** layer 1 is for solid things (the floor, the kid, creatures) and layer 2 for pickups, the glow flower and the zipline.
 
-Not built yet: sounds, saving the journal between plays, and an ending.
+Not built yet: sounds, and saving the journal between plays.
 
 ## The rig
 
@@ -168,6 +184,7 @@ The **AnimationPlayer** holds the kid's animations, posed from the key pose shee
 | `pick_up` | picking something up | A crouch, the near hand reaching down, then back up. The item reaches the hand at 0.25 s. |
 | `stow` | putting what's in hand away, or swapping it for something from the pack | The near arm reaches back to the pack, then returns. |
 | `slap` | Use on a glow flower with nothing that fits | A swat: the open near hand swings back behind the hip, then forward to chin height, landing at 0.2 s, and back. |
+| `hang` | riding the zipline | Both arms up, fists on the handle, legs dangling. The zipline swings the body under the hands. |
 | `RESET` | in the editor | The rest pose. Godot puts it back before saving, so previewing an animation never saves a posed kid. |
 
 - **To watch one,** open `player.tscn`, select **AnimationPlayer**, pick the animation in the **Animation** panel at the bottom, and press its Play button.

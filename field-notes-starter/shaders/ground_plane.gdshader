@@ -16,14 +16,14 @@ uniform vec2 pattern_size = vec2(2048.0, 1024.0);
 // The path's walking line, as a world y.
 uniform float walk_y = 640.0;
 // The screen row the floor would vanish at, above the view's top (so negative), and the column it
-// vanishes toward. The row sets how fast rows speed up below the walking line: the default makes
-// the bottom of a 720-tall view move like the foreground (1.4).
+// vanishes toward. The row sets how fast rows speed up below the walking line: with the default,
+// the bottom of a 720-tall view moves at about 1.27 while the kid is on the floor.
 uniform float horizon = -120.0;
 uniform float vanish_x = 640.0;
 // How flattened the pattern looks at the walking line, seen from the floor (1 is not at all).
 uniform float flatten = 3.0;
 // The row speed where the floor has sunk into the dark: only a strip under the path stays lit,
-// as in Maskborne. 1.25 is a row 150 px under the walking line on the usual floor view.
+// as in Maskborne. 1.25 is a row about 165 px under the walking line while the kid is on the floor.
 uniform float dark_at = 1.25;
 // Blur (in mipmap levels) and fog there; less on the way, none at the walking line.
 uniform float blur = 5.0;

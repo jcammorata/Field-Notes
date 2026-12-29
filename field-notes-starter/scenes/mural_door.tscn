@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cvw72vlpkbap"]
+
+[ext_resource type="Script" path="res://scripts/mural_door.gd" id="1_door"]
+[ext_resource type="Texture2D" path="res://art/world/pond_valley/props/mural_door_panel.svg" id="2_panel"]
+[ext_resource type="Texture2D" path="res://art/world/pond_valley/props/mural_door.svg" id="3_arch"]
+
+[sub_resource type="RectangleShape2D" id="way_in"]
+size = Vector2(70, 150)
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="glow_falloff"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.88, 0.6, 0.85, 1, 0.8, 0.48, 0.3, 1, 0.75, 0.4, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("glow_falloff")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="light_falloff"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("light_falloff")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="MuralDoor" type="Area2D"]
+texture_filter = 4
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_door")
+
+[node name="WayIn" type="CollisionShape2D" parent="."]
+position = Vector2(0, -75)
+shape = SubResource("way_in")
+
+[node name="Panel" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_panel")
+offset = Vector2(0, -250)
+
+[node name="Glow" type="Sprite2D" parent="."]
+self_modulate = Color(1.6, 1.4, 1.1, 1)
+material = SubResource("add")
+position = Vector2(0, -110)
+scale = Vector2(0.75, 1.05)
+texture = SubResource("glow")
+
+[node name="Arch" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_arch")
+offset = Vector2(0, -250)
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -110)
+color = Color(1, 0.82, 0.52, 1)
+energy = 0.9
+texture = SubResource("light")
+texture_scale = 4.0
+height = 20.0
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 40
+
+[node name="Screen" type="ColorRect" parent="Fade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.95, 0.82, 1)

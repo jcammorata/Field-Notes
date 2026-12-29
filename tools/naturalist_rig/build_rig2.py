@@ -221,6 +221,6 @@ for node, part, rot, target, kind in LAYERS:
         o.append('script = ExtResource("3_scarf")')   # the loose end flows by itself (scarf_ribbon.gd)
     o.append("")
 o.append('[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1979449621]\n')
-o.append('[node name="Camera2D" type="Camera2D" parent="." unique_id=197845224]\nposition = Vector2(0, -120)\nposition_smoothing_enabled = true\n')
+o.append('[node name="Camera2D" type="Camera2D" parent="." unique_id=197845224]\nposition = Vector2(0, -180)\nposition_smoothing_enabled = true\n')
 open(OUT, "w").write("\n".join(o))
 print("wrote", OUT, "with", len(BONES), "bones and", len(LAYERS), "layers")

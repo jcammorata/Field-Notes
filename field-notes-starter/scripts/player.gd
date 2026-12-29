@@ -43,6 +43,8 @@ var _buffer := 0.0
 var _last_safe_position := Vector2.ZERO
 var _acting := false     # busy with an action such as offering: stands still
 var _launched := false   # launched by a creature: letting go of Jump doesn't cut it short
+var _drift := 0.0        # while acting, a walk of the kid's own (px per second), like stepping out of a doorway
+var _riding := false     # hanging from something that carries them, like a zipline's handle
 
 
 func _ready() -> void:
@@ -51,6 +53,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _riding:
+		return   # whatever carries the kid moves them
 	if is_on_floor():
 		_coyote = coyote_time
 		_last_safe_position = global_position
@@ -71,7 +75,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("jump") and velocity.y < 0.0 and not _launched:
 		velocity.y *= 0.5
 
-	var direction := 0.0 if _acting else Input.get_axis("move_left", "move_right")
+	var direction := _drift / walk_speed if _acting else Input.get_axis("move_left", "move_right")
 	velocity.x = direction * walk_speed
 	if direction != 0.0:
 		# Keep Facing's size; only flip which way it faces.
@@ -88,7 +92,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_animation(direction: float) -> void:
-	if _acting:
+	if _acting and _drift == 0.0:
 		return   # the action's own animation holds
 	var next := "idle"
 	if not is_on_floor():
@@ -116,6 +120,52 @@ func start_action(animation: StringName, toward: Vector2) -> void:
 
 func end_action() -> void:
 	_acting = false
+	_drift = 0.0
+
+
+## Walks the kid at `speed` px per second (negative is left), ignoring the
+## controls, until end_action(): a moment of the game's own, like stepping
+## out of a doorway. They still fall and land as usual.
+func walk_on(speed: float) -> void:
+	_acting = true
+	_drift = speed
+
+
+## Walks the kid to x along the ground, ignoring the controls (a second at
+## most), and leaves them busy until end_action() or another action.
+func walk_to(x: float) -> void:
+	_acting = true
+	await _step_to(x)
+
+
+## A small hop of the kid's own, keeping any walk_on().
+func hop() -> void:
+	velocity.y = jump_velocity * 0.55
+
+
+## Hangs the kid from something that carries them, like a zipline's handle,
+## facing the way they'll go: they reach up (the "hang" animation), stop
+## walking, jumping and falling, and pass through things. Whatever carries
+## them moves them, then calls let_go().
+func hang(toward: Vector2) -> void:
+	start_action(&"hang", toward)
+	_riding = true
+	velocity = Vector2.ZERO
+	$CollisionShape2D.set_deferred(&"disabled", true)
+
+
+## Lets go of what carried the kid: they drop and land as usual.
+func let_go() -> void:
+	_riding = false
+	end_action()
+	velocity = Vector2.ZERO
+	$CollisionShape2D.set_deferred(&"disabled", false)
+	create_tween().tween_property(facing, "rotation", 0.0, 0.15)
+
+
+## Whether the kid is hanging from something that carries them.
+func is_riding() -> bool:
+	return _riding
 
 
 ## Waits for the action's animation to finish, then frees the kid.

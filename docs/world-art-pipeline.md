@@ -15,7 +15,7 @@ A scene is a stack of flat painted layers at different distances, like the flats
 | Near | Roots, reeds, stones and trunks just behind the path | 0.75 | Slight (1.5 px) | Light | Yes |
 | Path back | Whatever the path rests on or grows from, such as the trunk the high ledge sticks out of | 1 | None | None | Yes |
 | Path | The ground and ledges the kid walks on | 1 | None | None | Yes |
-| Ground in front | The floor running from the path toward the camera, drawn by the game as one level floor from a pattern seen from above, and the stones and plants standing on it | 1 at the walking line, up to 1.4 at the screen's bottom (row by row) | Grows toward the camera | Only a strip under the path stays lit; it sinks into near-black toward the camera | Yes |
+| Ground in front | The floor running from the path toward the camera, drawn by the game as one level floor from a pattern seen from above, and the stones and plants standing on it | 1 at the walking line, faster row by row toward the screen's bottom (about 1.3) | Grows toward the camera | Only a strip under the path stays lit; it sinks into near-black toward the camera | Yes |
 | Foreground | Leaves along the top edge, fronds along the bottom edge | 1.4 across | Heaviest (12 px) | Darkened to near black | No |
 
 "Slides at" is a layer's speed across the screen compared with the path's. Blur is in game pixels. These are the test room's values, tuned in the game. The top foreground stays pinned to the top of the screen, so when the kid bounces, hanging leaves don't drop into the middle of the view; the bottom foreground moves up and down with the ground. The ground in front of the path is one level floor: each row slides at its own speed, faster the lower it is on the screen, and its pattern grows, blurs and darkens toward the camera, so it reads as a floor seen from a little above, not as steps. Only a strip of it under the path stays lit: it sinks into near-black toward the camera, and the closest things standing on it are dark, blurred foliage in front of that strip, as in Maskborne. Things standing on it go in layers whose speed matches the row they stand on, so they stay put on it, and they're short enough never to reach the walking line, so they never cover the kid's feet.
@@ -62,6 +62,7 @@ These rules keep the world readable for kids and let the characters stand out:
 ## Sizes
 
 - The game's frame is 1280×720, and world art is made at twice that: 2560×1440 for one frame. The kid is 165 px tall in the game (330 px at 2×), about a quarter of the frame's height.
+- The camera frames the kid low, as in Maskborne: with the kid on the ground, the walking line sits three quarters of the way down the frame, so most of the frame is the world above and around them.
 - Screens vary: phones show up to a third more width, and iPads a third more height. Key frames are 16:9, or 3:2 with more above and below; layer art covers the extra.
 - The camera follows the kid, so a scene is usually wider than one frame. Layers farther back slide less, so they need less width than the path. The layer plan gives each layer's size.
 - Farther is smaller: a layer that slides at 0.5 shows things at about half the size they'd be on the path.

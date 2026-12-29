@@ -184,3 +184,10 @@ SLAP_HIT = dict(hips=REST_HIPS, swaps=["open"], arm_on_top=True, Torso=0.1, Head
 SLAP_FOLLOW = dict(SLAP_HIT, Torso=0.06, Head=-0.06, UpperArmFront=-1.8, ForearmFront=-0.3, HandFront=-0.25,
                    UpperArmBack=0.45, scale=[1.0, 1.0])
 
+# Hanging from a zipline's handle (no sheet pose yet): both arms up overhead,
+# fists gripping, the body hanging below and the legs dangling, toes down.
+# The near arm draws above the head. zipline.gd places the kid so the near
+# hand is on the handle, and swings the body under it.
+HANG = dict(AIR, swaps=["fist"], dy=-20, Torso=-0.05, Head=0.05, UpperArmFront=-3.0, ForearmFront=-0.1,
+            HandFront=-0.15, UpperArmBack=-2.85, ForearmBack=-0.15, HandBack=-0.1, ThighFront=-0.35, ShinFront=0.55,
+            FootFront=0.85, ThighBack=0.1, ShinBack=0.65, FootBack=0.9)
