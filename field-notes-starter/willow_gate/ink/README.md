@@ -1,8 +1,44 @@
-# Willow Gate · inked shoreline study
+# Willow Gate · V2 environment
 
-**For art review** · Run `res://willow_gate/ink/willow_gate_v2.tscn` with F6. Walk right past the bridge. Run the [first pass](../willow_gate.tscn) with F6 to compare. F5 keeps the existing main scene. This study covers the east bank, flower shelf, toad clearing and first high cliff. The gate side, cast, props and distant pond retain their previous art.
+Open `res://willow_gate/ink/willow_gate_v2.tscn` and press F6. Use [V1](../willow_gate.tscn) for comparison. F5 keeps the project's main scene. V2 inherits V1 and the playable Pond Valley scene. The approved east bank sets the line weight and material colors for the gate, west bank, bridge, posts and foreground framing. The painted pond and distant trees stay soft so the silhouette of the walkable route stands out.
 
-## Compare at the same scale
+## Gate and crossing
+
+**Top** shows the east bank study at `c06a404`. **Bottom** shows the full ink pass. Both use the same standing pose at (550, 640), a camera origin of (−860, −315) and a crop above the waterline. These static proofs use scene geometry and approximate shading. They exclude the live light pass, water shader, moving ropes, motion and HUD.
+
+![Gate and bridge before and after the west ink pass](review/Willow-Gate-West-Comparison.png)
+
+### From collision to ink
+
+1. Export the [west profile](review/west-profile.png) with `crossing/west_guide.gd`. Its origin is (−1000, 250) and one pixel equals one world unit. The left edge extends past the camera limit. The blocks continue below the pond to give the drawing room for roots.
+2. Place the guide beside the approved `shore.png` and `willow.png`. Draw the upper lip, drop and landing as a single rock face. Run a root under both heights and vary its thickness. Break the moss edge around the stone planes. Leave enough quiet rock to see each root turn at gameplay scale.
+3. Export RGBA, lossless with mipmaps. Check the alpha channel in isolation. The first terrace had a gray film outside the silhouette that obscured the mist. Reject opaque or semiopaque margins. Sample inside each atlas region to check that no neighboring art bleeds into the crop.
+4. Fit the drawing to the existing walkable edges in `Backdrop/Path/WestBank`. Keep the 4 × 4 vertex grid connected, with nine faces sharing edges. Adjust UVs for a new drawing while keeping world positions fixed. Fade the rock into cool shadow below the standing surfaces. The last mesh row at y = 979 extends past the water at y = 864.
+5. Check both approaches at game scale. Raise individual fronds to keep lamps readable, root the ivy on a visible seam and tuck both deck ends into the banks. For the first fit, the Silk frond covered a bulb and the ivy floated above the root. Raising the frond and lowering the ivy resolved both in the static review.
+
+| WestBank vertex | World position | UV in terrace.png | Purpose |
+| --- | --- | --- | --- |
+| 5 | (420, 440) | (1482, 193) | End of the high turf |
+| 9 | (420, 640) | (1482, 408) | Foot of the drop |
+| 10 | (710, 640) | (1757, 408) | Start of the deck overlap |
+
+### Artwork and placement
+
+Each sheet lives in `crossing/`. All atlas rectangles below use x, y, width, height in source pixels.
+
+| Sheet | Use | Keep aligned |
+| --- | --- | --- |
+| mural.png · 1254 × 1254 | Willow, four insets, arch, steps and surrounding roots | Door seam x = 0. Place the step just behind the 440 rim. Align the four small halos with the drawn bulbs. The original MuralDoor still drives arrival, light and exit. |
+| terrace.png · 1882 × 836 | West cliff and landing | Hide only the inherited Landing and GateBank pictures. Keep their collision bodies active. |
+| timber.png · 1774 × 887 | Deck (0, 440, 1774, 447), short bases (440, 205, 240, 215), zipline post (1120, 0, 190, 430) | Deck from x = 710 to 1470 at y = 640. Lamp centers near x = 760 and 1420. Keep the new InkPost under each existing post so the LowPost follows its runtime offset. Preserve Top, Peg, Knot and Handle. |
+| canopy.png · 1774 × 887 | Bough (0, 0, 870, 887), lamp (900, 225, 270, 405), fern (1244, 220, 530, 540) | Reuse the depth layers, cord positions, light sources and unlit lamp materials. Keep all three hanging lights readable. |
+| trunk.png · 1254 × 1254 | Left and right framing trunks | Preserve the approved east buttress, mirrored west trunk and the opening over the water. |
+
+### Review in Godot
+
+At 1280 × 720 and 0.465 zoom, use Backdrop's Editor View at (−860, −514) for arrival, (−285, −314) for the bridge and (1647, −420) for the upper bank. Run F6 to check moving fronds, the shadow on the player beneath each lamp, ripples at the posts, rope clearance during the ride and the door fade on return. Keep the existing player, creature, pickups, camera and lights in place while evaluating the environment.
+
+## East bank study
 
 The plates below use the scene textures, rig geometry and positions at a 1920 × 1080 equivalent scale, cropped to the crossing. These are static layout proofs with approximate shading. The live lights, shader effects, UI and motion require an in-engine review. Both use the same player pose at x = 1905.
 
@@ -23,9 +59,9 @@ This adds a terrain-specific step to the [world art pipeline](../../../docs/worl
 3. **Ink at viewing size.** Use fine, tapering dark umber contours. Put stronger lines underneath the moss lip, lighter broken lines inside the rock. Limit each material to a local color and one or two shadow shapes. Leave broad quiet areas. Start with olive turf, warm brown bark and cooler slate. Keep watercolor softness in the distant foliage. Keep glow, directional light, bloom and cast light off the sheets.
 4. **Separate only where movement, overlap or lighting needs it.** Keep the whole bank together. Export the framing root, reeds and small overlapping plants with clean alpha. Keep the same visual scale for rocks, root thickness and pen width across all ledges. A plant should have a visible crevice to grow from. Check each crop against a contrasting background.
 5. **Fit the art to the route.** Register the landmarks below. Adjust the texture coordinates if a redraw moves a landmark. Check the first and last standing position on each surface. The bridge extension sits underneath its last plank and the dark rock face continues beneath the waterline. Leave collision shapes and gameplay lights intact.
-6. **Review in context.** Compare the same camera and actor pose at play size. Inspect the frame with the flower open, covered and glowing again. Move from the bridge to the high bank and back along the zipline. Approve the visual treatment before applying it to the west bank.
+6. **Review in context.** Compare the same camera and actor pose at play size. Inspect the frame with the flower open, covered and glowing again. Move from the bridge to the high bank and back along the zipline. Use this approved stretch as the reference for adjacent terrain.
 
-### Guide from the graybox
+### East guide from the graybox
 
 ![Collision guide in olive and brown](review/profile.png)
 
@@ -51,12 +87,13 @@ Guide origin is (1420, 60). It covers 2400 × 1200 world units at 0.75 pixels pe
 
 ## Verification
 
-Run from the Godot project root. Set GODOT to the editor executable. The first command checks the inherited collisions, actor positions, hidden layers, mesh landmarks, atlas bounds and reed depth. Supplying a path after -- also writes a new guide. The route check uses the existing test in a temporary script with only its scene path changed.
+Run from the Godot project root. Set GODOT to the editor executable. After import, check_bank.gd checks the collisions, actor positions, hidden layers, mesh landmarks, atlas bounds, reed depth, deck overlap, lamp alignment and post sockets. The two guide scripts accept absolute output paths. The route check uses the existing test in a temporary script with only its scene path changed.
 
 ```sh
 GODOT="$HOME/Downloads/Godot.app/Contents/MacOS/Godot"
 "$GODOT" --headless --path . --import
 "$GODOT" --headless --path . -s res://willow_gate/ink/check_bank.gd -- /tmp/willow-profile.png
+"$GODOT" --headless --path . -s res://willow_gate/ink/crossing/west_guide.gd -- /tmp/willow-west-profile.png
 work_dir=$(mktemp -d)
 sed 's|res://pond_valley_preview/pond_valley.tscn|res://willow_gate/ink/willow_gate_v2.tscn|' pond_valley_preview/test_route.gd > "$work_dir/route.gd"
 for seed in 17 12129; do
@@ -64,6 +101,6 @@ for seed in 17 12129; do
 done
 ```
 
-**Checked in Godot 4.7.2** · Geometry checks passed. Both seeds completed the arrival, leaf pickup, brief flinch, moth following, feeding, bounce, rope pickup, repair, ride, handle reset and return home. Static layout review covered the bridge join, shelf, clearing, high bank and trunk.
+**Checked in Godot 4.7.2** · Geometry checks passed. Both seeds completed the arrival, leaf pickup, brief flinch, moth following, feeding, bounce, rope pickup, repair, ride, handle reset and return home. Static layout review covered arrival, both bridge joins, the flower shelf, clearing, high bank and trunks.
 
-**Pending visual approval** · Check the lit flower against the moss, shadow detail below the cliff, plant motion, the water reflection and the moving camera at the top of the bounce. Look for planted feet at both ends of the step, a readable jump edge and a clear path to the rope. Leave the rest of Willow Gate unchanged until this comparison is approved.
+**Pending visual approval** · Check the lit flower against the moss, shadow detail below the cliff, plant motion, the water reflection and the moving camera at the top of the bounce. Look for planted feet at both ends of the step, a readable jump edge and a clear path to the rope. Check the lit scene in motion before promoting V2 to the main game.

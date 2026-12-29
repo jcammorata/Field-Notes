@@ -51,7 +51,7 @@ func _run() -> void:
 	for key in ["GlowFlower", "BubbleToad", "Zipline", "Leaf", "Rope"]:
 		_check(room.get_node(key).position == original.get_node(key).position, key + " moved")
 	var path := room.get_node("Backdrop/Path")
-	for key in ["EastShore", "UpperBank", "Garden", "OuterRoots", "Grotto", "ShorePlant", "EastFerns", "NearRoots"]:
+	for key in ["GateBank", "Landing", "EastShore", "UpperBank", "Garden", "OuterRoots", "Grotto", "ShorePlant", "EastFerns", "NearRoots"]:
 		_check(not path.get_node(key).visible, key + " still draws over the new bank")
 	var mesh := path.get_node("InkBank/Shore") as Polygon2D
 	var garden := _rect(room, "Garden")
@@ -71,11 +71,47 @@ func _run() -> void:
 	_check(mesh.texture.get_size() == Vector2(1774, 887), "Shore source dimensions changed")
 	var reed_layer := room.get_node("Backdrop/BankReeds") as Parallax2D
 	_check(reed_layer.scroll_scale == Vector2.ONE, "Reeds must move with their roots")
-	for group in [path.get_node("InkBank"), reed_layer]:
+	_check_crossing(room, path)
+	for group in [path, reed_layer, room.get_node("Backdrop/Fronds"), room.get_node("Backdrop/Reeds"), room.get_node("Zipline")]:
 		for prop in group.find_children("*", "Sprite2D", true, false):
-			if prop.region_enabled:
+			if prop.visible and prop.region_enabled:
 				_check(Rect2(Vector2.ZERO, prop.texture.get_size()).encloses(prop.region_rect), "Atlas crop outside " + prop.name)
 	original.free()
 	if not failed:
-		print("PASS  Willow Gate V2 collision, actor positions, registration, layer and crop checks")
+		print("PASS  Willow Gate V2 banks, bridge, lamps, zipline sockets, collision, actor positions and atlas crops")
 	quit(1 if failed else 0)
+
+
+func _check_crossing(room: Node, path: Node) -> void:
+	var bank := path.get_node("WestBank") as Polygon2D
+	var gate := _rect(room, "GateBank")
+	var landing := _rect(room, "Landing")
+	var bridge := _rect(room, "Bridge")
+	_check(bank.texture.get_size() == Vector2(1882, 836), "Terrace source dimensions changed")
+	_check(bank.polygon.size() == 16 and bank.uv.size() == 16 and bank.polygons.size() == 9, "Terrace topology changed")
+	var marks := {5: Vector2(gate.end.x, gate.position.y), 9: landing.position, 10: bridge.position}
+	for i in marks:
+		_check(bank.to_global(bank.polygon[i]).is_equal_approx(marks[i]), "West bank moved at vertex %d" % i)
+	var deck := path.get_node("Footbridge") as Sprite2D
+	var left := deck.to_global(Vector2(35, 42))
+	var right := deck.to_global(Vector2(1740, 42))
+	_check(left.x <= bridge.position.x and right.x >= bridge.end.x, "Deck no longer overlaps the banks")
+	_check(absf(left.y - bridge.position.y) < 3.0 and absf(right.y - bridge.position.y) < 3.0, "Footing left the deck")
+	for side in ["West", "East"]:
+		var lamp := path.get_node(side + "Lamp") as Sprite2D
+		var light := room.get_node("Lamp1" if side == "West" else "Lamp2") as PointLight2D
+		var bulb := lamp.to_global(Vector2(138, 230))
+		_check(bulb.distance_to(light.global_position) < 6.0, side + " lamp misses its light")
+		_check(bulb.distance_to(path.get_node(side + "LampGlow").global_position) < 4.0, side + " halo misses its lamp")
+	for key in ["HighPost", "LowPost"]:
+		var post := room.get_node("Zipline/" + key) as Sprite2D
+		var art := post.get_node("InkPost") as Sprite2D
+		var top := post.get_node("Top") as Marker2D
+		var center_x := 68.0 if art.flip_h else 122.0
+		_check(post.texture == null and art.visible, "Expected one visible post at " + key)
+		_check(art.to_global(Vector2(center_x, 410)).distance_to(post.global_position) < 3.0, "Post foot moved at " + key)
+		_check(art.to_global(Vector2(center_x, 58)).distance_to(top.global_position) < 16.0, "Rope misses " + key)
+	for group in [path, room.get_node("Backdrop/Fronds"), room.get_node("Backdrop/Reeds")]:
+		for sprite in group.find_children("*", "Sprite2D", false, false):
+			if sprite.visible and sprite.texture is CompressedTexture2D:
+				_check(sprite.texture.resource_path.begins_with("res://willow_gate/ink/"), "Old close art still active on " + sprite.name)

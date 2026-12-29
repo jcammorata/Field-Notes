@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" path="res://willow_gate/ink/shore.png" id="2_bank"]
 [ext_resource type="Texture2D" path="res://willow_gate/ink/willow.png" id="3_tree"]
 [ext_resource type="Script" path="res://scripts/depth_layer.gd" id="4_depth"]
+[ext_resource type="Texture2D" path="res://willow_gate/ink/crossing/mural.png" id="mural"]
+[ext_resource type="Texture2D" path="res://willow_gate/ink/crossing/trunk.png" id="trunk"]
+[ext_resource type="Texture2D" path="res://willow_gate/ink/crossing/terrace.png" id="terrace"]
+[ext_resource type="Texture2D" path="res://willow_gate/ink/crossing/timber.png" id="timber"]
+[ext_resource type="Texture2D" path="res://willow_gate/ink/crossing/canopy.png" id="canopy"]
 
 [sub_resource type="Gradient" id="contact"]
 offsets = PackedFloat32Array(0, 0.48, 1)
@@ -214,3 +219,199 @@ flip_h = true
 region_enabled = true
 region_rect = Rect2(56, 10, 382, 380)
 region_filter_clip_enabled = true
+
+[node name="HighPost" parent="Zipline" index="1"]
+texture = null
+
+[node name="InkPost" type="Sprite2D" parent="Zipline/HighPost"]
+position = Vector2(-91, -498)
+scale = Vector2(0.75, 1.22)
+texture = ExtResource("timber")
+centered = false
+region_enabled = true
+region_rect = Rect2(1120, 0, 190, 430)
+region_filter_clip_enabled = true
+show_behind_parent = true
+
+[node name="LowPost" parent="Zipline" index="2"]
+texture = null
+
+[node name="InkPost" type="Sprite2D" parent="Zipline/LowPost"]
+position = Vector2(-49, -498)
+scale = Vector2(0.75, 1.22)
+texture = ExtResource("timber")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1120, 0, 190, 430)
+region_filter_clip_enabled = true
+show_behind_parent = true
+
+[node name="OldWillow" parent="Backdrop/Path" index="0"]
+position = Vector2(-572, -710)
+texture = ExtResource("mural")
+
+[node name="WestTrunk" parent="Backdrop/Path" index="1"]
+texture = ExtResource("trunk")
+
+[node name="EastTrunk" parent="Backdrop/Path" index="2"]
+texture = ExtResource("trunk")
+
+[node name="Bud" parent="Backdrop/Path" index="4"]
+texture = ExtResource("canopy")
+
+[node name="Blossom" parent="Backdrop/Path" index="7"]
+texture = ExtResource("canopy")
+
+[node name="Seed" parent="Backdrop/Path" index="10"]
+texture = ExtResource("canopy")
+
+[node name="Landing" parent="Backdrop/Path" index="12"]
+visible = false
+
+[node name="GateBank" parent="Backdrop/Path" index="13"]
+visible = false
+
+[node name="Footbridge" parent="Backdrop/Path" index="18"]
+position = Vector2(683, 610)
+scale = Vector2(0.459, 0.69)
+texture = ExtResource("timber")
+region_rect = Rect2(0, 440, 1774, 447)
+
+[node name="WestLampPost" parent="Backdrop/Path" index="19"]
+position = Vector2(718, 570)
+scale = Vector2(0.35, 0.38)
+texture = ExtResource("timber")
+region_rect = Rect2(440, 205, 240, 215)
+
+[node name="WestLamp" parent="Backdrop/Path" index="20"]
+position = Vector2(723, 489)
+texture = ExtResource("canopy")
+
+[node name="EastLampPost" parent="Backdrop/Path" index="22"]
+position = Vector2(1378, 570)
+scale = Vector2(0.35, 0.38)
+texture = ExtResource("timber")
+region_rect = Rect2(440, 205, 240, 215)
+
+[node name="EastLamp" parent="Backdrop/Path" index="23"]
+position = Vector2(1383, 489)
+texture = ExtResource("canopy")
+
+[node name="Mural8" parent="Backdrop/Path" index="26"]
+position = Vector2(-101, 124)
+
+[node name="Mural66" parent="Backdrop/Path" index="27"]
+position = Vector2(-46, 134)
+
+[node name="Mural158" parent="Backdrop/Path" index="28"]
+position = Vector2(44, 134)
+
+[node name="Mural211" parent="Backdrop/Path" index="29"]
+position = Vector2(100, 124)
+
+[node name="WestFerns" parent="Backdrop/Path" index="30"]
+texture = ExtResource("canopy")
+self_modulate = Color(0.68, 0.82, 0.83, 1)
+
+[node name="WestGrowth" parent="Backdrop/Path" index="31"]
+texture = ExtResource("canopy")
+self_modulate = Color(0.68, 0.82, 0.83, 1)
+
+[node name="StoneFern" parent="Backdrop/Path" index="36"]
+texture = ExtResource("canopy")
+self_modulate = Color(0.68, 0.82, 0.83, 1)
+
+[node name="Overhang" parent="Backdrop/Fronds" index="0"]
+texture = ExtResource("canopy")
+
+[node name="Silk" parent="Backdrop/Fronds" index="1"]
+texture = ExtResource("canopy")
+position = Vector2(-143, -858)
+
+[node name="Trailing" parent="Backdrop/Fronds" index="2"]
+texture = ExtResource("canopy")
+
+[node name="Pool" parent="Backdrop/Fronds" index="3"]
+texture = ExtResource("canopy")
+
+[node name="Edge" parent="Backdrop/Fronds" index="4"]
+texture = ExtResource("canopy")
+
+[node name="Ferns0" parent="Backdrop/Reeds" index="0"]
+texture = ExtResource("canopy")
+
+[node name="Ferns1" parent="Backdrop/Reeds" index="1"]
+texture = ExtResource("canopy")
+
+[node name="Ferns2" parent="Backdrop/Reeds" index="2"]
+texture = ExtResource("canopy")
+
+[node name="Ferns3" parent="Backdrop/Reeds" index="3"]
+texture = ExtResource("canopy")
+
+[node name="Ferns4" parent="Backdrop/Reeds" index="4"]
+texture = ExtResource("canopy")
+
+[node name="Ferns5" parent="Backdrop/Reeds" index="5"]
+texture = ExtResource("canopy")
+
+[node name="Ferns6" parent="Backdrop/Reeds" index="6"]
+texture = ExtResource("canopy")
+
+[node name="Ferns7" parent="Backdrop/Reeds" index="7"]
+texture = ExtResource("canopy")
+
+[node name="Ferns8" parent="Backdrop/Reeds" index="8"]
+texture = ExtResource("canopy")
+
+[node name="WestBank" type="Polygon2D" parent="Backdrop/Path"]
+z_index = -14
+texture = ExtResource("terrace")
+polygon = PackedVector2Array(-1000, 250, 420, 250, 710, 250, 786, 250, -1000, 440, 420, 440, 710, 440, 786, 440, -1000, 640, 420, 640, 710, 640, 786, 640, -1000, 979, 420, 979, 710, 979, 786, 979)
+uv = PackedVector2Array(0, 0, 1482, 0, 1757, 0, 1882, 0, 0, 193, 1482, 193, 1757, 193, 1882, 193, 0, 408, 1482, 408, 1757, 408, 1882, 408, 0, 780, 1482, 780, 1757, 780, 1882, 780)
+vertex_colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.68, 0.74, 0.8, 1, 0.92, 0.94, 0.95, 1, 0.92, 0.94, 0.95, 1, 0.92, 0.94, 0.95, 1, 0.39, 0.51, 0.57, 1, 0.39, 0.51, 0.57, 1, 0.39, 0.51, 0.57, 1, 0.39, 0.51, 0.57, 1)
+polygons = [PackedInt32Array(0, 1, 5, 4), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(4, 5, 9, 8), PackedInt32Array(5, 6, 10, 9), PackedInt32Array(6, 7, 11, 10), PackedInt32Array(8, 9, 13, 12), PackedInt32Array(9, 10, 14, 13), PackedInt32Array(10, 11, 15, 14)]
+
+[node name="GateFoot" type="Sprite2D" parent="Backdrop/Path"]
+z_index = -6
+position = Vector2(172, 406)
+scale = Vector2(0.27, 0.25)
+texture = ExtResource("3_tree")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 682, 504, 197)
+region_filter_clip_enabled = true
+
+[node name="WestAbutment" type="Sprite2D" parent="Backdrop/Path"]
+z_index = -8
+position = Vector2(558, 606)
+scale = Vector2(0.29, 0.25)
+texture = ExtResource("3_tree")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 682, 504, 197)
+region_filter_clip_enabled = true
+
+[node name="WestIvy" type="Sprite2D" parent="Backdrop/Path"]
+z_index = -10
+position = Vector2(-123, 751)
+scale = Vector2(0.52, 0.55)
+texture = ExtResource("3_tree")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 395, 487, 284)
+region_filter_clip_enabled = true
+
+[node name="LandingGrass" type="Sprite2D" parent="Backdrop/BankReeds"]
+z_index = 0
+position = Vector2(400, 468)
+scale = Vector2(0.36, 0.47)
+texture = ExtResource("3_tree")
+centered = false
+region_enabled = true
+region_rect = Rect2(56, 10, 382, 380)
+region_filter_clip_enabled = true
+
+[editable path="Zipline"]
