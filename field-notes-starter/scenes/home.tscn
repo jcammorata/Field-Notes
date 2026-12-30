@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://bo1bl0yeoxegc"]
+
+[ext_resource type="Script" path="res://scripts/home/home.gd" id="1_home"]
+[ext_resource type="Texture2D" path="res://art/treehouse/room.svg" id="2_room"]
+[ext_resource type="Script" path="res://scripts/home/beacon.gd" id="3_beacon"]
+[ext_resource type="Script" path="res://scripts/home/mural.gd" id="4_mural"]
+[ext_resource type="Texture2D" uid="uid://b3ahxdmwguiuu" path="res://art/creatures/bubble_toad/symbol.svg" id="5_toad"]
+[ext_resource type="Texture2D" path="res://art/creatures/glowmoth/symbol.svg" id="6_moth"]
+[ext_resource type="Texture2D" path="res://art/treehouse/sign_unknown_1.svg" id="7_sign1"]
+[ext_resource type="Texture2D" path="res://art/treehouse/sign_unknown_2.svg" id="8_sign2"]
+[ext_resource type="Texture2D" path="res://art/treehouse/sign_unknown_3.svg" id="9_sign3"]
+[ext_resource type="PackedScene" uid="uid://d1m45fr7ubn4x" path="res://scenes/creature_sign.tscn" id="10_sign"]
+[ext_resource type="Script" path="res://scripts/home/pinned_page.gd" id="11_page"]
+[ext_resource type="Script" path="res://scripts/home/play_again.gd" id="12_again"]
+[ext_resource type="PackedScene" uid="uid://cx6b2us1j41yn" path="res://scenes/hud.tscn" id="13_hud"]
+
+[node name="Home" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_home")
+
+[node name="Room" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_room")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Beacon" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_right = -40.0
+offset_bottom = 175.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("3_beacon")
+
+[node name="Mural" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -170.0
+offset_right = 230.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_mural")
+pictures = Array[Texture2D]([ExtResource("5_toad"), ExtResource("6_moth"), ExtResource("7_sign1"), ExtResource("8_sign2"), ExtResource("9_sign3")])
+links = Array[Vector2i]([Vector2i(0, 1), Vector2i(2, 0), Vector2i(1, 3), Vector2i(0, 4), Vector2i(4, 3), Vector2i(2, 1)])
+
+[node name="Toad" parent="Mural" instance=ExtResource("10_sign")]
+custom_minimum_size = Vector2(120, 90)
+layout_mode = 0
+offset_left = 250.0
+offset_top = 160.0
+offset_right = 370.0
+offset_bottom = 250.0
+
+[node name="Glowmoth" parent="Mural" instance=ExtResource("10_sign")]
+custom_minimum_size = Vector2(120, 90)
+layout_mode = 0
+offset_left = 420.0
+offset_top = 50.0
+offset_right = 540.0
+offset_bottom = 140.0
+
+[node name="Unread1" parent="Mural" instance=ExtResource("10_sign")]
+custom_minimum_size = Vector2(120, 90)
+layout_mode = 0
+offset_left = 70.0
+offset_top = 50.0
+offset_right = 190.0
+offset_bottom = 140.0
+
+[node name="Unread2" parent="Mural" instance=ExtResource("10_sign")]
+custom_minimum_size = Vector2(120, 90)
+layout_mode = 0
+offset_left = 450.0
+offset_top = 270.0
+offset_right = 570.0
+offset_bottom = 360.0
+
+[node name="Unread3" parent="Mural" instance=ExtResource("10_sign")]
+custom_minimum_size = Vector2(120, 90)
+layout_mode = 0
+offset_left = 90.0
+offset_top = 280.0
+offset_right = 210.0
+offset_bottom = 370.0
+
+[node name="Page" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 290.0
+offset_top = -150.0
+offset_right = 510.0
+offset_bottom = 130.0
+rotation = -0.05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_page")
+
+[node name="PlayAgain" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -222.0
+offset_top = -152.0
+offset_right = -110.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("12_again")
+
+[node name="HUD" parent="." instance=ExtResource("13_hud")]
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 40
+
+[node name="Screen" type="ColorRect" parent="Fade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.95, 0.82, 1)

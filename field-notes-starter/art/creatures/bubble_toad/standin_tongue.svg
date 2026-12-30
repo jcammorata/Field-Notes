@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="28" viewBox="0 0 96 28">
+  <!-- Stand-in: the Bubble Toad's tongue, from its root (left) to its tip. -->
+  <path d="M 2 8 L 80 8 C 93 8 93 20 80 20 L 2 20 Z" fill="#e88a96" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 10 14 L 68 14" stroke="#c4616f" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Placeholder: the journal's tab for the creature pages, a little creature's face. -->
+  <ellipse cx="24" cy="30" rx="18" ry="12.5" fill="#f3e7cf" stroke="#211a15" stroke-width="3.5"/>
+  <circle cx="14" cy="18" r="7" fill="#f3e7cf" stroke="#211a15" stroke-width="3.5"/>
+  <circle cx="34" cy="18" r="7" fill="#f3e7cf" stroke="#211a15" stroke-width="3.5"/>
+  <circle cx="14.5" cy="18.5" r="3" fill="#211a15"/>
+  <circle cx="34.5" cy="18.5" r="3" fill="#211a15"/>
+  <path d="M 15 32 Q 24 38 33 32" fill="none" stroke="#211a15" stroke-width="3" stroke-linecap="round"/>
+</svg>

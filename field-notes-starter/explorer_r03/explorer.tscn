@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://explorer_r03/ink.gd" id="pose"]
+[ext_resource type="Texture2D" path="res://explorer_r03/poses/idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://explorer_r03/poses/start.png" id="arm"]
+
+[ext_resource type="Script" path="res://explorer_r03/motion.gd" id="motion"]
+[ext_resource type="Shader" path="res://explorer_r03/gown.gdshader" id="cloth"]
+[ext_resource type="Shader" path="res://explorer_r03/mask_emission.gdshader" id="emission"]
+
+[sub_resource type="ShaderMaterial" id="cloth_material"]
+resource_local_to_scene = true
+shader = ExtResource("cloth")
+
+[sub_resource type="ShaderMaterial" id="emission_material"]
+resource_local_to_scene = true
+shader = ExtResource("emission")
+
+[node name="ExplorerR03" type="Node2D"]
+texture_filter = 4
+
+[node name="Reach" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(14, -99)
+rotation = -2.68
+scale = Vector2(0.77, 0.875)
+texture = ExtResource("arm")
+polygon = PackedVector2Array(-13, 0, -9, -9, 5, -9, 14, 1, 10, 13, 14, 35, 18, 59, 17, 72, 3, 74, -3, 55, -9, 27)
+uv = PackedVector2Array(84, 105, 88, 96, 102, 96, 111, 106, 107, 118, 111, 140, 115, 164, 114, 177, 100, 179, 94, 160, 88, 132)
+
+[node name="Grip" type="Marker2D" parent="Reach"]
+position = Vector2(10, 66)
+
+[node name="Ink" type="Sprite2D" parent="."]
+material = SubResource("cloth_material")
+position = Vector2(0, -80.08)
+scale = Vector2(0.77, 0.77)
+texture = ExtResource("idle")
+hframes = 6
+vframes = 6
+script = ExtResource("pose")
+
+[node name="Motion" type="Node2D" parent="Ink"]
+visible = false
+position = Vector2(-106, -120)
+use_parent_material = true
+script = ExtResource("motion")
+
+[node name="MaskEmission" type="ColorRect" parent="Ink"]
+visible = false
+material = SubResource("emission_material")
+offset_right = 144.0
+offset_bottom = 152.0
+mouse_filter = 2

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <!-- Placeholder: an ancients' sign for a pond creature not designed yet (something with a spiral shell). White, so the game can tint it. -->
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <path d="M 40 118 Q 46 52 104 48 Q 158 50 162 104 Q 160 126 128 124 Q 104 122 106 100 Q 110 84 126 88"/>
+    <path d="M 30 120 L 172 120"/>
+    <path d="M 46 116 L 36 96 M 160 116 L 172 100" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <!-- Placeholder: the glowmoth's sign in the ancients' writing, sketched: round wings, a small body and the light it carries. Drawn in white so the game can tint it. -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 98 52 Q 60 18 34 40 Q 18 64 52 80 Q 76 88 96 76" stroke-width="5"/>
+    <path d="M 102 52 Q 140 18 166 40 Q 182 64 148 80 Q 124 88 104 76" stroke-width="5"/>
+    <path d="M 96 78 Q 70 100 62 118 M 104 78 Q 130 100 138 118" stroke-width="4"/>
+    <path d="M 100 46 L 100 96" stroke-width="5.5"/>
+    <path d="M 98 46 Q 88 28 80 22 M 102 46 Q 112 28 120 22" stroke-width="3"/>
+    <circle cx="100" cy="122" r="13" stroke-width="4"/>
+    <path d="M 100 104 L 100 98 M 84 112 L 80 108 M 116 112 L 120 108" stroke-width="3" opacity="0.6"/>
+  </g>
+  <circle cx="100" cy="122" r="5" fill="#ffffff"/>
+</svg>

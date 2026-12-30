@@ -1,5 +1,10 @@
 ; Engine configuration file.
-; Open this folder in Godot 4 with "Import" and pick this file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
@@ -7,17 +12,24 @@ config_version=5
 
 config/name="Field Notes"
 run/main_scene="res://scenes/test_room.tscn"
+config/features=PackedStringArray("4.7")
 
 [autoload]
 
 InputSetup="*res://scripts/input_setup.gd"
+Backpack="*res://scripts/backpack.gd"
+Journal="*res://scripts/journal.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/handheld/orientation=0
+window/stretch/aspect="expand"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [rendering]
 

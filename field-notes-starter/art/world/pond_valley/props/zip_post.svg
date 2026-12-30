@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="460" viewBox="0 0 120 460">
+  <!-- Placeholder: one of the ancients' zipline posts, carved wood with woven rope wraps and glowing moss at its foot. Drawn at 2x; the game shows it at half size. The line ties on at the cap. -->
+  <g stroke="#24170e" stroke-width="4" stroke-linejoin="round">
+    <!-- the pole, a little wider at the foot -->
+    <path d="M 40 40 L 80 40 L 86 452 L 34 452 Z" fill="#6c4a2d"/>
+    <!-- the peg the handle hangs on -->
+    <rect x="10" y="146" width="34" height="12" rx="5" fill="#57391f"/>
+    <!-- the carved cap -->
+    <path d="M 30 44 Q 30 12 60 10 Q 90 12 90 44 Z" fill="#7e5735"/>
+    <!-- woven rope wraps -->
+    <rect x="35" y="62" width="50" height="30" rx="4" fill="#b8925e"/>
+    <rect x="34" y="262" width="53" height="28" rx="4" fill="#b8925e"/>
+  </g>
+  <g stroke="#8a6a40" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 40 66 L 52 88 M 52 66 L 64 88 M 64 66 L 76 88 M 76 66 L 82 78"/>
+    <path d="M 39 266 L 51 287 M 51 266 L 63 287 M 63 266 L 75 287 M 75 266 L 83 280"/>
+  </g>
+  <!-- wood grain and the ancients' carved marks -->
+  <g fill="none" stroke="#523520" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 52 100 L 50 250 M 68 104 L 70 240 M 50 300 L 48 440 M 70 300 L 73 436"/>
+  </g>
+  <g fill="none" stroke="#d9c49a" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <path d="M 60 182 m -9 0 a 9 9 0 1 0 18 0 a 6 6 0 1 0 -12 0"/>
+    <path d="M 50 214 L 60 204 L 70 214 M 60 204 L 60 228"/>
+  </g>
+  <!-- glowing moss at the foot -->
+  <g stroke="#24170e" stroke-width="3">
+    <ellipse cx="38" cy="446" rx="16" ry="9" fill="#3f7a5d"/>
+    <ellipse cx="82" cy="448" rx="14" ry="8" fill="#3f7a5d"/>
+  </g>
+  <g fill="#9ff0cf" opacity="0.85">
+    <circle cx="34" cy="442" r="3"/><circle cx="43" cy="444" r="2.5"/><circle cx="80" cy="445" r="3"/>
+  </g>
+</svg>

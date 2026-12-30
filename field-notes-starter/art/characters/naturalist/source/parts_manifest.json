@@ -1,0 +1,566 @@
+{
+  "working_head_height": 900,
+  "sheets": [
+    {
+      "sheet": "sheet1a_head",
+      "raw_png_dimensions": [
+        1312,
+        1199
+      ],
+      "svg_dimensions": [
+        1135.166,
+        1211.882
+      ],
+      "vector_paths": 10,
+      "parts": [
+        {
+          "id": "head",
+          "x": 50.0,
+          "y": 50.0,
+          "width": 1035.17,
+          "height": 1111.88,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a",
+            "#24180f",
+            "#352419",
+            "#4d3424"
+          ]
+        }
+      ],
+      "svg_sha256": "a9b6c2a7e9fbf86516a9368dcdc6736dfde5fdabe4ce61b92266d723e71711c6",
+      "raw_png_sha256": "773dd408910d739ac0fe2b1dda9f2094386cedc20b2281ec9defedd43144e628"
+    },
+    {
+      "sheet": "sheet1b_cap",
+      "raw_png_dimensions": [
+        1402,
+        1122
+      ],
+      "svg_dimensions": [
+        1252.418,
+        881.417
+      ],
+      "vector_paths": 15,
+      "parts": [
+        {
+          "id": "cap",
+          "x": 50.0,
+          "y": 50.0,
+          "width": 1152.42,
+          "height": 781.42,
+          "palette": [
+            "#211a15",
+            "#345859",
+            "#3f6760",
+            "#639288",
+            "#3e6967",
+            "#4a7a70",
+            "#82af95",
+            "#385b59",
+            "#4e7e75",
+            "#a7cdba"
+          ]
+        }
+      ],
+      "svg_sha256": "e62bc1d962129b3884df963aeb0fd7121b7a30a769c433eb2df4afebcf99a5eb",
+      "raw_png_sha256": "e145a61bb089fda6aed89d434258908ff2c693df899544c1e1225f9834ac5262"
+    },
+    {
+      "sheet": "sheet2a_body",
+      "raw_png_dimensions": [
+        1536,
+        1024
+      ],
+      "svg_dimensions": [
+        859.957,
+        756.013
+      ],
+      "vector_paths": 18,
+      "parts": [
+        {
+          "id": "coat",
+          "x": 50.0,
+          "y": 50.0,
+          "width": 475.55,
+          "height": 656.01,
+          "palette": [
+            "#211a15",
+            "#4c5262",
+            "#5a6271",
+            "#6b7689",
+            "#5e5026",
+            "#856d2f",
+            "#9c7c38"
+          ]
+        },
+        {
+          "id": "sleeve",
+          "x": 625.55,
+          "y": 50.0,
+          "width": 184.41,
+          "height": 491.51,
+          "palette": [
+            "#211a15",
+            "#4c5262",
+            "#5a6271",
+            "#6b7689"
+          ]
+        }
+      ],
+      "svg_sha256": "b441bc26ce6372e8495ed40a06a2ce193f13280a6fc306429936cf38e048b0bc",
+      "raw_png_sha256": "4814638955a2ab4467129d1f3401b879498860a7e47d6cbc11055d2a1a3791e9"
+    },
+    {
+      "sheet": "sheet2b_leg_boot",
+      "raw_png_dimensions": [
+        1024,
+        1536
+      ],
+      "svg_dimensions": [
+        902.913,
+        791.277
+      ],
+      "vector_paths": 10,
+      "parts": [
+        {
+          "id": "trouser_leg",
+          "x": 50.0,
+          "y": 50.0,
+          "width": 184.65,
+          "height": 691.28,
+          "palette": [
+            "#211a15",
+            "#241e1d",
+            "#342c2b",
+            "#46403e"
+          ]
+        },
+        {
+          "id": "boot",
+          "x": 501.46,
+          "y": 50.0,
+          "width": 351.46,
+          "height": 305.65,
+          "palette": [
+            "#211a15",
+            "#64412f",
+            "#694533",
+            "#94603f"
+          ]
+        }
+      ],
+      "svg_sha256": "b207f15dc4f6c290fa90a7dae1f04465aa06f130fbfff7fc207fa14b584cc8f4",
+      "raw_png_sha256": "094acc478fe21be32adef2b9a69c00883418cb66a7a051fb7803dfbac23275ed"
+    },
+    {
+      "sheet": "sheet3a_backpack",
+      "raw_png_dimensions": [
+        1536,
+        1024
+      ],
+      "svg_dimensions": [
+        1233.38,
+        884.562
+      ],
+      "vector_paths": 14,
+      "parts": [
+        {
+          "id": "backpack",
+          "x": 50.0,
+          "y": 50.0,
+          "width": 564.1,
+          "height": 784.56,
+          "palette": [
+            "#211a15",
+            "#604f25",
+            "#836b2f",
+            "#b89444"
+          ]
+        },
+        {
+          "id": "backpack_flap",
+          "x": 714.1,
+          "y": 50.0,
+          "width": 469.28,
+          "height": 310.2,
+          "palette": [
+            "#211a15",
+            "#604f25",
+            "#836b2f",
+            "#b89444"
+          ]
+        }
+      ],
+      "svg_sha256": "afbc4e227ffcf3dc749b3ecd0170d847399b57b27008948fad5f65ac0c7b7200",
+      "raw_png_sha256": "db08fcfb3ffc8b915d42787c2b7e3eeb50eb8d342dc1e65b7dbe62199331ea63"
+    },
+    {
+      "sheet": "sheet3b_scarf",
+      "raw_png_dimensions": [
+        1024,
+        1536
+      ],
+      "svg_dimensions": [
+        1024.197,
+        1484.643
+      ],
+      "vector_paths": 37,
+      "parts": [
+        {
+          "id": "scarf_wrap",
+          "x": 50,
+          "y": 50,
+          "width": 462.52,
+          "height": 288.95,
+          "palette": [
+            "#211a15",
+            "#994130",
+            "#b54c36",
+            "#ca593b"
+          ]
+        },
+        {
+          "id": "scarf_tail_hanging",
+          "x": 610,
+          "y": 50,
+          "width": 364.2,
+          "height": 876.35,
+          "palette": [
+            "#211a15",
+            "#994130",
+            "#b54c36",
+            "#ca593b"
+          ]
+        },
+        {
+          "id": "scarf_tail_streaming",
+          "x": 50,
+          "y": 1020,
+          "width": 921.86,
+          "height": 414.64,
+          "palette": [
+            "#211a15",
+            "#994130",
+            "#b54c36",
+            "#ca593b"
+          ]
+        }
+      ],
+      "svg_sha256": "d6dffacdcecca56702821b0c0251597a69db64e25ab39dcb6bb17772c3ee8351",
+      "raw_png_sha256": "acb5dde7605c5ee0f0cd17657de00a76ffdeaf41355dda56258fc94028a4f890"
+    },
+    {
+      "sheet": "sheet3c_lantern",
+      "raw_png_dimensions": [
+        1536,
+        1024
+      ],
+      "svg_dimensions": [
+        796.614,
+        495.133
+      ],
+      "vector_paths": 38,
+      "parts": [
+        {
+          "id": "lantern_hook",
+          "x": 50.0,
+          "y": 50.0,
+          "width": 348.18,
+          "height": 272.52,
+          "palette": [
+            "#211a15",
+            "#38271c",
+            "#674635",
+            "#94603f",
+            "#b96a1f",
+            "#eda62f",
+            "#ffda78"
+          ]
+        },
+        {
+          "id": "lantern",
+          "x": 498.18,
+          "y": 50.0,
+          "width": 248.43,
+          "height": 395.13,
+          "palette": [
+            "#211a15",
+            "#38271c",
+            "#674635",
+            "#94603f",
+            "#b96a1f",
+            "#eda62f",
+            "#ffda78"
+          ]
+        }
+      ],
+      "svg_sha256": "b6f983e805ddfe6a14bc4f9f4e6598db356bbb702bc309afc4b95030ccb3a0c4",
+      "raw_png_sha256": "7f1d569b1af39535c6f5c04dce4bfc735252d19e8782690f6c04bcc28635fbd9"
+    },
+    {
+      "sheet": "sheet4_hands",
+      "raw_png_dimensions": [
+        1536,
+        1024
+      ],
+      "svg_dimensions": [
+        1167.472,
+        649.353
+      ],
+      "vector_paths": 64,
+      "parts": [
+        {
+          "id": "hand_relaxed",
+          "x": 50.0,
+          "y": 50.0,
+          "width": 195.1,
+          "height": 252.31,
+          "palette": [
+            "#211a15",
+            "#4f3a2c",
+            "#583e2f",
+            "#674635"
+          ]
+        },
+        {
+          "id": "hand_fist",
+          "x": 439.16,
+          "y": 50.0,
+          "width": 216.47,
+          "height": 185.88,
+          "palette": [
+            "#211a15",
+            "#4f3a2c",
+            "#583e2f",
+            "#674635"
+          ]
+        },
+        {
+          "id": "hand_open_reach",
+          "x": 828.31,
+          "y": 50.0,
+          "width": 289.16,
+          "height": 252.64,
+          "palette": [
+            "#211a15",
+            "#4f3a2c",
+            "#583e2f",
+            "#674635"
+          ]
+        },
+        {
+          "id": "hand_palm_up",
+          "x": 50.0,
+          "y": 402.64,
+          "width": 278.44,
+          "height": 176.54,
+          "palette": [
+            "#211a15",
+            "#4f3a2c",
+            "#583e2f",
+            "#674635"
+          ]
+        },
+        {
+          "id": "hand_pinch",
+          "x": 439.16,
+          "y": 402.64,
+          "width": 261.51,
+          "height": 196.71,
+          "palette": [
+            "#211a15",
+            "#4f3a2c",
+            "#583e2f",
+            "#674635"
+          ]
+        }
+      ],
+      "svg_sha256": "34bc529668cc4c2399186e414d147a932ec92fb0f0f5ae6c73cf1fd922c35b4d",
+      "raw_png_sha256": "4cdd85ebf37f8b1a8edf34a6d3c4b231ae3e4a320f329af7f4eae235f67daec4"
+    },
+    {
+      "sheet": "sheet5_face",
+      "raw_png_dimensions": [
+        1774,
+        887
+      ],
+      "svg_dimensions": [
+        1438,
+        833
+      ],
+      "vector_paths": 25,
+      "parts": [
+        {
+          "id": "eye_open",
+          "x": 50,
+          "y": 50,
+          "width": 219,
+          "height": 199,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "eye_closed",
+          "x": 330,
+          "y": 50,
+          "width": 218,
+          "height": 199,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "eye_happy",
+          "x": 610,
+          "y": 50,
+          "width": 218,
+          "height": 199,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "eye_wide",
+          "x": 890,
+          "y": 50,
+          "width": 219,
+          "height": 199,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "eye_worried",
+          "x": 1170,
+          "y": 50,
+          "width": 218,
+          "height": 199,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "brow_neutral",
+          "x": 50,
+          "y": 310,
+          "width": 256,
+          "height": 184,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "brow_raised",
+          "x": 330,
+          "y": 310,
+          "width": 256,
+          "height": 184,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "brow_worried",
+          "x": 610,
+          "y": 310,
+          "width": 256,
+          "height": 184,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "brow_determined",
+          "x": 890,
+          "y": 310,
+          "width": 256,
+          "height": 183,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a"
+          ]
+        },
+        {
+          "id": "mouth_smile",
+          "x": 50,
+          "y": 570,
+          "width": 289,
+          "height": 212,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a",
+            "#994130",
+            "#b54c36",
+            "#ca593b"
+          ]
+        },
+        {
+          "id": "mouth_oh",
+          "x": 360,
+          "y": 570,
+          "width": 288,
+          "height": 213,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a",
+            "#994130",
+            "#b54c36",
+            "#ca593b"
+          ]
+        },
+        {
+          "id": "mouth_frown",
+          "x": 670,
+          "y": 570,
+          "width": 288,
+          "height": 212,
+          "palette": [
+            "#211a15",
+            "#d77d42",
+            "#e0894c",
+            "#f0a76a",
+            "#994130",
+            "#b54c36",
+            "#ca593b"
+          ]
+        }
+      ],
+      "svg_sha256": "edd22d3c18d397b8d694a331b919aedd775f8106966563243ca8ec82d2949af1",
+      "raw_png_sha256": "b5bf323d7d70f8e0dbd786f46a4135113f11b9184398cd4405088b9316231148"
+    }
+  ]
+}

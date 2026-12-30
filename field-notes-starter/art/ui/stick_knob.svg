@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <!-- Placeholder: the stick's knob, which follows the thumb. Drawn at twice
+       its on-screen size. -->
+  <circle cx="96" cy="96" r="86" fill="#f3e7cf" fill-opacity="0.92" stroke="#211a15" stroke-opacity="0.5" stroke-width="8"/>
+  <circle cx="96" cy="96" r="54" fill="none" stroke="#211a15" stroke-opacity="0.16" stroke-width="6"/>
+</svg>

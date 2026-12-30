@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Placeholder: the glow flower's head, shut into a dark bud. Same middle as the open head. -->
+  <path d="M 80 30 C 108 56 110 104 80 124 C 50 104 52 56 80 30 Z" fill="#4f8c85" stroke="#211a15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 80 38 C 67 64 66 98 77 121" fill="none" stroke="#2c5e58" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 80 38 C 93 64 95 98 84 121" fill="none" stroke="#2c5e58" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 72 52 C 70 62 69 72 69 82" fill="none" stroke="#86bdb5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 80 125 C 66 128 55 122 50 112 C 61 111 72 115 80 125 Z" fill="#4f8a3a" stroke="#211a15" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 80 125 C 94 128 105 122 110 112 C 99 111 88 115 80 125 Z" fill="#4f8a3a" stroke="#211a15" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

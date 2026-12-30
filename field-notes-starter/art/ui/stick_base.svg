@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440">
+  <!-- Placeholder: the stick's base, a see-through disc with a soft ring and
+       arrows hinting left and right. Drawn at twice its on-screen size. -->
+  <circle cx="220" cy="220" r="206" fill="#211a15" fill-opacity="0.38"/>
+  <circle cx="220" cy="220" r="206" fill="none" stroke="#f3e7cf" stroke-opacity="0.75" stroke-width="12"/>
+  <path d="M 44 220 L 82 192 L 82 248 Z" fill="#f3e7cf" fill-opacity="0.55" stroke="#f3e7cf" stroke-opacity="0.55" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M 396 220 L 358 192 L 358 248 Z" fill="#f3e7cf" fill-opacity="0.55" stroke="#f3e7cf" stroke-opacity="0.55" stroke-width="10" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="64" viewBox="0 0 96 64">
+  <!-- Stand-in: the Bubble Toad's sneeze puff. -->
+  <g fill="#f3e7cf" stroke="#211a15" stroke-width="4">
+    <circle cx="26" cy="38" r="16"/>
+    <circle cx="48" cy="26" r="20"/>
+    <circle cx="72" cy="38" r="17"/>
+  </g>
+  <g fill="#f3e7cf">
+    <circle cx="26" cy="38" r="13"/>
+    <circle cx="48" cy="26" r="17"/>
+    <circle cx="72" cy="38" r="14"/>
+  </g>
+</svg>

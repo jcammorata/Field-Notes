@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://xly6kdy4o3mv"]
+
+[ext_resource type="Texture2D" uid="uid://dudsrpkh5sqgc" path="res://art/items/rope.svg" id="1_4wafu"]
+[ext_resource type="Script" uid="uid://bym4ewgon06j8" path="res://scripts/item_data.gd" id="2_1ccbb"]
+
+[resource]
+script = ExtResource("2_1ccbb")
+display_name = "Rope"
+icon = ExtResource("1_4wafu")

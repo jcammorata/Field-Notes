@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/light_shaft.gdshader" id="1_shaft"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shaft"]
+shader = ExtResource("1_shaft")
+shader_parameter/color = Color(1, 0.7, 0.36, 1)
+shader_parameter/strength = 0.6
+shader_parameter/beams = 4.0
+shader_parameter/top_width = 0.6
+shader_parameter/softness = 0.3
+shader_parameter/fade_in = 0.08
+shader_parameter/fade_out = 0.55
+shader_parameter/shimmer_speed = 0.04
+shader_parameter/pattern = 1.0
+
+[node name="LightShaft" type="ColorRect"]
+material = SubResource("ShaderMaterial_shaft")
+offset_left = -200.0
+offset_top = -800.0
+offset_right = 200.0
+offset_bottom = 800.0
+pivot_offset = Vector2(200, 800)
+mouse_filter = 2
