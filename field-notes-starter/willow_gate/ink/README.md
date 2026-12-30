@@ -2,6 +2,18 @@
 
 Open `res://willow_gate/ink/willow_gate_v2.tscn` and press F6. Use [V1](../willow_gate.tscn) for comparison. F5 keeps the project's main scene. V2 inherits V1 and the playable Pond Valley scene. The approved east bank sets the line weight and material colors for the gate, west bank, bridge, posts and foreground framing. The painted pond and distant trees stay soft so the silhouette of the walkable route stands out.
 
+## R03 explorer
+
+V2 runs the masked explorer directly. A/D or the arrows run, Shift walks, and Space, W or Up jumps. Release early for a shorter jump. The left stick and D-pad also move, the left shoulder button walks and the south button jumps. E interacts, Q stows an item, B opens the pack and J opens the journal. Touch controls use the same game actions.
+
+Only V2 overrides the inherited Player script. The [controller](../../explorer_r03/explorer.gd) keeps the original capsule, camera, hand and interaction logic. The [mask shader](../../explorer_r03/mask_emission.gdshader) makes the gold carving luminous and spreads a soft glow over its edge. The inherited point light follows the face and illuminates the hood, clothing and nearby surfaces. Moths still follow the original Glow marker. The [pose sheets](../../explorer_r03/poses/) use a common boot pivot at (106, 224). The artwork scales to the capsule independently of physics so a full jump clears the 92-unit root and stays below the 200-unit gate. The door hop, toad launch and zipline retain their own motion.
+
+Running reaches 480 units/s in 67 ms. Reversing switches direction on the input tick. The 75 ms brake and 33 ms jump windup keep short approaches responsive. A held jump crests at about 0.27 s and lands on the flower shelf at 0.47 s. A tap still produces a low hop. The [jump animation](../../explorer_r03/motion.gd) follows the two jumps around 20.3 and 21.5 seconds in the supplied Torii recording. The arms sweep back as the torso leans forward over the tucked knee. The head pivots at the collar to keep the mask facing the landing. The explorer straightens as the lead boot reaches down. Normalized vertical velocity drives those poses through tap and hold jumps.
+
+The [2D cloth solver](../../explorer_r03/gown.gd) pins a 9 × 5 mesh to the belt during walking, running and flight. The lead knee lifts the front while the trailing heel raises the back. Gravity, drag and seam constraints govern the fall between steps. The mesh uses the embroidered fabric from the first R03 hop frame. Braking, landing, idle and interactions retain their painted poses.
+
+The ten R03 sheets cover locomotion. The [pose driver](../../explorer_r03/ink.gd) uses the landing crouch for pickup and the reaching pose for offers and slaps, synchronized with the original action animations. The zipline uses an airborne pose and a raised arm sampled from the start sheet. The inherited handle drives the grip and swing.
+
 ## Gate and crossing
 
 **Top** shows the east bank study at `c06a404`. **Bottom** shows the full ink pass. Both use the same standing pose at (550, 640), a camera origin of (−860, −315) and a crop above the waterline. These static proofs use scene geometry and approximate shading. They exclude the live light pass, water shader, moving ropes, motion and HUD.
@@ -92,6 +104,9 @@ Run from the Godot project root. Set GODOT to the editor executable. After impor
 ```sh
 GODOT="$HOME/Downloads/Godot.app/Contents/MacOS/Godot"
 "$GODOT" --headless --path . --import
+for hz in 60 120; do
+  "$GODOT" --headless --path . --fixed-fps "$hz" -s res://explorer_r03/check_v2.gd -- "$hz" || break
+done
 "$GODOT" --headless --path . -s res://willow_gate/ink/check_bank.gd -- /tmp/willow-profile.png
 "$GODOT" --headless --path . -s res://willow_gate/ink/crossing/west_guide.gd -- /tmp/willow-west-profile.png
 work_dir=$(mktemp -d)

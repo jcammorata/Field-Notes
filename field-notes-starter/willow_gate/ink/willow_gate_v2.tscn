@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" path="res://willow_gate/ink/crossing/timber.png" id="timber"]
 [ext_resource type="Texture2D" path="res://willow_gate/ink/crossing/canopy.png" id="canopy"]
 
+[ext_resource type="Script" path="res://explorer_r03/explorer.gd" id="explorer"]
+[ext_resource type="PackedScene" path="res://explorer_r03/explorer.tscn" id="poses"]
+[ext_resource type="Script" path="res://explorer_r03/shadow.gd" id="contact_ray"]
+
 [sub_resource type="Gradient" id="contact"]
 offsets = PackedFloat32Array(0, 0.48, 1)
 colors = PackedColorArray(0.055, 0.047, 0.028, 0.65, 0.065, 0.05, 0.024, 0.4, 0.085, 0.056, 0.03, 0)
@@ -23,6 +27,22 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [node name="WillowGateInk" instance=ExtResource("1_room")]
+
+[node name="Player" parent="." index="24"]
+script = ExtResource("explorer")
+
+[node name="Rig" parent="Player/Facing" index="0"]
+visible = false
+
+[node name="ExplorerR03" parent="Player/Facing" instance=ExtResource("poses")]
+scale = Vector2(8.333333, 8.333333)
+
+[node name="Shadow" type="RayCast2D" parent="Player" index="0"]
+position = Vector2(0, -4)
+target_position = Vector2(0, 254)
+script = ExtResource("contact_ray")
+
+[node name="Shade" type="Node2D" parent="Player/Shadow"]
 
 [node name="EastShore" parent="Backdrop/Path" index="14"]
 visible = false
@@ -415,3 +435,4 @@ region_rect = Rect2(56, 10, 382, 380)
 region_filter_clip_enabled = true
 
 [editable path="Zipline"]
+[editable path="Player"]
